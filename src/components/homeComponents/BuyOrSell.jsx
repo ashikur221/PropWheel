@@ -1,0 +1,24 @@
+import React from 'react'
+import truck from '../../assets/images/truck.png'
+import Button from '../common/Button'
+
+const BuyOrSell = () => {
+  return (
+    <div className="section-padding-x pb-20">
+      <div className="relative w-full h-[500px] ">
+        <img src={truck} alt="Truck Banner" className="w-full h-full object-cover rounded-12" />
+
+        {/* Dark Overlay */}
+        <div className="absolute top-0 left-0 w-full h-full bg-black/50 rounded-12" />
+
+        {/* Centered Content */}
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+          <h1 className="text-white text-4xl font-semibold">Buy or Sell</h1>
+          <Button className="mt-6 bg-Secondary">Contact Us</Button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default BuyOrSell

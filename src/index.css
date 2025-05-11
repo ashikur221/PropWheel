@@ -1,19 +1,23 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
-
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap');
 @import "tailwindcss";
 
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
-
+body {
+  font-family: var(--font-lexend);
+}
 @theme {
   /* font */
-  --font-poppins: Poppins, sans-serif;
-
+  --font-lexend: "Lexend", sans-serif;
   /* color */
 
-  --color-primary: green;
+  --color-Primary: #015289;
+  --color-Secondary: #87D201;
+  --color-Grey: #5A5C5F;
+  --color-Dark: #191919;
   --color-bg-custom:linear-gradient(red, yellow);
+  --color-bg-custom2:linear-gradient(0deg, #015289 8.05%, rgba(0, 0, 0, 0.30) 100%);
 
   /* breakpoint */
   --breakpoint-xxs: 390px;
@@ -31,7 +35,7 @@
   --shadow-custom: 0px 4px 16.2px 2px rgba(0, 0, 0, 0.2);
 
   /* radius */
-  --radius: 0.5rem;
+ --radius-12: 12px; 
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
@@ -41,7 +45,7 @@
 
   /* line height */
 
-  --leading-custom: 50px;
+  --leading-custom: 132%;
 
   /* blur */
   --blur-custom: 4px;
@@ -219,4 +223,7 @@
 
 .bg-custom {
   background: var(--color-bg-custom);
+}
+.bg-custom2 {
+  background: var(--color-bg-custom2);
 }
