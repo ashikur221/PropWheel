@@ -1,6 +1,5 @@
-import React from 'react'
+import React, { forwardRef } from 'react'
 import clsx from 'clsx'
-
 
 const sizeMap = {
   title64: 'text-[64px] sm:text-5xl font-bold',
@@ -13,12 +12,13 @@ const sizeMap = {
   title12: 'text-xs sm:text-sm font-normal',
 }
 
-const Title = ({ children, level , className = '' }) => {
+const Title = forwardRef(({ children, level, className = '', ...rest }, ref) => {
   return (
-    <h2 className={clsx(sizeMap[level], className)}>
+    <h2 ref={ref} className={clsx(sizeMap[level], className)} {...rest}>
       {children}
     </h2>
   )
-}
+})
 
+Title.displayName = 'Title'
 export default Title

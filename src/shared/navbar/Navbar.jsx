@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import Button from '@/components/common/Button'
-
+import {motion} from 'framer-motion'
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false)
 
@@ -23,7 +23,7 @@ const Navbar = () => {
   ]
 
   return (
-    <nav
+    <motion.nav initial={{y:-100,opacity:0}} whileInView={{y:0,opacity:1}} transition={{duration:1, delay:0.4,y:{type:"spring",stiffness:60},opacity:{duration:0.2},ease:"easeOut"}} animate={{opacity:1}}
       className={`section-padding-x py-4 fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${
         scrolled ? 'bg-white/80 backdrop-blur-sm shadow-md' : 'bg-transparent'
       }`}
@@ -56,7 +56,7 @@ const Navbar = () => {
           <Button className="bg-Secondary py-2.5 px-6">Sign Up / Log In</Button>
         </div>
       </div>
-    </nav>
+    </motion.nav>
   )
 }
 
