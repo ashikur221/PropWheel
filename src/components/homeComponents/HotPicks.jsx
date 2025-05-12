@@ -3,20 +3,40 @@ import Title from "../common/Title";
 import hot1 from "../../assets/images/hot1.png";
 import hot2 from "../../assets/images/hot2.png";
 import hot3 from "../../assets/images/hot3.png";
-
+import { motion } from "framer-motion";
 const HotPicks = () => {
+    const MotionTitle = motion(Title);
   return (
     <div className="section-padding-x">
-      <Title
+      <MotionTitle
+                initial={{ y: 80, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          // viewport={{ once: true, amount: 0.3 }}
+          transition={{
+            delay: 0.3,
+            y: { type: "tween", stiffness: 60 },
+            opacity: { duration: 0.3, ease: "easeOut" }
+          }}
         className="text-center mb-12 max-w-[600px] w-full mx-auto"
         level="title48"
       >
         Snappy's <span className="text-Primary">Hot Picks</span> Bite-sized
         deals. Big-time value.
-      </Title>
+      </MotionTitle>
 
       <div className="flex w-full items-center gap-6 h-[374px]">
-          <div className="w-[20%] h-full relative group overflow-hidden">
+          <motion.div 
+          initial={{ x: -100, opacity: 0 }}
+          whileInView={{ x: 0, opacity: 1 }}
+          transition={{
+            duration: 1,
+            delay: 1,
+            x: { type: "spring", stiffness: 60 },
+            opacity: { duration: 0.2 },
+            ease: "easeOut",
+
+          }}
+          className="w-[20%] h-full relative group overflow-hidden">
           <img
             src={hot1}
             alt="Hot Pick 3"
@@ -35,8 +55,18 @@ const HotPicks = () => {
              $99,000*
               </Title>
           </div>
-        </div>
-        <div className="w-[60%] h-full relative group overflow-hidden ">
+        </motion.div>
+        <motion.div 
+        initial={{ y: 300, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          transition={{
+            duration: 1,
+            delay: 1,
+            y: { type: "spring", stiffness: 60 },
+            opacity: { duration: 0.2 },
+            ease: "easeOut",
+          }}
+        className="w-[60%] h-full relative group overflow-hidden ">
           <img
             src={hot2}
             alt="Hot Pick 2"
@@ -55,8 +85,18 @@ const HotPicks = () => {
              $99,000*
               </Title>
           </div>
-        </div>
-        <div className="w-[20%] h-full relative group overflow-hidden">
+        </motion.div>
+        <motion.div
+          initial={{ x: 100, opacity: 0 }}
+          whileInView={{ x: 0, opacity: 1 }}
+          transition={{
+            duration: 1,
+            delay: 1,
+            x: { type: "spring", stiffness: 60 },
+            opacity: { duration: 0.2 },
+            ease: "easeOut",
+          }}
+        className="w-[20%] h-full relative group overflow-hidden">
           <img
             src={hot3}
             alt="Hot Pick 3"
@@ -75,7 +115,7 @@ const HotPicks = () => {
              $99,000*
               </Title>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

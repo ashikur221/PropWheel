@@ -69,8 +69,8 @@ const ExploreCategories = () => {
       whileInView={{ y: 0, opacity: 1 }}
       // viewport={{ once: true, amount: 0.3 }}
       transition={{
-        delay: 0.5 * index,
-        y: { type: "spring", },
+        delay: 0.3,
+        y: { type: "spring", stiffness: 60 },
         opacity: { duration: 0.3, ease: "easeOut" }
       }}
       key={index}
@@ -83,11 +83,11 @@ const ExploreCategories = () => {
       />
       <div className="absolute left-0 rounded-b-12 bottom-0 w-full h-[76px] bg-custom2">
         <motion.h3
-          initial={{ y: 50, opacity: 0 }}
+          initial={{ y: 80, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           // viewport={{ once: true, amount: 0.3 }}
           transition={{
-            delay: 0.2 + 0.1 * index,
+            delay: 0.3,
             y: { type: "tween", stiffness: 60 },
             opacity: { duration: 0.3, ease: "easeOut" }
           }}
