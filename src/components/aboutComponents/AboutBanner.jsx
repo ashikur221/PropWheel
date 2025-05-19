@@ -9,7 +9,7 @@ const AboutBanner = () => {
     const MotionTitle = motion(Title);
 
     return (
-        <section className="relative w-full section-padding-x h-screen overflow-hidden">
+        <section className="relative w-full section-padding-x h-[250px] md:h-screen overflow-hidden">
             {/* Video Background */}
 
             <img
@@ -54,7 +54,7 @@ const AboutBanner = () => {
                             ease: "easeOut",
                         }}
                         viewport={{ once: true }}
-                        className="leading-custom mt-6 max-w-[970px] w-full  text-center mx-auto text-2xl font-opensans"
+                        className="leading-custom md:mt-6 max-w-[970px] w-full  text-center mx-auto md:text-2xl font-opensans"
                         
                     >
                         From heavy-duty haulers to light utility trailers — find it all here.

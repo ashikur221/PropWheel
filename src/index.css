@@ -20,6 +20,7 @@ body {
   --color-Dark: #191919;
   --color-bg-custom:linear-gradient(red, yellow);
   --color-bg-custom2:linear-gradient(0deg, #015289 8.05%, rgba(0, 0, 0, 0.30) 100%);
+  --color-grayText: #5A5C5F;
 
   /* breakpoint */
   --breakpoint-xxs: 390px;
