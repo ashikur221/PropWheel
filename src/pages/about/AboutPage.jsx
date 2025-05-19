@@ -3,6 +3,7 @@ import AboutSection from '@/components/aboutComponents/AboutSection';
 import ChooseSection from '@/components/aboutComponents/ChooseSection';
 import ServiceSection from '@/components/aboutComponents/ServiceSection';
 import WhoSection from '@/components/aboutComponents/WhoSection';
+import OurClientSay from '@/components/homeComponents/OurClientSay';
 import React from 'react';
 import { ScrollRestoration } from 'react-router-dom';
 
@@ -15,6 +16,7 @@ const AboutPage = () => {
             <ServiceSection />
             <ChooseSection />
             <WhoSection />
+            <OurClientSay />
         </div>
     );
 };

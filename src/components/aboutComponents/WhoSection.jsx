@@ -31,7 +31,7 @@ const WhoSection = () => {
                 {/* Right Content */}
                 <div className="w-full lg:w-[40%] space-y-6 ">
                     <motion.div
-                        variants={SlideUp(0.4)}
+                        variants={SlideUp(0.1)}
                         initial="initial"
                         whileInView={"animate"}
                         viewport={{ once: true }}
@@ -64,7 +64,7 @@ const WhoSection = () => {
                                         className="text-2xl md:text-3xl font-bold text-black"
                                         start={0}
                                         end={end}
-                                        duration={2}
+                                        duration={5}
                                         suffix={label === 'Years of experience' ? '+' : '+'}
                                     />
                                 )}
