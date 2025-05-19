@@ -46,7 +46,7 @@ const exploreCategories = [
 const ExploreCategories = () => {
   const MotionTitle = motion(Title);
   return (
-    <div className="section-padding-x">
+    <div className="">
 <MotionTitle
   initial={{ y: 50, opacity: 0 }}
   whileInView={{ y: 0, opacity: 1 }}
@@ -55,6 +55,7 @@ const ExploreCategories = () => {
     y: { type: "spring", stiffness: 60 },
     opacity: { duration: 0.2, ease: "easeOut" }
   }}
+  viewport={{ once: true }}
   className="text-center mb-12"
   level="title48"
 >
@@ -73,6 +74,7 @@ const ExploreCategories = () => {
         y: { type: "spring", stiffness: 60 },
         opacity: { duration: 0.3, ease: "easeOut" }
       }}
+      viewport={{ once: true }}
       key={index}
       className="relative max-w-[365px] hover:border-Secondary duration-300 border-6 rounded-12"
     >
@@ -91,6 +93,7 @@ const ExploreCategories = () => {
             y: { type: "tween", stiffness: 60 },
             opacity: { duration: 0.3, ease: "easeOut" }
           }}
+          viewport={{ once: true }}
           className="absolute flex items-center justify-center w-full h-full text-white"
         >
           {item.name}

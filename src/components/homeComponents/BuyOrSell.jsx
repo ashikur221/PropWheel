@@ -1,10 +1,17 @@
 import React from 'react'
 import truck from '../../assets/images/truck.png'
 import Button from '../common/Button'
+import { motion } from 'framer-motion'
+import { Zooming } from '@/animation/animate'
 
 const BuyOrSell = () => {
   return (
-    <div className="section-padding-x pb-20">
+    <motion.div
+      variants={Zooming(0.4)}
+      initial="initial"
+      whileInView={"animate"}
+      viewport={{ once: true }}
+      className=" ">
       <div className="relative w-full h-[500px] ">
         <img src={truck} alt="Truck Banner" className="w-full h-full object-cover rounded-12" />
 
@@ -17,7 +24,7 @@ const BuyOrSell = () => {
           <Button className="mt-6 bg-Secondary">Contact Us</Button>
         </div>
       </div>
-    </div>
+    </motion.div>
   )
 }
 

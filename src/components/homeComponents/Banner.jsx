@@ -38,6 +38,7 @@ const Banner = () => {
             animate={{ opacity: 1 }}
             className="leading-custom"
             level="title64"
+            viewport={{ once: true }}
           >
             A smarter way to buy and sell - Cars, Boats, Bikes, Trailers,
             Trucks, Machinery, Property and more.
@@ -53,6 +54,7 @@ const Banner = () => {
               opacity: { duration: 0.6 },
               ease: "easeOut",
             }}
+            viewport={{ once: true }}
             className="leading-custom mt-6 max-w-[970px] w-full"
             level="title24"
           >
@@ -70,6 +72,7 @@ const Banner = () => {
               opacity: { duration: 0.2 },
               ease: "easeOut",
             }}
+            viewport={{ once: true }}
             animate={{ opacity: 1 }}
             className="w-full mt-8"
           >

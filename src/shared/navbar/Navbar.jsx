@@ -34,7 +34,7 @@ const Navbar = () => {
         ease: "easeOut",
       }}
       animate={{ opacity: 1 }}
-      className={`section-padding-x py-4 fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${
+      className={`section-padding-x hidden md:block py-4 fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${
         scrolled ? "bg-white/80 backdrop-blur-sm shadow-md" : "bg-transparent"
       }`}
     >

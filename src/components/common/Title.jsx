@@ -2,8 +2,8 @@ import React, { forwardRef } from 'react'
 import clsx from 'clsx'
 
 const sizeMap = {
-  title64: 'text-[64px] sm:text-5xl font-bold',
-  title48: 'text-3xl sm:text-4xl font-semibold',
+  title64: 'text-[34px] sm:text-6xl font-bold',
+  title48: 'text-3xl sm:text-5xl font-semibold',
   title24: 'text-xl sm:text-2xl font-medium',
   title20: 'text-lg sm:text-xl font-semibold',
   title18: 'text-base sm:text-lg font-medium',
