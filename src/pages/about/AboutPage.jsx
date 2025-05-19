@@ -2,15 +2,19 @@ import AboutBanner from '@/components/aboutComponents/AboutBanner';
 import AboutSection from '@/components/aboutComponents/AboutSection';
 import ChooseSection from '@/components/aboutComponents/ChooseSection';
 import ServiceSection from '@/components/aboutComponents/ServiceSection';
+import WhoSection from '@/components/aboutComponents/WhoSection';
 import React from 'react';
+import { ScrollRestoration } from 'react-router-dom';
 
 const AboutPage = () => {
     return (
         <div>
-            <AboutBanner/>
-            <AboutSection/>
-            <ServiceSection/>
-            <ChooseSection/>
+            <ScrollRestoration />
+            <AboutBanner />
+            <AboutSection />
+            <ServiceSection />
+            <ChooseSection />
+            <WhoSection />
         </div>
     );
 };

@@ -43,6 +43,7 @@ const ServiceSection = () => {
                         opacity: { duration: 0.2 },
                         ease: "easeOut",
                     }}
+                    viewport={{ once: true }}
                     className='text-Grey mt-6' level='title16'>Buying or selling a trailer has never been easier. Our platform is built to make the process simple, fast, and hassle-free. Just follow a few easy steps to get started and you're on your way.</MotionTitle>
             </div>
             <div className='md:w-[60%] grid grid-cols-1 md:grid-cols-2 gap-10'>
