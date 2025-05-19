@@ -15,7 +15,7 @@ const WhoSection = () => {
     }, [inView]);
 
     return (
-        <div className='section-padding-x py-16'>
+        <div className=''>
             <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
 
                 {/* Left Image */}

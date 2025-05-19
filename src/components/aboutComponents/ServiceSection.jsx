@@ -19,7 +19,7 @@ const data = [
 const ServiceSection = () => {
     const MotionTitle = motion(Title);
     return (
-        <div className='section-padding-x section-padding-y flex flex-col md:flex-row gap-5 md:gap-20 w-full'>
+        <div className=' flex flex-col md:flex-row gap-5 md:gap-20 w-full'>
             <div className='md:w-[40%]'>
                 <MotionTitle
                     initial={{ x: -100, opacity: 0 }}
@@ -54,6 +54,7 @@ const ServiceSection = () => {
                                 className='hidden md:block'
                                 initial={{ x: -100, opacity: 0 }}
                                 whileInView={{ x: 0, opacity: 1 }}
+                                viewport={{ once: true }}
                                 transition={{ duration: 1, delay: 1, x: { type: "spring", stiffness: 60 }, opacity: { duration: 0.2 }, ease: "easeOut", }}
                             >
                                 {item.icons}

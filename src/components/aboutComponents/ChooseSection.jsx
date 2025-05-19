@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 
 const ChooseSection = () => {
     return (
-        <div className="section-padding-y mx-8">
+        <div className=" mx-8">
             <div className=" relative w-full h-[600px] rounded-2xl overflow-hidden">
                 {/* Background Image */}
                 <img

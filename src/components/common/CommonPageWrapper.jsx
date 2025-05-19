@@ -1,11 +1,7 @@
-import React from 'react';
-
-const CommonPageWrapper = () => {
+export const CommonPageWrapper = ({ children, pdy = true }) => {
     return (
-        <div>
-            
+        <div className={`section-padding-x section-padding-y flex flex-col gap-[45px] xmd:gap-[140px] ${pdy ? '' : ''}`}>
+            {children}
         </div>
     );
 };
-
-export default CommonPageWrapper;

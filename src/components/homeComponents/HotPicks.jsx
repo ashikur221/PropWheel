@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 const HotPicks = () => {
     const MotionTitle = motion(Title);
   return (
-    <div className="section-padding-x">
+    <div className="">
       <MotionTitle
                 initial={{ y: 80, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}

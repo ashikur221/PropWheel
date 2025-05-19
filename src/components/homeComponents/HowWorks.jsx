@@ -25,7 +25,7 @@ const data = [
 const HowWorks = () => {
   const MotionTitle = motion(Title);
   return (
-    <div className='section-padding-x flex gap-20 w-full'>
+    <div className=' flex gap-20 w-full'>
       <div className='w-[40%]'>
         <MotionTitle
           initial={{ x: -100, opacity: 0 }}

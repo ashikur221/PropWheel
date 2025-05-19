@@ -8,7 +8,7 @@ import { SlideLeft, SpringFromLeft, Zooming } from '@/animation/animate';
 
 const AboutSection = () => {
     return (
-        <div className='flex flex-col md:flex-row justify-between gap-10 md:gap-16 items-center section-padding-x section-padding-y'>
+        <div className='flex flex-col md:flex-row justify-between gap-10 md:gap-16 items-center '>
             {/* Image Grid Section */}
             <div className="w-full md:w-1/2 space-y-4 md:space-y-6">
                 <div className="flex flex-row gap-4 md:gap-6 justify-between">
