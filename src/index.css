@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
 @import "tailwindcss";
 
 @import "tw-animate-css";
@@ -10,6 +11,7 @@ body {
 @theme {
   /* font */
   --font-lexend: "Lexend", sans-serif;
+  --font-opensans: "Open Sans", sans-serif;
   /* color */
 
   --color-Primary: #015289;

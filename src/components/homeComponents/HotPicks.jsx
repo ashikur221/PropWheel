@@ -17,6 +17,7 @@ const HotPicks = () => {
             y: { type: "tween", stiffness: 60 },
             opacity: { duration: 0.3, ease: "easeOut" }
           }}
+          viewport={{ once: true }}
         className="text-center mb-12 max-w-[600px] w-full mx-auto"
         level="title48"
       >
@@ -36,6 +37,7 @@ const HotPicks = () => {
             ease: "easeOut",
 
           }}
+          viewport={{ once: true }}
           className="w-[20%] h-full relative group overflow-hidden">
           <img
             src={hot1}
@@ -66,6 +68,7 @@ const HotPicks = () => {
             opacity: { duration: 0.2 },
             ease: "easeOut",
           }}
+          viewport={{ once: true }}
         className="w-[60%] h-full relative group overflow-hidden ">
           <img
             src={hot2}
@@ -96,6 +99,7 @@ const HotPicks = () => {
             opacity: { duration: 0.2 },
             ease: "easeOut",
           }}
+          viewport={{ once: true }}
         className="w-[20%] h-full relative group overflow-hidden">
           <img
             src={hot3}

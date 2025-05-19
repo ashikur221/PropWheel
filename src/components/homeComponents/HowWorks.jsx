@@ -34,6 +34,7 @@ transition={{
   opacity: { duration: 0.2 },
   ease: "easeOut",
 }}
+viewport={{ once: true }}
 className='' level='title48'>How it works</MotionTitle>
 <MotionTitle 
 initial={{ y: 100, opacity: 0 }}
@@ -66,6 +67,7 @@ className='text-Grey mt-6' level='title16'>Buying or selling a trailer has never
                   opacity: { duration: 0.2 },
                   ease: "easeOut",
                 }}
+                viewport={{ once: true }}
                 level={'title24'}>
                     <span>{index+1}. </span>
                     {item.title}</MotionTitle>
@@ -79,6 +81,7 @@ className='text-Grey mt-6' level='title16'>Buying or selling a trailer has never
                   opacity: { duration: 0.2 },
                   ease: "easeOut",
                 }}
+                viewport={{ once: true }}
                 className='text-Grey' level={'title16'}>{item.description}</MotionTitle>
                 </div>
                 </div>
