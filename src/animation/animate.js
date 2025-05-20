@@ -2,7 +2,7 @@ import { scale } from "framer-motion";
 
 export const SlideUp = (delay) => {
     return {
-        initial: {
+        initial: {   
             y: 50,
             opacity: 0,
         },

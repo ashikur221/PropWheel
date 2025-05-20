@@ -1,8 +1,7 @@
 import banner from '@/assets/images/aboutBanner.png';
 import { motion } from "framer-motion";
 import Title from '../common/Title';
-import Button from "../common/Button";
-import { FaSearch } from "react-icons/fa";
+
 
 
 const AboutBanner = () => {
