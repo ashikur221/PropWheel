@@ -1,0 +1,154 @@
+import contact1 from '@/assets/images/contact1.png';
+import contact2 from '@/assets/images/contact2.png';
+import contact3 from '@/assets/images/contact3.png';
+import contact4 from '@/assets/images/contact4.png';
+import Title from '../common/Title';
+import { useForm } from 'react-hook-form';
+
+const ContactForm = () => {
+    const { register, handleSubmit, formState: { errors }, reset } = useForm();
+
+    const onSubmit = (data) => {
+        console.log('Form Data: ', data);
+        reset();
+    }
+
+    return (
+        <div className='flex flex-col gap-5 lg:gap-8 lg:flex-row'>
+            {/* Left Section - Images & Contact Info */}
+            <div className="lg:w-1/2 space-y-4 md:space-y-6">
+                {/* Top Image Grid */}
+                <div className="grid grid-cols-2 gap-3 md:gap-4">
+                    <div className="relative h-40 sm:h-48 md:h-52 lg:h-60">
+                        <img
+                            src={contact1}
+                            className='w-full h-full object-cover rounded-xl lg:rounded-2xl'
+                            alt="Contact visual 1"
+                        />
+                    </div>
+                    <div className="relative h-40 sm:h-48 md:h-52 lg:h-60">
+                        <img
+                            src={contact2}
+                            className='w-full h-full object-cover rounded-xl lg:rounded-2xl'
+                            alt="Contact visual 2"
+                        />
+                    </div>
+                </div>
+
+                {/* Contact Info Card */}
+                <div className="bg-[#015289] text-white p-4 md:p-6 rounded-xl lg:rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div className="text-center md:text-left space-y-2">
+                        <Title level="title24" className="!text-white">We’re here to help.</Title>
+                        <p className="text-sm md:text-base">Have questions? Reach out anytime</p>
+                    </div>
+                    <div className="bg-white p-3 md:p-4 text-black rounded-xl w-full md:w-auto md:min-w-[200px]">
+                        <p className="text-sm md:text-base">
+                            <span className="font-semibold">Email:</span> info@gmail.com
+                        </p>
+                    </div>
+                </div>
+
+                {/* Bottom Image Grid */}
+                <div className="grid grid-cols-2 gap-3 md:gap-4">
+                    <div className="relative h-40 sm:h-48 md:h-52 lg:h-60">
+                        <img
+                            src={contact3}
+                            className='w-full h-full object-cover rounded-xl lg:rounded-2xl'
+                            alt="Contact visual 3"
+                        />
+                    </div>
+                    <div className="relative h-40 sm:h-48 md:h-52 lg:h-60">
+                        <img
+                            src={contact4}
+                            className='w-full h-full object-cover rounded-xl lg:rounded-2xl'
+                            alt="Contact visual 4"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            {/* Right Section - Contact Form */}
+            <div className="lg:w-1/2 border border-Primary rounded-xl lg:rounded-2xl">
+                <div className="p-4 md:p-6 lg:p-8">
+                    <h2 className="text-xl md:text-2xl font-semibold mb-3 md:mb-4">Contact Us</h2>
+                    <p className="text-sm md:text-base mb-4 md:mb-6 text-gray-600">
+                        Lorem Ipsum Leo Tellus Quam Risus Eget Tempus Integer.
+                    </p>
+
+                    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 md:space-y-5">
+                        {/* Name Field */}
+                        <div>
+                            <label htmlFor="" className='text-xl'>Name</label>
+                            <input
+                                {...register("name", { required: "Name is required" })}
+                                placeholder="Enter Name Here"
+                                className="w-full p-3 md:p-3.5 border rounded-lg text-sm md:text-base focus:ring-2 focus:ring-[#015289] focus:border-transparent"
+                            />
+                            {errors.name && (
+                                <p className="text-red-500 text-xs md:text-sm mt-1">{errors.name.message}</p>
+                            )}
+                        </div>
+
+                        {/* Email Field */}
+                        <div>
+                            <label htmlFor="" className='text-xl'>Email</label>
+
+                            <input
+                                {...register("email", {
+                                    required: "Email is required",
+                                    pattern: {
+                                        value: /^\S+@\S+$/i,
+                                        message: "Invalid email address",
+                                    },
+                                })}
+                                placeholder="Enter Email Here"
+                                className="w-full p-3 md:p-3.5 border rounded-lg text-sm md:text-base focus:ring-2 focus:ring-[#015289] focus:border-transparent"
+                            />
+                            {errors.email && (
+                                <p className="text-red-500 text-xs md:text-sm mt-1">{errors.email.message}</p>
+                            )}
+                        </div>
+
+                        {/* Subject Field */}
+                        <div>
+                            <label htmlFor="" className='text-xl'>Subject</label>
+                            <input
+                                {...register("subject", { required: "Subject is required" })}
+                                placeholder="Subject"
+                                className="w-full p-3 md:p-3.5 border rounded-lg text-sm md:text-base focus:ring-2 focus:ring-[#015289] focus:border-transparent"
+                            />
+                            {errors.subject && (
+                                <p className="text-red-500 text-xs md:text-sm mt-1">{errors.subject.message}</p>
+                            )}
+                        </div>
+
+                        {/* Message Field */}
+                        <div className='' >
+                            <label htmlFor="" className='text-xl'>Message</label>
+
+                            <textarea
+                                rows="4"
+                                {...register("message", { required: "Message is required" })}
+                                placeholder="Write your message here"
+                                className=" w-full p-3 md:p-3.5 border rounded-lg text-sm md:text-base focus:ring-2 focus:ring-[#015289] focus:border-transparent bg-red-50"
+                            />
+                            {errors.message && (
+                                <p className="text-red-500 text-xs md:text-sm mt-1">{errors.message.message}</p>
+                            )}
+                        </div>
+
+                        {/* Submit Button */}
+                        <button
+                            type="submit"
+                            className=" bg-[#015289] text-white px-6 py-2.5 md:px-8 md:py-3 rounded-lg hover:bg-[#013d64] transition-colors text-sm md:text-base font-medium w-full md:w-auto"
+                        >
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default ContactForm;
