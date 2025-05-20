@@ -17,7 +17,7 @@ const CreateAddForm = () => {
           {/* basic information */}
           <h2 className="text-xl font-medium mb-4">Basic Information</h2>
 
-          <div className="flex flex-col md:flex-row gap-4">
+          <div className="flex flex-col md:flex-row gap-5 mb-4">
             <div className="w-full md:w-1/2">
               <label
                 htmlFor="listing-title"
@@ -29,7 +29,7 @@ const CreateAddForm = () => {
                 id="listing-title"
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg  focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
-                placeholder="Enter listing title"
+                placeholder="Name"
               />
             </div>
 
@@ -41,30 +41,27 @@ const CreateAddForm = () => {
                 id="category"
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
-                placeholder="Enter category"
+                placeholder="Name"
               />
             </div>
           </div>
           <div className="flex flex-col mt-3">
             <div className="w-full md:w-1/2">
-              <label
-                htmlFor="listing-title"
-                className="block  font-medium mb-3"
-              >
+              <label htmlFor="condition" className="block  font-medium mb-3">
                 Condition
               </label>
               <input
                 id="condition"
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg  focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
-                placeholder="Enter listing title"
+                placeholder="Name"
               />
             </div>
           </div>
 
           {/* Trailer details */}
           <h2 className="text-xl font-medium mb-4 mt-8">Trailer Details</h2>
-          <div className="flex flex-col md:flex-row gap-4 my-4">
+          <div className="flex flex-col md:flex-row gap-5 my-4">
             <div className="w-full md:w-1/2">
               <label htmlFor="Year" className="block  font-medium mb-3">
                 Year
@@ -73,7 +70,7 @@ const CreateAddForm = () => {
                 id="listing-title"
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg  focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
-                placeholder="Enter listing title"
+                placeholder="Name"
               />
             </div>
 
@@ -89,19 +86,16 @@ const CreateAddForm = () => {
               />
             </div>
           </div>
-          <div className="flex flex-col md:flex-row gap-4 mb-4">
+          <div className="flex flex-col md:flex-row gap-5 mb-4">
             <div className="w-full md:w-1/2">
-              <label
-                htmlFor="Brand"
-                className="block  font-medium mb-3"
-              >
+              <label htmlFor="Brand" className="block  font-medium mb-3">
                 Brand
               </label>
               <input
                 id="listing-title"
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg  focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
-                placeholder="Enter listing title"
+                placeholder="Name"
               />
             </div>
 
@@ -113,63 +107,48 @@ const CreateAddForm = () => {
                 id="category"
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
-                placeholder="Enter category"
+                placeholder="Name"
               />
             </div>
           </div>
-          <div className="flex flex-col md:flex-row gap-4 mb-4">
+          <div className="flex flex-col md:flex-row gap-5 mb-4">
             <div className="w-full md:w-1/2">
-              <label
-                htmlFor="Weight"
-                className="block  font-medium mb-3"
-              >
-              Weight
+              <label htmlFor="weight" className="block  font-medium mb-3">
+                Weight
               </label>
               <input
                 id="listing-title"
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg  focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
-                placeholder="Enter listing title"
+                placeholder="Name"
               />
             </div>
 
             <div className="w-full md:w-1/2">
-              <label htmlFor="category" className="block  font-medium mb-3">
-                Category
+              <label htmlFor="length" className="block  font-medium mb-3">
+                Length
               </label>
               <input
                 id="category"
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
-                placeholder="Enter category"
+                placeholder="Name"
               />
             </div>
           </div>
-          <div className="flex flex-col md:flex-row gap-4">
+
+          {/* Pricing*/}
+          <h2 className="text-xl font-medium mb-4 mt-8">Pricing</h2>
+          <div className="flex flex-col mt-3">
             <div className="w-full md:w-1/2">
-              <label
-                htmlFor="listing-title"
-                className="block  font-medium mb-3"
-              >
-                Listing Title
+              <label htmlFor="price" className="block  font-medium mb-3">
+                Price
               </label>
               <input
-                id="listing-title"
+                id="price"
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg  focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
-                placeholder="Enter listing title"
-              />
-            </div>
-
-            <div className="w-full md:w-1/2">
-              <label htmlFor="category" className="block  font-medium mb-3">
-                Category
-              </label>
-              <input
-                id="category"
-                className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
-                type="text"
-                placeholder="Enter category"
+                placeholder="Name"
               />
             </div>
           </div>
