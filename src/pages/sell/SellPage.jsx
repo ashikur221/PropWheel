@@ -1,7 +1,8 @@
 import React from "react";
-import image from "../../assets/images/sellerbg.png";
+import image from "../../assets/images/sellerimage.png";
 import { motion } from "framer-motion";
 import { SlideLeft, SlideRight } from "@/animation/animate";
+import { Link } from "react-router-dom";
 
 const SellPage = () => {
   return (
@@ -29,9 +30,11 @@ const SellPage = () => {
               Lorem ipsum dolor sit amet consectetur. Et fermentum sagittis
               viverra mi egestas at feugiat.
             </p>
-            <button className="px-4 py-2 bg-Primary rounded-lg text-white mt-6">
-              Get Started
-            </button>
+            <Link to={"/create-ads"}>
+              <button className="px-4 py-2 bg-Primary rounded-lg text-white mt-6">
+                Get Started
+              </button>
+            </Link>
           </div>
         </motion.div>
 

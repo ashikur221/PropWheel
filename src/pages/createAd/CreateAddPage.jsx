@@ -1,11 +1,12 @@
-import React from 'react';
+import CreateAddBanner from "@/components/createAddComponent/CreateAddBanner";
+import React from "react";
 
 const CreateAddPage = () => {
-    return (
-        <div>
-            crate add
-        </div>
-    );
+  return (
+    <>
+      <CreateAddBanner />
+    </>
+  );
 };
 
 export default CreateAddPage;
