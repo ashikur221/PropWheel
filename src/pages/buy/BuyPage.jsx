@@ -1,11 +1,14 @@
-import React from 'react';
+import BuyBanner from "@/components/buyComponents/BuyBanner";
+import React from "react";
+import { ScrollRestoration } from "react-router-dom";
 
 const BuyPage = () => {
-    return (
-        <div>
-            buy page.
-        </div>
-    );
+  return (
+    <>
+    <ScrollRestoration />
+      <BuyBanner />
+    </>
+  );
 };
 
 export default BuyPage;

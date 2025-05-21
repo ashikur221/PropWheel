@@ -27,7 +27,7 @@ const CreateAddBanner = () => {
           variants={SlideLeft(0.2)}
           initial="initial"
           animate="animate"
-          className="text-[16px] w-[94%] mx-auto text-[#FFFFFF] font-extralight mb-2"
+          className="text-[16px] w-[95%] mx-auto text-[#FFFFFF] font-extralight"
         >
           It only takes a few minutes to get your trailer in front of serious
           buyers. Start by filling in the details below.
