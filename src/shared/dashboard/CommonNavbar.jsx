@@ -7,10 +7,10 @@ import Title from "@/components/common/Title";
 
 const CommonNavbar = () => {
     return (
-        <div className=" flex items-center justify-between w-full gap-6 sticky top-6 py-2 px-4 bg-white shadow-lg ">
+        <div className=" flex items-center justify-between w-full gap-6 sticky  py-2 px-4 bg-white shadow-md ">
             {/* Search Area */}
-            <div className="p-4 max-w-[718px] w-full rounded-[16px] flex items-center gap-2  bg-white/5">
-                <Title level="title24">Dashboard</Title>
+            <div className="p-4 max-w-[718px] ml-10 w-full rounded-[16px] flex items-center gap-2  bg-white/5">
+                <Title level="title24 ">Dashboard</Title>
             </div>
 
             <div className=" flex items-center gap-4">
