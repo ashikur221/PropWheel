@@ -2,11 +2,12 @@ import React from "react";
 import image from "../../assets/images/sellerimage.png";
 import { motion } from "framer-motion";
 import { SlideLeft, SlideRight } from "@/animation/animate";
-import { Link } from "react-router-dom";
+import { Link, ScrollRestoration } from "react-router-dom";
 
 const SellPage = () => {
   return (
     <div
+    
       className="min-h-screen flex justify-center items-center px-4 py-8 mb-8"
       style={{
         backgroundImage: `linear-gradient(0deg, #00000066, #00000066), url(${image})`,
@@ -15,6 +16,8 @@ const SellPage = () => {
         backgroundRepeat: "no-repeat",
       }}
     >
+
+      <ScrollRestoration/>
       <div className="flex flex-col md:flex-row items-center gap-6">
         <motion.div
           variants={SlideRight(0.2)}

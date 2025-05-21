@@ -11,15 +11,17 @@ import { ScrollRestoration } from "react-router-dom";
 const Home = () => {
   return <div className="">
     <ScrollRestoration />
-    <Banner />
-    <CommonPageWrapper>
 
+    <Banner />
+
+    <CommonPageWrapper>
       <ExploreCategories />
       <HotPicks />
     </CommonPageWrapper>
-    <OurClientSay />
-    <CommonPageWrapper>
 
+    <OurClientSay />
+
+    <CommonPageWrapper>
       <HowWorks />
       <BuyOrSell />
     </CommonPageWrapper>

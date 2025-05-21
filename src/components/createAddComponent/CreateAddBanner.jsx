@@ -6,7 +6,7 @@ import { SlideRight } from "@/animation/animate";
 const CreateAddBanner = () => {
   return (
     <div
-      className="min-h-screen flex justify-center items-center px-4 py-8 mb-22"
+      className="h-[250px] md:min-h-screen flex justify-center items-center px-4 py-8 mb-22"
       style={{
         backgroundImage: `linear-gradient(0deg, #00000066, #00000066), url(${image})`,
         backgroundSize: "cover",

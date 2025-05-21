@@ -20,7 +20,7 @@ const BuyOrSell = () => {
 
         {/* Centered Content */}
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-          <h1 className="text-white text-4xl font-semibold">Buy or Sell</h1>
+          <h1 className="text-white text-4xl font-semibold">Buy or sell in a Snap.</h1>
           <Button className="mt-6 bg-Secondary">Contact Us</Button>
         </div>
       </div>
