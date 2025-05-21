@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import logo from "../../assets/logo/CreateLogo.png";
 import { motion } from "framer-motion";
 import { SlideUp } from "@/animation/animate";
@@ -6,12 +6,23 @@ import Title from "../common/Title";
 import { useForm } from "react-hook-form";
 
 const CreateAddForm = () => {
+  const fileInputRef = useRef(null);
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm();
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setValue("photo", file);
+    }
+  };
 
+  const handleImageClick = () => {
+    fileInputRef.current.click();
+  };
   const onSubmit = (data) => {
     console.log(data);
   };
@@ -304,17 +315,27 @@ const CreateAddForm = () => {
             </div>
           </div>
 
-          {/* Description */}
+          {/* upload photos */}
           <h2 className="text-xl font-medium mb-4 mt-8">Photos</h2>
           <div className="w-full mt-3">
             <label htmlFor="photos" className="block font-medium mb-3">
               Upload Photos
             </label>
-            <div className="flex justify-center items-center w-full min-h-[200px] sm:min-h-[300px] md:min-h-[400px] bg-white px-4 py-3 text-[#5A5C5F] rounded-lg">
+            <div
+              onClick={handleImageClick}
+              className="flex justify-center items-center w-full min-h-[200px] sm:min-h-[300px] md:min-h-[400px] bg-white px-4 py-3 text-[#5A5C5F] rounded-lg"
+            >
               <img
                 src={logo}
                 alt="icon"
                 className="max-w-[80%] max-h-[300px] object-contain"
+              />
+              <input
+                type="file"
+                accept="image/*"
+                style={{ display: "none" }}
+                ref={fileInputRef}
+                onChange={handleFileChange}
               />
             </div>
           </div>
