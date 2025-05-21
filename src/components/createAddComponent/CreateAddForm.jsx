@@ -2,20 +2,22 @@ import React from "react";
 import logo from "../../assets/logo/CreateLogo.png";
 import { motion } from "framer-motion";
 import { SlideUp } from "@/animation/animate";
+import Title from "../common/Title";
 
 const CreateAddForm = () => {
   return (
     <div className="py-6 ">
-      <h2 className="text-[#191919] font-bold text-[48px] my-6 text-center">
-        Start by filling in the details below
-      </h2>
+     
+
+      <Title level="title48" className="text-center text-[#191919] text-[48px] ">Start by filling in the details below</Title>
+
       <p className="text-[#5A5C5F] py-4 w-[50%] mx-auto text-center font-light">
         Buying or selling a trailer has never been easier. Our platform is built
         to make the process simple, fast, and hassle-free. Just follow a few
         easy steps to get started and you're on your way.
       </p>
 
-      <div className="w-full md:w-[1520px] mx-auto my-4">
+      <div className="w-full  my-4">
         <motion.form
           variants={SlideUp()}
           initial="initial"

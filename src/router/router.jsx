@@ -11,6 +11,7 @@ import ProtectedRoutes from "./ProtectedRoutes";
 import BuyerLayout from "@/layout/BuyerLayout";
 import BuyerDashboard from "@/pages/dashboardSide/buyerDashboard/BuyerDashboard";
 import SellerDashboard from "@/pages/dashboardSide/sellerDashboard/SellerDashboard";
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -42,6 +43,8 @@ const router = createBrowserRouter([
       }
     ],
   },
+
+
   {
     path: "/buyer-dashboard",
     element: (
