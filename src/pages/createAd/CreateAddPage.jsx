@@ -1,12 +1,14 @@
 import CreateAddBanner from "@/components/createAddComponent/CreateAddBanner";
+import CreateAddContact from "@/components/createAddComponent/CreateAddContact";
 import CreateAddForm from "@/components/createAddComponent/CreateAddForm";
-import React from "react";
+
 
 const CreateAddPage = () => {
   return (
     <>
       <CreateAddBanner />
       <CreateAddForm />
+      <CreateAddContact />
     </>
   );
 };
