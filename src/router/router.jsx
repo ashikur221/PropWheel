@@ -19,6 +19,9 @@ import SellerLayout from "@/layout/SellerLayout";
 import SellerMyAds from "@/pages/dashboardSide/sellerDashboard/SellerMyAds";
 import SellerMessages from "@/pages/dashboardSide/sellerDashboard/SellerMessages";
 import ManageAds from "@/pages/manageAds/ManageAds";
+import Signup from "@/pages/auth/signup/Signup";
+import SignIn from "@/pages/auth/signin/SignIn";
+import Price from "@/pages/price/Price";
 
 const router = createBrowserRouter([
   {
@@ -51,7 +54,7 @@ const router = createBrowserRouter([
       },
       {
         path: "/manage-ads",
-        element: <ManageAds/>
+        element: <ManageAds />
       }
     ],
   },
@@ -106,14 +109,26 @@ const router = createBrowserRouter([
       },
       {
         path: 'seller-messages',
-        element: <SellerMessages/>
+        element: <SellerMessages />
       },
       {
         path: 'seller-settings',
-        element: <SellerMessages/>
+        element: <SellerMessages />
       }
     ]
   },
+  {
+    path: '/signup',
+    element: <Signup />
+  },
+  {
+    path: '/signin',
+    element: <SignIn />
+  },
+  {
+    path: '/price',
+    element: <Price/>
+  }
 
 ]);
 
