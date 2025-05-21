@@ -9,6 +9,7 @@ import {
   Camera,
   ChevronDown,
   ChevronRight,
+  ChevronUp,
 } from "lucide-react";
 
 const BuyCards = () => {
@@ -20,6 +21,9 @@ const BuyCards = () => {
     Weight: false,
     Height: false,
   });
+
+  const [isFeatureModal, setIsFeatureModal] = useState(false);
+  const [selectedOption, setSelectedOption] = useState("Feature");
 
   const toggleSection = (section) => {
     setOpenSections((prev) => ({
@@ -51,9 +55,27 @@ const BuyCards = () => {
       )}
     </div>
   );
+
+  const options = [
+    "Newest",
+    "Price High to Low",
+    "Price Low to High",
+    "Featured",
+    "Year mood (Price High to Low)",
+    "Year mood (Price Low to High)",
+    "Make (A-Z)",
+    "Make (Z-A)",
+    "Last Update",
+  ];
+
+  const handleSelect = (option) => {
+    setSelectedOption(option);
+    setIsFeatureModal(false);
+  };
+
   return (
-    <>
-      <Title level="title48">
+    <div>
+      <Title level="title48" className="mb-8">
         3,330 <span className="text-Primary">Trailers</span> for sale in
         Australia
       </Title>
@@ -68,7 +90,7 @@ const BuyCards = () => {
               </div>
               <p className="text-[#5A5C5F] font-medium">Clear All</p>
             </div>
-            <div className="bg-[#FFF] p-4 mt-5 mb-3 rounded-lg">
+            <div className="bg-[#FFF] p-4 mt-5 mb-3 rounded-lg cursor-pointer">
               {renderSection(
                 "Category",
                 <>
@@ -182,14 +204,46 @@ const BuyCards = () => {
           </div>
         </div>
 
-        <div className="w-full lg:w-[13%]">
-          <div>
+        <div className="w-full lg:w-[15%]">
+          <div className="relative">
+            <div
+              onClick={() => setIsFeatureModal((prev) => !prev)}
+              className="flex justify-between items-center px-4.5 py-3 border border-[#E5E5E5] rounded-lg cursor-pointer"
+            >
+              <p className="font-light">
+                Sort by :{" "}
+                <span className="text-[#1B1B1B] font-medium">
+                  {selectedOption}
+                </span>
+              </p>
+              {isFeatureModal ? (
+                <ChevronUp size={20} />
+              ) : (
+                <ChevronDown size={20} />
+              )}
+            </div>
 
-            <p>Sort</p>
+            {isFeatureModal && (
+              <div className="absolute left-0 w-full bg-[#FFFFFF] px-5 py-4 mt-2 rounded-lg shadow-md text-[14px] font-light space-y-3 z-50">
+                {options.map((option, index) => (
+                  <div key={index}>
+                    <p
+                      onClick={() => handleSelect(option)}
+                      className="hover:text-[#1B1B1B] cursor-pointer"
+                    >
+                      {option}
+                    </p>
+                    {index !== options.length - 1 && (
+                      <hr className="text-[#E5E5E5]" />
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 
