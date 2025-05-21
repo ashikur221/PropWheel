@@ -1,7 +1,7 @@
 import React from "react";
 import image from "../../assets/images/sellerimage.png";
 import { motion } from "framer-motion";
-import { SlideRight } from "@/animation/animate";
+import { SlideLeft, SlideRight } from "@/animation/animate";
 
 const CreateAddBanner = () => {
   return (
@@ -19,14 +19,19 @@ const CreateAddBanner = () => {
           variants={SlideRight(0.2)}
           initial="initial"
           animate="animate"
-          className="text-[#FFFFFF] text-[48px] font-bold mb-6"
+          className="text-[#FFFFFF] text-[32px] md:text-[48px] font-bold mb-6"
         >
           List Your <span className="text-[#87D201]">Trailer</span> for Sale
         </motion.h2>
-        <p className="text-[16px] w-[94%] mx-auto text-[#FFFFFF] font-extralight mb-2">
+        <motion.p
+          variants={SlideLeft(0.2)}
+          initial="initial"
+          animate="animate"
+          className="text-[16px] w-[95%] mx-auto text-[#FFFFFF] font-extralight"
+        >
           It only takes a few minutes to get your trailer in front of serious
           buyers. Start by filling in the details below.
-        </p>
+        </motion.p>
       </div>
     </div>
   );
