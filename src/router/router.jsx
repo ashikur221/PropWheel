@@ -22,6 +22,7 @@ import ManageAds from "@/pages/manageAds/ManageAds";
 import Signup from "@/pages/auth/signup/Signup";
 import SignIn from "@/pages/auth/signin/SignIn";
 import Price from "@/pages/price/Price";
+import BuyDetailsPage from "@/pages/buy/BuyDetailsPage";
 
 const router = createBrowserRouter([
   {
@@ -51,6 +52,10 @@ const router = createBrowserRouter([
       {
         path: "/buy",
         element: <BuyPage />
+      },
+      {
+        path: '/buy-details/:category',
+        element: <BuyDetailsPage/>
       },
       {
         path: "/manage-ads",
@@ -127,7 +132,7 @@ const router = createBrowserRouter([
   },
   {
     path: '/price',
-    element: <Price/>
+    element: <Price />
   }
 
 ]);

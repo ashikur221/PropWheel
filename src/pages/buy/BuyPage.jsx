@@ -7,10 +7,10 @@ import { ScrollRestoration } from "react-router-dom";
 const BuyPage = () => {
   return (
     <>
-    <ScrollRestoration />
+      <ScrollRestoration />
       <BuyBanner />
       <CommonPageWrapper>
-        <BuyCards/>
+        <BuyCards />
       </CommonPageWrapper>
     </>
   );
