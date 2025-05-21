@@ -1,17 +1,40 @@
-import React from "react";
+import React, { useRef } from "react";
 import logo from "../../assets/logo/CreateLogo.png";
 import { motion } from "framer-motion";
 import { SlideUp } from "@/animation/animate";
 import Title from "../common/Title";
+import { useForm } from "react-hook-form";
 
 const CreateAddForm = () => {
+  const fileInputRef = useRef(null);
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    formState: { errors },
+  } = useForm();
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setValue("photo", file);
+    }
+  };
+
+  const handleImageClick = () => {
+    fileInputRef.current.click();
+  };
+  const onSubmit = (data) => {
+    console.log(data);
+  };
   return (
     <div className="py-6 ">
-     
-
-      <Title level="title48" className="text-center text-[#191919] text-[48px] ">Start by filling in the details below</Title>
-
-      <p className="text-[#5A5C5F] py-4 w-[50%] mx-auto text-center font-light">
+      <Title
+        level="title48"
+        className="text-center text-[#191919] text-[32px] md:text-[48px] "
+      >
+        Start by filling in the details below
+      </Title>
+      <p className="text-[#5A5C5F] py-4 w-full lg:w-[50%] mx-auto text-center font-light">
         Buying or selling a trailer has never been easier. Our platform is built
         to make the process simple, fast, and hassle-free. Just follow a few
         easy steps to get started and you're on your way.
@@ -19,6 +42,7 @@ const CreateAddForm = () => {
 
       <div className="w-full  my-4">
         <motion.form
+          onSubmit={handleSubmit(onSubmit)}
           variants={SlideUp()}
           initial="initial"
           whileInView="animate"
@@ -30,17 +54,16 @@ const CreateAddForm = () => {
 
           <div className="flex flex-col md:flex-row gap-5 mb-4">
             <div className="w-full md:w-1/2">
-              <label
-                htmlFor="listing-title"
-                className="block  font-medium mb-3"
-              >
+              <label htmlFor="listingTitle" className="block  font-medium mb-3">
                 Listing Title
               </label>
               <input
                 id="listing-title"
+                {...register("listingTitle", { required: true })}
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg  focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
                 placeholder="Name"
+                required
               />
             </div>
 
@@ -50,9 +73,11 @@ const CreateAddForm = () => {
               </label>
               <input
                 id="category"
+                {...register("category", { required: true })}
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
                 placeholder="Name"
+                required
               />
             </div>
           </div>
@@ -63,9 +88,11 @@ const CreateAddForm = () => {
               </label>
               <input
                 id="condition"
+                {...register("condition", { required: true })}
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg  focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
                 placeholder="Name"
+                required
               />
             </div>
           </div>
@@ -78,10 +105,12 @@ const CreateAddForm = () => {
                 Year
               </label>
               <input
-                id="listing-title"
+                id="year"
+                {...register("year", { required: true })}
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg  focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
                 placeholder="Name"
+                required
               />
             </div>
 
@@ -90,10 +119,12 @@ const CreateAddForm = () => {
                 Make
               </label>
               <input
-                id="category"
+                id="make"
+                {...register("make", { required: true })}
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
                 placeholder="Enter category"
+                required
               />
             </div>
           </div>
@@ -103,10 +134,12 @@ const CreateAddForm = () => {
                 Brand
               </label>
               <input
-                id="listing-title"
+                id="bond"
+                {...register("bond", { required: true })}
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg  focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
                 placeholder="Name"
+                required
               />
             </div>
 
@@ -115,10 +148,12 @@ const CreateAddForm = () => {
                 Model
               </label>
               <input
-                id="category"
+                id="modal"
+                {...register("modal", { required: true })}
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
                 placeholder="Name"
+                required
               />
             </div>
           </div>
@@ -128,10 +163,12 @@ const CreateAddForm = () => {
                 Weight
               </label>
               <input
-                id="listing-title"
+                id="wight"
+                {...register("weight", { required: true })}
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg  focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
                 placeholder="Name"
+                required
               />
             </div>
 
@@ -140,10 +177,12 @@ const CreateAddForm = () => {
                 Length
               </label>
               <input
-                id="category"
+                id="length"
+                {...register("length", { required: true })}
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
                 placeholder="Name"
+                required
               />
             </div>
           </div>
@@ -157,9 +196,11 @@ const CreateAddForm = () => {
               </label>
               <input
                 id="price"
+                {...register("price", { required: true })}
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg  focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
                 placeholder="Name"
+                required
               />
             </div>
           </div>
@@ -168,26 +209,30 @@ const CreateAddForm = () => {
           <h2 className="text-xl font-medium mb-4 mt-8">Location</h2>
           <div className="flex flex-col md:flex-row gap-5 mb-4">
             <div className="w-full md:w-1/3">
-              <label htmlFor="weight" className="block  font-medium mb-3">
+              <label htmlFor="city" className="block  font-medium mb-3">
                 City
               </label>
               <input
-                id="listing-title"
+                id="city"
+                {...register("city", { required: true })}
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg  focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
                 placeholder="Name"
+                required
               />
             </div>
 
             <div className="w-full md:w-1/3">
-              <label htmlFor="length" className="block  font-medium mb-3">
+              <label htmlFor="status" className="block  font-medium mb-3">
                 Status
               </label>
               <input
-                id="category"
+                id="status"
+                {...register("status", { required: true })}
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
                 placeholder="Name"
+                required
               />
             </div>
             <div className="w-full md:w-1/3">
@@ -195,7 +240,8 @@ const CreateAddForm = () => {
                 Zip Code
               </label>
               <input
-                id="category"
+                id="zipCode"
+                {...register("zipCode", { required: true })}
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
                 placeholder="Name"
@@ -207,14 +253,16 @@ const CreateAddForm = () => {
           <h2 className="text-xl font-medium mb-4 mt-8">Description</h2>
           <div className="w-full mt-3 mr-5">
             <div className="w-full">
-              <label htmlFor="price" className="block  font-medium mb-3">
+              <label htmlFor="description" className="block  font-medium mb-3">
                 Detailed Description
               </label>
               <textarea
-                id="price"
-                className="block w-full h-[212px] bg-white px-4 py-3 text-[#5A5C5F] rounded-lg  focus:outline-none focus:ring-2 focus:ring-primary"
+                id="description"
+                {...register("description", { required: true })}
+                className="block w-full min-h-[100px] md:min-h-[212px] bg-white px-4 py-3 text-[#5A5C5F] rounded-lg  focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
                 placeholder="Name"
+                required
               />
             </div>
           </div>
@@ -228,9 +276,11 @@ const CreateAddForm = () => {
               </label>
               <input
                 id="name"
+                {...register("name", { required: true })}
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg  focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
                 placeholder="Name"
+                required
               />
             </div>
 
@@ -239,10 +289,12 @@ const CreateAddForm = () => {
                 Phone Number
               </label>
               <input
-                id="name"
+                id="phoneNumber"
+                {...register("phoneNumber", { required: true })}
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
                 placeholder="Name"
+                required
               />
             </div>
             <div className="w-full md:w-1/3">
@@ -253,32 +305,49 @@ const CreateAddForm = () => {
                 Email Address
               </label>
               <input
-                id="category"
+                id="emailAddress"
+                {...register("emailAddress", { required: true })}
                 className="block w-full bg-white px-4 py-3 text-[#5A5C5F] rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                 type="text"
                 placeholder="Name"
+                required
               />
             </div>
           </div>
 
-          {/* Description */}
+          {/* upload photos */}
           <h2 className="text-xl font-medium mb-4 mt-8">Photos</h2>
-          <div className="w-full mt-3 mr-5">
-            <div className="w-full">
-              <label htmlFor="price" className="block  font-medium mb-3">
-                Upload Photos
-              </label>
-              <div className="flex justify-center items-center w-full h-[412px] bg-white px-4 py-3 text-[#5A5C5F] rounded-lg">
-                <img src={logo} alt="icon" />
-              </div>
+          <div className="w-full mt-3">
+            <label htmlFor="photos" className="block font-medium mb-3">
+              Upload Photos
+            </label>
+            <div
+              onClick={handleImageClick}
+              className="flex justify-center items-center w-full min-h-[200px] sm:min-h-[300px] md:min-h-[400px] bg-white px-4 py-3 text-[#5A5C5F] rounded-lg"
+            >
+              <img
+                src={logo}
+                alt="icon"
+                className="max-w-[80%] max-h-[300px] object-contain"
+              />
+              <input
+                type="file"
+                accept="image/*"
+                style={{ display: "none" }}
+                ref={fileInputRef}
+                onChange={handleFileChange}
+              />
             </div>
           </div>
 
-          <div className="flex justify-center items-center gap-5 mt-6">
+          <div className="flex flex-col xxs:flex-row justify-center items-center gap-5 mt-6">
             <button className="border border-Primary py-[10px] px-[16px] rounded-lg text-sm text-Primary font-medium">
               Preview Listing
             </button>
-            <button className="bg-Primary py-[10px] px-[16px] rounded-lg text-[#fff] text-sm font-medium">
+            <button
+              type="submit"
+              className="bg-Primary py-[10px] px-[16px] rounded-lg text-[#fff] text-sm font-medium"
+            >
               Publish Listing
             </button>
           </div>

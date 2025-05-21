@@ -18,6 +18,7 @@ import BuyerSettings from "@/pages/dashboardSide/buyerDashboard/BuyerSettings";
 import SellerLayout from "@/layout/SellerLayout";
 import SellerMyAds from "@/pages/dashboardSide/sellerDashboard/SellerMyAds";
 import SellerMessages from "@/pages/dashboardSide/sellerDashboard/SellerMessages";
+import ManageAds from "@/pages/manageAds/ManageAds";
 
 const router = createBrowserRouter([
   {
@@ -47,6 +48,10 @@ const router = createBrowserRouter([
       {
         path: "/buy",
         element: <BuyPage />
+      },
+      {
+        path: "/manage-ads",
+        element: <ManageAds/>
       }
     ],
   },

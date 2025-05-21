@@ -7,7 +7,7 @@ import { Link, ScrollRestoration } from "react-router-dom";
 const SellPage = () => {
   return (
     <div
-    
+
       className="min-h-screen flex justify-center items-center px-4 py-8 mb-8"
       style={{
         backgroundImage: `linear-gradient(0deg, #00000066, #00000066), url(${image})`,
@@ -17,7 +17,7 @@ const SellPage = () => {
       }}
     >
 
-      <ScrollRestoration/>
+      <ScrollRestoration />
       <div className="flex flex-col md:flex-row items-center gap-6">
         <motion.div
           variants={SlideRight(0.2)}
@@ -34,7 +34,7 @@ const SellPage = () => {
               viverra mi egestas at feugiat.
             </p>
             <Link to={"/create-ads"}>
-              <button className="px-4 py-2 bg-Primary rounded-lg text-white mt-6">
+              <button className="px-4 py-2 bg-Primary rounded-lg text-white mt-6 cursor-pointer">
                 Get Started
               </button>
             </Link>
@@ -55,9 +55,11 @@ const SellPage = () => {
               Lorem ipsum dolor sit amet consectetur. Et fermentum sagittis
               viverra mi egestas at feugiat.
             </p>
-            <button className="px-4 py-2 bg-Primary rounded-lg text-white mt-6">
-              Manage Ad
-            </button>
+            <Link to={'/manage-ads'}>
+              <button className="px-4 py-2 bg-Primary rounded-lg text-white mt-6 cursor-pointer">
+                Manage Ad
+              </button>
+            </Link>
           </div>
         </motion.div>
       </div>
