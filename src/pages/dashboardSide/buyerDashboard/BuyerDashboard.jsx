@@ -4,6 +4,7 @@ const BuyerDashboard = () => {
     return (
         <div>
             this is buyer dashboard
+          
         </div>
     );
 };

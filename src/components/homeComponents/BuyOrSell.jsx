@@ -3,6 +3,7 @@ import truck from '../../assets/images/truck.png'
 import Button from '../common/Button'
 import { motion } from 'framer-motion'
 import { Zooming } from '@/animation/animate'
+import { Link } from 'react-router-dom'
 
 const BuyOrSell = () => {
   return (
@@ -21,7 +22,9 @@ const BuyOrSell = () => {
         {/* Centered Content */}
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
           <h1 className="text-white text-4xl font-semibold">Buy or sell in a Snap.</h1>
-          <Button className="mt-6 bg-Secondary">Contact Us</Button>
+          <Link to={'/contact'}>
+            <Button className="mt-6 bg-Secondary">Contact Us</Button>
+          </Link>
         </div>
       </div>
     </motion.div>

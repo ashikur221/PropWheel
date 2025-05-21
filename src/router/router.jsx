@@ -11,6 +11,14 @@ import ProtectedRoutes from "./ProtectedRoutes";
 import BuyerLayout from "@/layout/BuyerLayout";
 import BuyerDashboard from "@/pages/dashboardSide/buyerDashboard/BuyerDashboard";
 import SellerDashboard from "@/pages/dashboardSide/sellerDashboard/SellerDashboard";
+import BrowseListing from "@/pages/dashboardSide/buyerDashboard/BrowseListing";
+import SavedAds from "@/pages/dashboardSide/buyerDashboard/SavedAds";
+import BuyerMessages from "@/pages/dashboardSide/buyerDashboard/BuyerMessages";
+import BuyerSettings from "@/pages/dashboardSide/buyerDashboard/BuyerSettings";
+import SellerLayout from "@/layout/SellerLayout";
+import SellerMyAds from "@/pages/dashboardSide/sellerDashboard/SellerMyAds";
+import SellerMessages from "@/pages/dashboardSide/sellerDashboard/SellerMessages";
+import ManageAds from "@/pages/manageAds/ManageAds";
 
 const router = createBrowserRouter([
   {
@@ -40,6 +48,10 @@ const router = createBrowserRouter([
       {
         path: "/buy",
         element: <BuyPage />
+      },
+      {
+        path: "/manage-ads",
+        element: <ManageAds/>
       }
     ],
   },
@@ -52,10 +64,26 @@ const router = createBrowserRouter([
         <BuyerLayout />
       </ProtectedRoutes>
     ),
-    children:[
+    children: [
       {
         path: '/buyer-dashboard',
-        element: <BuyerDashboard/>
+        element: <BuyerDashboard />
+      },
+      {
+        path: 'browse-listing',
+        element: <BrowseListing />
+      },
+      {
+        path: 'save-ads',
+        element: <SavedAds />
+      },
+      {
+        path: 'buyer-messages',
+        element: <BuyerMessages />
+      },
+      {
+        path: 'buyer-settings',
+        element: <BuyerSettings />
       }
     ]
   },
@@ -64,13 +92,25 @@ const router = createBrowserRouter([
     path: "/seller-dashboard",
     element: (
       <ProtectedRoutes allowedRoles={["seller"]}>
-        <BuyerLayout />
+        <SellerLayout />
       </ProtectedRoutes>
     ),
-    children:[
+    children: [
       {
         path: '/seller-dashboard',
-        element: <SellerDashboard/>
+        element: <SellerDashboard />
+      },
+      {
+        path: 'my-ads',
+        element: <SellerMyAds />
+      },
+      {
+        path: 'seller-messages',
+        element: <SellerMessages/>
+      },
+      {
+        path: 'seller-settings',
+        element: <SellerMessages/>
       }
     ]
   },
