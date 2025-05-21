@@ -33,7 +33,7 @@ const Signup = () => {
     >
       <ScrollRestoration />
       <Helmet>
-        <title>Sign Up</title>
+        <title>Fusion Tech || Sign Up</title>
       </Helmet>
 
       <div className="text-center text-[#FFF]">
@@ -45,9 +45,12 @@ const Signup = () => {
         >
           Logo Here
         </motion.h2>
-        <motion.p variants={SlideLeft(0.2)}
+        <motion.p
+          variants={SlideLeft(0.2)}
           initial="initial"
-          animate="animate" className="font-bold text-[20px] md:text-[32px] mb-6 w-full md:w-[70%] mx-auto">
+          animate="animate"
+          className="font-bold text-[20px] md:text-[32px] mb-6 w-full md:w-[70%] mx-auto"
+        >
           A smarter way to buy and sell - Cars, Boats, Bikes, Trailers, Trucks,
           Machinery, Property and more.
         </motion.p>

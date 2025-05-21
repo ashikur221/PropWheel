@@ -32,7 +32,7 @@ const SignIn = () => {
     >
       <ScrollRestoration />
       <Helmet>
-        <title>Sign In</title>
+        <title>Fusion Tech || Sign In</title>
       </Helmet>
 
       <div className="text-center text-[#FFF]">
