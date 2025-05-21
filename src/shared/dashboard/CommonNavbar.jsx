@@ -1,0 +1,40 @@
+import React from "react";
+import { IoNotificationsSharp } from "react-icons/io5";
+import { Link } from "react-router-dom";
+import Avatar from "@/assets/images/avatar.png";
+import { CustomYellowBellIcon } from "@/lib/CustomIconPackages";
+import Title from "@/components/common/Title";
+
+const CommonNavbar = () => {
+    return (
+        <div className=" flex items-center justify-between w-full gap-6 sticky top-6 py-2 px-4 bg-white shadow-lg ">
+            {/* Search Area */}
+            <div className="p-4 max-w-[718px] w-full rounded-[16px] flex items-center gap-2  bg-white/5">
+                <Title level="title24">Dashboard</Title>
+            </div>
+
+            <div className=" flex items-center gap-4">
+                <Link
+                    to={`#`}
+                    className=" p-3 flex cursor-pointer justify-center items-center rounded-[12px] border-[1px] bg-white border-[#E5E5E5]"
+                >
+                    <span>
+                        <CustomYellowBellIcon/>
+                    </span>
+                </Link>
+                
+                <div className=" w-px h-[46px]  bg-[#E5E5E5]"></div>
+
+                <div className=" w-[46px] h-[46px] aspect-square rounded-full border-[1px] border-[#E5E5E5] cursor-pointer">
+                    <img
+                        src={Avatar}
+                        alt="image"
+                        className=" w-fit h-full object-cover rounded-full"
+                    />
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default CommonNavbar;
