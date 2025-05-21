@@ -1,20 +1,21 @@
 import React, { useState } from "react";
 import image from "../../../assets/images/sellerimage.png";
-import { ScrollRestoration } from "react-router-dom";
+import { Link, ScrollRestoration, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import google from "../../../assets/logo/google.png";
 import facebook from "../../../assets/logo/facebook.png";
 import gmail from "../../../assets/logo/gmail.png";
 import { Eye, EyeOff } from "lucide-react";
 import { useForm } from "react-hook-form";
+import { motion } from "framer-motion";
+import { SlideLeft, SlideRight } from "@/animation/animate";
 
 const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const {
-    register,
-    handleSubmit,
-  } = useForm();
+  const location = useLocation();
+  const currentPath = location.pathname;
+  const { register, handleSubmit } = useForm();
 
   const onSubmit = (data) => {
     console.log("Form Data:", data);
@@ -32,29 +33,61 @@ const Signup = () => {
     >
       <ScrollRestoration />
       <Helmet>
-        <title>SignUp</title>
+        <title>Sign Up</title>
       </Helmet>
 
       <div className="text-center text-[#FFF]">
-        <h2 className="text-[32px] lg:text-[48px] mb-7 font-semibold">
-          Logo Here{" "}
-        </h2>
-        <p className="font-bold text-[20px] md:text-[32px] mb-6 w-full md:w-[70%] mx-auto">
+        <motion.h2
+          variants={SlideRight(0.2)}
+          initial="initial"
+          animate="animate"
+          className="text-[32px] lg:text-[48px] mb-7 font-semibold"
+        >
+          Logo Here
+        </motion.h2>
+        <motion.p variants={SlideLeft(0.2)}
+          initial="initial"
+          animate="animate" className="font-bold text-[20px] md:text-[32px] mb-6 w-full md:w-[70%] mx-auto">
           A smarter way to buy and sell - Cars, Boats, Bikes, Trailers, Trucks,
           Machinery, Property and more.
-        </p>
+        </motion.p>
         <p className="text-[18px] font-extralight my-4">
           Neatly Organised Made To Move. Bro wse by category, discover featured
           deals, or promote your listings today.
         </p>
 
         <div className="flex justify-center items-center my-4 gap-4">
-          <p className="">SignIn</p>
-          <p className="">SignUp</p>
+          <Link to="/signin">
+            <p
+              className={`cursor-pointer transition-all text-lg ${
+                currentPath === "/signin"
+                  ? " font-semibold  text-white"
+                  : "text-[#FFF] font-extralight"
+              }`}
+            >
+              SignIn
+            </p>
+          </Link>
+
+          <Link to="/signup">
+            <p
+              className={`cursor-pointer transition-all text-lg${
+                currentPath === "/signup"
+                  ? " font-semibold  text-white"
+                  : "text-[#FFF] font-extralight"
+              }`}
+            >
+              SignUp
+            </p>
+          </Link>
         </div>
+
         <p className="text-[24px] font-medium my-4">Create an Account</p>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-lg mx-auto text-left space-y-5 mt-6">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="w-full max-w-lg mx-auto text-left space-y-5 mt-6"
+        >
           <div>
             <label htmlFor="name" className="block mb-1 font-light">
               Name
@@ -73,7 +106,7 @@ const Signup = () => {
             </label>
             <input
               type="email"
-               {...register("email", { required: "Email is required" })}
+              {...register("email", { required: "Email is required" })}
               className="w-full py-3 px-4 bg-white text-black rounded-lg outline-none placeholder:text-[#5A5C5F]"
               placeholder="janesmith@gmail.com"
             />
@@ -85,7 +118,7 @@ const Signup = () => {
             </label>
             <input
               type={showPassword ? "text" : "password"}
-               {...register("password", { required: "Password is required" })}
+              {...register("password", { required: "Password is required" })}
               className="w-full py-3 px-4 bg-white  rounded-lg outline-none text-[#5A5C5F]"
               placeholder="Password"
             />
@@ -103,7 +136,9 @@ const Signup = () => {
             </label>
             <input
               type={showConfirmPassword ? "text" : "password"}
-               {...register("confirmPassowrd", { required: "Confirm Password is required" })}
+              {...register("confirmPassowrd", {
+                required: "Confirm Password is required",
+              })}
               className="w-full py-3 px-4 bg-white  rounded-lg outline-none text-[#5A5C5F]"
               placeholder="Confirm Passowrd"
             />
@@ -125,9 +160,11 @@ const Signup = () => {
           <div className="text-center mt-2">
             <p className="text-sm font-light">
               Already have an account?{" "}
-              <span className="underline font-medium cursor-pointer">
-                Sign in here
-              </span>
+              <Link to={"/signin"}>
+                <span className="underline font-medium cursor-pointer">
+                  Sign in here
+                </span>
+              </Link>
             </p>
           </div>
 
