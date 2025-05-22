@@ -1,8 +1,12 @@
 import CategoryDetailsBanner from "@/components/categoryDetails/CategoryDetailsBanner";
+import CategoryFeature from "@/components/categoryDetails/CategoryFeature";
 import PopularCategoryCard from "@/components/categoryDetails/PopularCategoryCard";
+import WhyChooseUs from "@/components/categoryDetails/WhyChooseUs";
 import { CommonPageWrapper } from "@/components/common/CommonPageWrapper";
+import BuyOrSell from "@/components/homeComponents/BuyOrSell";
+import OurClientSay from "@/components/homeComponents/OurClientSay";
 import React from "react";
-import { ScrollRestoration, useLocation} from "react-router-dom";
+import { ScrollRestoration, useLocation } from "react-router-dom";
 
 const CategoryDetails = () => {
   const location = useLocation();
@@ -17,6 +21,13 @@ const CategoryDetails = () => {
       <CategoryDetailsBanner mainData={mainData} />
       <CommonPageWrapper>
         <PopularCategoryCard data={data} />
+        <WhyChooseUs />
+        <CategoryFeature data={data} />
+      </CommonPageWrapper>
+      <OurClientSay />
+
+      <CommonPageWrapper>
+        <BuyOrSell />
       </CommonPageWrapper>
     </div>
   );

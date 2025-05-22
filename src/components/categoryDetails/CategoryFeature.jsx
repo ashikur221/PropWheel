@@ -1,0 +1,65 @@
+import React from "react";
+import Title from "../common/Title";
+import { Bookmark, Camera } from "lucide-react";
+import buycard from "../../assets/images/buycard.png";
+
+const CategoryFeature = ({ data }) => {
+  return (
+    <div>
+      <Title
+        level="title48"
+        className="text-center text-[#191919] text-[32px] md:text-[48px]"
+      >
+        Featured <span>{data.name}</span>
+      </Title>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
+        {Array(3)
+          .fill({
+            title: "2017 FTE 16 Pallet, Tri Zone, Tail gate",
+            type: "Refrigerated Trailer",
+            image: buycard,
+            saves: "Save",
+            photos: 24,
+          })
+          .map((card, index) => (
+            <div
+              key={index}
+              className="bg-[#F4F2F2] rounded-lg mb-6 overflow-hidden hover:scale-95 transform transition-all duration-300 ease-in-out"
+            >
+              <img className="w-full" src={card.image} alt="image" />
+              <div className="px-4 sm:px-6 md:px-8 pt-8 pb-3">
+                <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-4 sm:gap-8">
+                  <h2 className="text-[#191919] text-lg font-medium text-center sm:text-left">
+                    {card.title}
+                  </h2>
+                  <div className="flex items-center gap-4 font-light">
+                    <div className="flex items-center gap-0.5">
+                      <Bookmark size={20} />
+                      <p>{card.saves}</p>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <Camera size={20} />
+                      <p>{card.photos}</p>
+                    </div>
+                  </div>
+                </div>
+                <p className="py-4 text-[#5A5C5F] font-light text-center sm:text-left">
+                  {card.type}
+                </p>
+                <div className="flex flex-col sm:flex-row items-center gap-5 my-4">
+                  <button className="py-[10px] px-[16px] bg-Primary rounded-lg text-[#FFF] text-[14px] font-medium">
+                    Contact Seller
+                  </button>
+                  <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg [#191919] font-medium">
+                    View Details
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+      </div>
+    </div>
+  );
+};
+
+export default CategoryFeature;
