@@ -1,7 +1,5 @@
 import React from "react";
 import Title from "../common/Title";
-// import car1 from "@/assets/images/car1.png";
-
 import { motion } from "framer-motion";
 import { imageProvider } from "@/imageProvider/ImageProvider";
 import { Link } from "react-router-dom";
@@ -30,7 +28,7 @@ const exploreCategories = [
   {
     name: "Trailers",
     image: imageProvider.car2,
-    trailers: [
+    cars: [
       { name: "Dry Van Trailers", image: imageProvider.trailer },
       { name: "Flatbed Trailers", image: imageProvider.trailer1 },
       {
@@ -50,7 +48,7 @@ const exploreCategories = [
   {
     name: "Buses",
     image: imageProvider.car3,
-    buses: [
+    cars: [
       { name: "Dry Van Trailers", image: imageProvider.trailer },
       { name: "Flatbed Trailers", image: imageProvider.trailer1 },
       {
@@ -70,7 +68,7 @@ const exploreCategories = [
   {
     name: "Prime Movers",
     image: imageProvider.car4,
-    primes: [
+    cars: [
       { name: "Dry Van Trailers", image: imageProvider.trailer },
       { name: "Flatbed Trailers", image: imageProvider.trailer1 },
       {
@@ -90,7 +88,7 @@ const exploreCategories = [
   {
     name: "Boats",
     image: imageProvider.car5,
-    boats: [
+    cars: [
       { name: "Dry Van Trailers", image: imageProvider.trailer },
       { name: "Flatbed Trailers", image: imageProvider.trailer1 },
       {
@@ -110,7 +108,7 @@ const exploreCategories = [
   {
     name: "Bikes",
     image: imageProvider.car6,
-    bikes: [
+    cars: [
       { name: "Dry Van Trailers", image: imageProvider.trailer },
       { name: "Flatbed Trailers", image: imageProvider.trailer1 },
       {
@@ -130,7 +128,7 @@ const exploreCategories = [
   {
     name: "Tippers",
     image: imageProvider.car7,
-    trippers: [
+    cars: [
       { name: "Dry Van Trailers", image: imageProvider.trailer },
       { name: "Flatbed Trailers", image: imageProvider.trailer1 },
       {
@@ -150,7 +148,7 @@ const exploreCategories = [
   {
     name: "Trucks",
     image: imageProvider.car8,
-    trucks: [
+    cars: [
       { name: "Dry Van Trailers", image: imageProvider.trailer },
       { name: "Flatbed Trailers", image: imageProvider.trailer1 },
       {
@@ -193,7 +191,6 @@ const ExploreCategories = () => {
             <motion.div
               initial={{ y: 100, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
-              // viewport={{ once: true, amount: 0.3 }}
               transition={{
                 delay: 0.3,
                 y: { type: "spring", stiffness: 60 },
