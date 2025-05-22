@@ -10,6 +10,13 @@ import trailer from "@/assets/images/trailer.png";
 import trailer1 from "@/assets/images/trailer1.png";
 import trailer2 from "@/assets/images/trailer2.png";
 import trailer3 from "@/assets/images/trailer3.png";
+import one from "@/assets/images/1.png";
+import two from "@/assets/images/2.png";
+import three from "@/assets/images/3.png";
+import four from "@/assets/images/4.png";
+import light from "@/assets/logo/light.png";
+import colorlight from "@/assets/logo/colorLight.png";
+
 export const imageProvider = {
   car1,
   car2,
@@ -23,4 +30,10 @@ export const imageProvider = {
   trailer1,
   trailer2,
   trailer3,
+  one,
+  two,
+  three,
+  four,
+  light,
+  colorlight,
 };

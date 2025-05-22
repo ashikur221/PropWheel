@@ -1,5 +1,6 @@
 import CategoryDetailsBanner from "@/components/categoryDetails/CategoryDetailsBanner";
 import CategoryFeature from "@/components/categoryDetails/CategoryFeature";
+import CategoryWorks from "@/components/categoryDetails/CategoryWorks";
 import PopularCategoryCard from "@/components/categoryDetails/PopularCategoryCard";
 import WhyChooseUs from "@/components/categoryDetails/WhyChooseUs";
 import { CommonPageWrapper } from "@/components/common/CommonPageWrapper";
@@ -23,6 +24,8 @@ const CategoryDetails = () => {
         <PopularCategoryCard data={data} />
         <WhyChooseUs />
         <CategoryFeature data={data} />
+
+        <CategoryWorks />
       </CommonPageWrapper>
       <OurClientSay />
 
