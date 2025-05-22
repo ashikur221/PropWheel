@@ -1,4 +1,3 @@
-import AboutBanner from '@/components/aboutComponents/AboutBanner';
 import { CommonPageWrapper } from '@/components/common/CommonPageWrapper';
 import BuyOrSell from '@/components/homeComponents/BuyOrSell';
 import ManageAdCard from '@/components/manageAds/ManageAdCard';

@@ -1,4 +1,5 @@
 import SellerDashboardCard from "@/components/sellerDashboard/SellerDashboardCard";
+import SellerManageAds from "@/components/sellerDashboard/SellerManageAds";
 import React from "react";
 
 const SellerDashboard = () => {
@@ -18,6 +19,7 @@ const SellerDashboard = () => {
         </button>
       </div>
       <SellerDashboardCard />
+      <SellerManageAds />
     </div>
   );
 };

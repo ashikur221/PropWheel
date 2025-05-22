@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+import { SlideRight } from "@/animation/animate";
 import { imageProvider } from "@/imageProvider/ImageProvider";
 import React from "react";
 
@@ -36,11 +38,16 @@ const cardData = [
 
 const SellerDashboardCard = () => {
   return (
-    <div className="my-8 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-5">
+    <motion.div
+      variants={SlideRight(0.2)}
+      initial="initial"
+      whileInView="animate"
+      className="my-8 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-5"
+    >
       {cardData.map((card, index) => (
         <div
           key={index}
-          className="w-[273px] h-[173px] bg-[#FFF] rounded-lg p-4"
+          className="w-[273px] h-[173px] bg-[#FFF] rounded-lg p-4 button-hover"
         >
           <img
             className={`p-3 rounded-lg m-2`}
@@ -56,7 +63,7 @@ const SellerDashboardCard = () => {
           </p>
         </div>
       ))}
-    </div>
+    </motion.div>
   );
 };
 
