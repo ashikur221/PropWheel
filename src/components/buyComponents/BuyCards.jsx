@@ -12,7 +12,7 @@ import {
   ChevronUp,
 } from "lucide-react";
 
-const BuyCards = () => {
+const BuyCards = ({data}) => {
   const [openSections, setOpenSections] = useState({
     Category: false,
     Make: false,
@@ -76,7 +76,7 @@ const BuyCards = () => {
   return (
     <div>
       <Title level="title48" className="mb-8">
-        3,330 <span className="text-Primary">Trailers</span> for sale in
+        3,330 <span className="text-Primary">{data?.category}</span> for sale in
         Australia
       </Title>
 
