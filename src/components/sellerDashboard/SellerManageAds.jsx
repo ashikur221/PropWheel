@@ -80,7 +80,7 @@ const SellerManageAds = () => {
                     {reusableCards.type}
                   </p>
                   <div className="flex flex-col sm:flex-row items-center gap-5 my-4">
-                    <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg [#191919] font-medium">
+                    <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg border border-Primary [#191919] font-medium">
                       View Details
                     </button>
                   </div>
