@@ -34,7 +34,7 @@ const SellPage = () => {
               viverra mi egestas at feugiat.
             </p>
             <Link to={"/create-ads"}>
-              <button className="px-4 py-2 bg-Primary rounded-lg text-white mt-6 cursor-pointer">
+              <button className="px-4 py-2 bg-Primary rounded-lg text-white mt-6 cursor-pointer hover:scale-95 transform transition-all duration-300 ease-in-out">
                 Get Started
               </button>
             </Link>
@@ -56,7 +56,7 @@ const SellPage = () => {
               viverra mi egestas at feugiat.
             </p>
             <Link to={'/manage-ads'}>
-              <button className="px-4 py-2 bg-Primary rounded-lg text-white mt-6 cursor-pointer">
+              <button className="px-4 py-2 bg-Primary rounded-lg text-white mt-6 cursor-pointer hover:scale-95 transform transition-all duration-300 ease-in-out">
                 Manage Ad
               </button>
             </Link>
