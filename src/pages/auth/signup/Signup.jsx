@@ -23,7 +23,7 @@ const Signup = () => {
 
   return (
     <div
-      className="min-h-screen flex justify-center items-center px-4 py-8 mb-8"
+      className="min-h-screen flex justify-center items-center px-4 py-8"
       style={{
         backgroundImage: `linear-gradient(0deg, #00000066, #00000066), url(${image})`,
         backgroundSize: "cover",
@@ -155,7 +155,7 @@ const Signup = () => {
 
           <button
             type="submit"
-            className="w-full bg-Primary text-[#FFF] font-medium py-3 rounded-lg hover:bg-opacity-90 transition-all my-2"
+            className="w-full bg-Primary text-[#FFF] font-medium py-3 rounded-lg hover:bg-opacity-90  my-2 hover:scale-95 transform transition-all duration-300 ease-in-out"
           >
             Sign Up
           </button>
