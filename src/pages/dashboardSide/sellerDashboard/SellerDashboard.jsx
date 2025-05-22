@@ -1,11 +1,25 @@
-import React from 'react';
+import SellerDashboardCard from "@/components/sellerDashboard/SellerDashboardCard";
+import React from "react";
 
 const SellerDashboard = () => {
-    return (
+  return (
+    <div className="min-w-full p-5">
+      <div className="flex justify-between items-center">
         <div>
-            This is seller dashboard.
+          <h3 className="text-[24px] font-medium text-Dark">
+            Welcome Back, John Smith
+          </h3>
+          <p className="my-2 font-light">
+            Manage your listings, check messages, and track your ad performance.
+          </p>
         </div>
-    );
+        <button className="px-[16px] py-[10px] rounded-lg bg-Primary text-[#FFF] text-[15px] font-medium button-hover">
+          + Post new ads
+        </button>
+      </div>
+      <SellerDashboardCard />
+    </div>
+  );
 };
 
 export default SellerDashboard;

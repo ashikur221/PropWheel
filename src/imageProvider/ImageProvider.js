@@ -16,6 +16,11 @@ import three from "@/assets/images/3.png";
 import four from "@/assets/images/4.png";
 import light from "@/assets/logo/light.png";
 import colorlight from "@/assets/logo/colorLight.png";
+import total from "@/assets/logo/total.png";
+import bookmark from "@/assets/logo/bookmark.png";
+import pending from "@/assets/logo/pending.png";
+import mail from "@/assets/logo/mail.png";
+import view from "@/assets/logo/view.png";
 
 export const imageProvider = {
   car1,
@@ -36,4 +41,9 @@ export const imageProvider = {
   four,
   light,
   colorlight,
+  total,
+  bookmark,
+  pending,
+  mail,
+  view,
 };

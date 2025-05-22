@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
 @import "tailwindcss";
 
 @import "tw-animate-css";
@@ -15,12 +15,16 @@ body {
   /* color */
 
   --color-Primary: #015289;
-  --color-Secondary: #87D201;
-  --color-Grey: #5A5C5F;
+  --color-Secondary: #87d201;
+  --color-Grey: #5a5c5f;
   --color-Dark: #191919;
-  --color-bg-custom:linear-gradient(red, yellow);
-  --color-bg-custom2:linear-gradient(0deg, #015289 8.05%, rgba(0, 0, 0, 0.30) 100%);
-  --color-grayText: #5A5C5F;
+  --color-bg-custom: linear-gradient(red, yellow);
+  --color-bg-custom2: linear-gradient(
+    0deg,
+    #015289 8.05%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  --color-grayText: #5a5c5f;
 
   /* breakpoint */
   --breakpoint-xxs: 390px;
@@ -38,7 +42,7 @@ body {
   --shadow-custom: 0px 4px 16.2px 2px rgba(0, 0, 0, 0.2);
 
   /* radius */
- --radius-12: 12px; 
+  --radius-12: 12px;
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
@@ -60,6 +64,12 @@ body {
     to {
       transform: rotate(360deg);
     }
+  }
+}
+
+@layer components {
+  .button-hover {
+    @apply hover:scale-95 transform transition-all duration-300 ease-in-out;
   }
 }
 
@@ -222,7 +232,6 @@ body {
     padding-bottom: 100px;
   }
 }
-
 
 .bg-custom {
   background: var(--color-bg-custom);
