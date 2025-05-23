@@ -4,6 +4,7 @@ import React from 'react';
 import { motion } from "framer-motion";
 import { Bookmark, Edit, Eye, Mail } from 'lucide-react';
 import { CustomBookMarkIcon } from '@/lib/CustomIconPackages';
+import { Link } from 'react-router-dom';
 
 
 const SavedAdsCard = ({ reusableCards }) => {
@@ -33,8 +34,9 @@ const SavedAdsCard = ({ reusableCards }) => {
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-5 my-4">
                     <div className="flex gap-5">
-                        <button className="bg-[#015289] text-sm font-semibold text-white px-2 py-[10px] rounded-lg">Contact Seller</button>
-
+                        <Link to={'/buyer-dashboard/contact-seller'}>
+                            <button className="bg-[#015289] text-sm font-semibold text-white px-2 py-[10px] rounded-lg">Contact Seller</button>
+                        </Link>
                         <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg border border-Primary [#191919] font-medium">
                             View Details
                         </button>
@@ -75,6 +77,8 @@ const BuyerSavedAds = () => {
                         ))}
                 </div>
             </motion.div>
+
+            
 
         </div>
     );
