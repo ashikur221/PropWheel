@@ -1,6 +1,8 @@
 import { SlideLeft } from '@/animation/animate';
 import BuyerDashboardCard from '@/components/buyerDashboard/BuyerDashboardCard';
+import BuyerRecomendation from '@/components/buyerDashboard/BuyerRecomendation';
 import BuyerSavedAds from '@/components/buyerDashboard/BuyerSavedAds';
+import RecentMessage from '@/components/buyerDashboard/RecentMessage';
 import SellerManageAds from '@/components/sellerDashboard/SellerManageAds';
 
 
@@ -25,7 +27,13 @@ const BuyerDashboard = () => {
                     </p>
                 </div>
                 <BuyerDashboardCard />
-                <BuyerSavedAds/>
+                <BuyerSavedAds />
+                <div className="flex my-5 gap-5">
+                    <div className="w-2/3">
+                        <BuyerRecomendation />
+                    </div>
+                    <RecentMessage />
+                </div>
             </div>
 
         </div>

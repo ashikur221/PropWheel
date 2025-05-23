@@ -21,7 +21,7 @@ const SavedAdsCard = ({ reusableCards }) => {
 
             <div className="px-4 sm:px-6 md:px-8 pt-8 pb-3">
                 <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-4 sm:gap-8">
-                    <h2 className="text-[#191919] text-lg font-medium text-center sm:text-left">
+                    <h2 className="text-[#191919] text-base font-medium text-center sm:text-left">
                         {reusableCards.title}
                     </h2>
                     <div className="flex items-center gap-4 font-light">
@@ -40,7 +40,7 @@ const SavedAdsCard = ({ reusableCards }) => {
                         </button>
                     </div>
                     <div className="flex items-center gap-1">
-                        <CustomBookMarkIcon/>
+                        <CustomBookMarkIcon />
                         save
                     </div>
                 </div>
@@ -75,7 +75,7 @@ const BuyerSavedAds = () => {
                         ))}
                 </div>
             </motion.div>
-            
+
         </div>
     );
 };
