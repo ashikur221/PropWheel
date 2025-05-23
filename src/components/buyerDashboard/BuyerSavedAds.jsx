@@ -56,10 +56,8 @@ const BuyerSavedAds = () => {
 
     return (
         <div>
-            <motion.div
-                variants={SlideUp(0.2)}
-                initial="initial"
-                whileInView="animate"
+            <div
+              
                 className="w-full  bg-[#FFFFFF] p-5 rounded-lg"
             >
                 <div className="flex justify-between">
@@ -76,7 +74,7 @@ const BuyerSavedAds = () => {
                             <SavedAdsCard key={index} reusableCards={reusableCards} />
                         ))}
                 </div>
-            </motion.div>
+            </div>
 
             
 

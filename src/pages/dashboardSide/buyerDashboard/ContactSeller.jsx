@@ -31,10 +31,11 @@ const SavedAdsCard = ({ reusableCards }) => {
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-5 my-4">
                     <div className="flex gap-5">
-
-                        <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg border border-Primary [#191919] font-medium">
-                            View Details
-                        </button>
+                        <Link to={'/buyer-dashboard/ads-view-details'}>
+                            <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg border border-Primary [#191919] font-medium">
+                                View Details
+                            </button>
+                        </Link>
                     </div>
                     <div className="flex items-center gap-1">
                         <CustomBookMarkIcon />

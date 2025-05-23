@@ -25,6 +25,7 @@ import Price from "@/pages/price/Price";
 import BuyDetailsPage from "@/pages/buy/BuyDetailsPage";
 import CategoryDetails from "@/pages/categoryDetails/CategoryDetails";
 import ContactSeller from "@/pages/dashboardSide/buyerDashboard/ContactSeller";
+import AdsViewDetails from "@/pages/dashboardSide/buyerDashboard/AdsViewDetails";
 
 const router = createBrowserRouter([
   {
@@ -102,6 +103,10 @@ const router = createBrowserRouter([
       {
         path: 'contact-seller',
         element: <ContactSeller/>
+      },
+      {
+        path: 'ads-view-details',
+        element: <AdsViewDetails/>
       }
     ]
   },
