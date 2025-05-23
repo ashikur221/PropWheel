@@ -67,7 +67,7 @@ const BuyerSavedAds = () => {
                     </h2>
                     <button className="bg-[#015289] text-sm text-white px-4 cursor-pointer rounded-lg">View all Saved ads</button>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                <div className="grid grid-cols-1 xmd:grid-cols-2 xlg:grid-cols-3 gap-4 mt-4">
                     {Array(3)
                         .fill(null)
                         .map((_, index) => (

@@ -4,10 +4,10 @@ import React from 'react';
 
 const RecommendationCard = () => {
     return (
-        <div className="border rounded-xl flex gap-5 p-5">
+        <div className="border rounded-xl flex justify-between gap-5 p-5">
             <img src={imageProvider.recommendation} className='w-24' alt="" />
             <div className="space-y-5">
-                <div className="flex justify-between gap-5">
+                <div className="flex justify-between gap-5 ">
                     <p className="">2017 FTE 16 Pallet, Tri Zone, Tail gate</p>
                     <p className="">$99,000*</p>
                 </div>
@@ -32,7 +32,7 @@ const BuyerRecomendation = () => {
                 <button className="bg-[#015289] text-sm text-white px-4 cursor-pointer rounded-lg">View all Saved ads</button>
             </div>
 
-            <div className="grid grid-cols-2 gap-5 mt-8">
+            <div className="grid grid-cols-1 xlg:grid-cols-2 gap-5 mt-8">
                 {
                     Array(6).fill(null).map((_, index) => <RecommendationCard key={index} />)
                 }

@@ -28,11 +28,13 @@ const BuyerDashboard = () => {
                 </div>
                 <BuyerDashboardCard />
                 <BuyerSavedAds />
-                <div className="flex my-5 gap-5">
-                    <div className="w-2/3">
+                <div className="flex flex-col xl:flex-row my-5 gap-5">
+                    <div className="xl:w-2/3">
                         <BuyerRecomendation />
                     </div>
-                    <RecentMessage />
+                    <div className="xl:w-1/3">
+                        <RecentMessage />
+                    </div>
                 </div>
             </div>
 
