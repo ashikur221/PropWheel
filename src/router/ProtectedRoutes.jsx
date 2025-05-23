@@ -5,7 +5,7 @@ import { Navigate, Outlet } from "react-router-dom";
 
 const ProtectedRoutes = ({ allowedRoles, children }) => {
   const [currentUser, setCurrentUser] = useState({
-    role: "seller",
+    role: "buyer",
   });
 
   if (allowedRoles.includes(currentUser.role)) {
