@@ -1,4 +1,3 @@
-
 import Layout from "@/layout/Layout";
 import AboutPage from "@/pages/about/AboutPage";
 import BuyPage from "@/pages/buy/BuyPage";
@@ -24,8 +23,6 @@ import SignIn from "@/pages/auth/signin/SignIn";
 import Price from "@/pages/price/Price";
 import BuyDetailsPage from "@/pages/buy/BuyDetailsPage";
 import CategoryDetails from "@/pages/categoryDetails/CategoryDetails";
-import ContactSeller from "@/pages/dashboardSide/buyerDashboard/ContactSeller";
-import AdsViewDetails from "@/pages/dashboardSide/buyerDashboard/AdsViewDetails";
 
 const router = createBrowserRouter([
   {
@@ -38,39 +35,38 @@ const router = createBrowserRouter([
       },
       {
         path: "/about",
-        element: <AboutPage />
+        element: <AboutPage />,
       },
       {
         path: "/contact",
-        element: <ContactPage />
+        element: <ContactPage />,
       },
       {
         path: "/sell",
-        element: <SellPage />
+        element: <SellPage />,
       },
       {
         path: "/create-ads",
-        element: <CreateAddPage />
+        element: <CreateAddPage />,
       },
       {
         path: "/buy",
-        element: <BuyPage />
+        element: <BuyPage />,
       },
       {
-        path: '/buy-details/:category',
-        element: <BuyDetailsPage/>
+        path: "/buy-details/:category",
+        element: <BuyDetailsPage />,
       },
       {
-        path: '/catgory-details/:name',
-        element: <CategoryDetails/>
+        path: "/catgory-details/:name",
+        element: <CategoryDetails />,
       },
       {
         path: "/manage-ads",
-        element: <ManageAds />
-      }
+        element: <ManageAds />,
+      },
     ],
   },
-
 
   {
     path: "/buyer-dashboard",
@@ -81,34 +77,26 @@ const router = createBrowserRouter([
     ),
     children: [
       {
-        path: '/buyer-dashboard',
-        element: <BuyerDashboard />
+        path: "/buyer-dashboard",
+        element: <BuyerDashboard />,
       },
       {
-        path: 'browse-listing',
-        element: <BrowseListing />
+        path: "browse-listing",
+        element: <BrowseListing />,
       },
       {
-        path: 'save-ads',
-        element: <SavedAds />
+        path: "save-ads",
+        element: <SavedAds />,
       },
       {
-        path: 'buyer-messages',
-        element: <BuyerMessages />
+        path: "buyer-messages",
+        element: <BuyerMessages />,
       },
       {
-        path: 'buyer-settings',
-        element: <BuyerSettings />
+        path: "buyer-settings",
+        element: <BuyerSettings />,
       },
-      {
-        path: 'contact-seller',
-        element: <ContactSeller/>
-      },
-      {
-        path: 'ads-view-details',
-        element: <AdsViewDetails/>
-      }
-    ]
+    ],
   },
 
   {
@@ -120,36 +108,35 @@ const router = createBrowserRouter([
     ),
     children: [
       {
-        path: '/seller-dashboard',
-        element: <SellerDashboard />
+        path: "/seller-dashboard",
+        element: <SellerDashboard />,
       },
       {
-        path: 'my-ads',
-        element: <SellerMyAds />
+        path: "my-ads",
+        element: <SellerMyAds />,
       },
       {
-        path: 'seller-messages',
-        element: <SellerMessages />
+        path: "seller-messages",
+        element: <SellerMessages />,
       },
       {
-        path: 'seller-settings',
-        element: <SellerMessages />
-      }
-    ]
+        path: "seller-settings",
+        element: <BuyerSettings />,
+      },
+    ],
   },
   {
-    path: '/signup',
-    element: <Signup />
+    path: "/signup",
+    element: <Signup />,
   },
   {
-    path: '/signin',
-    element: <SignIn />
+    path: "/signin",
+    element: <SignIn />,
   },
   {
-    path: '/price',
-    element: <Price />
-  }
-
+    path: "/price",
+    element: <Price />,
+  },
 ]);
 
 export default router;

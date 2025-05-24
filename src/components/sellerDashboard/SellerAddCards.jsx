@@ -1,18 +1,11 @@
-import { SlideUp } from "@/animation/animate";
 import { AuthContext } from "@/context";
 import { ArrowLeft, ArrowRight, Edit, Eye, Mail } from "lucide-react";
 import React, { useContext } from "react";
-import { motion } from "framer-motion";
 
 const SellerAddCards = () => {
   const { reusableCards } = useContext(AuthContext);
   return (
-    <motion.div
-      variants={SlideUp(0.2)}
-      initial="initial"
-      whileInView="animate"
-      className="p-6"
-    >
+    <div className="p-6">
       <h1 className="text-[24px] text-Dark font-medium my-3 pb-4">My Ads</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
         {Array(6)
@@ -23,9 +16,9 @@ const SellerAddCards = () => {
               className="bg-[#F4F2F2] rounded-lg mb-6 hover:scale-95 transform transition-all duration-300 ease-in-out relative"
             >
               <img className="w-full " src={reusableCards.image} alt="image" />
-              <motion.p className="absolute top-2 left-2 rounded-lg text-xs md:text-base bg-Secondary py-2 px-4 ">
+              <p className="absolute top-2 left-2 rounded-lg text-xs md:text-base bg-Secondary py-2 px-4 ">
                 Active ad
-              </motion.p>
+              </p>
               <p className="bg-white absolute top-2 right-2 rounded-xl p-2">
                 <Edit />
               </p>
@@ -65,7 +58,7 @@ const SellerAddCards = () => {
           <ArrowRight className="text-Primary" />
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

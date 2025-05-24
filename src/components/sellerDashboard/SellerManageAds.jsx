@@ -2,8 +2,6 @@ import { AuthContext } from "@/context";
 import { imageProvider } from "@/imageProvider/ImageProvider";
 import { Edit, Eye, Mail } from "lucide-react";
 import React, { useContext } from "react";
-import { motion } from "framer-motion";
-import { SlideLeft, SlideUp } from "@/animation/animate";
 const messages = [
   {
     name: "Jhon",
@@ -32,12 +30,7 @@ const SellerManageAds = () => {
   const { reusableCards } = useContext(AuthContext);
   return (
     <div className="flex gap-5">
-      <motion.div
-        variants={SlideUp(0.2)}
-        initial="initial"
-        whileInView="animate"
-        className="w-full md:w-2/3 bg-[#FFFFFF] p-5 rounded-lg"
-      >
+      <div className="w-full md:w-2/3 bg-[#FFFFFF] p-5 rounded-lg">
         <h2 className="text-[20px] font-medium text-Dark my-2">
           Manage My Ads
         </h2>
@@ -88,14 +81,9 @@ const SellerManageAds = () => {
               </div>
             ))}
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div
-        variants={SlideLeft(0.2)}
-        initial="initial"
-        whileInView="animate"
-        className="w-full flex-1 h-[578px]  bg-[#FFFFFF] p-8 rounded-lg"
-      >
+      <div className="w-full flex-1 h-[578px]  bg-[#FFFFFF] p-8 rounded-lg">
         <h3 className="text-[20px] font-medium text-Dark">
           Recent Buyer Messages
         </h3>
@@ -119,7 +107,7 @@ const SellerManageAds = () => {
             </div>
           </div>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 };
