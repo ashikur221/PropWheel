@@ -23,9 +23,9 @@ const SellerAddCards = () => {
               className="bg-[#F4F2F2] rounded-lg mb-6 hover:scale-95 transform transition-all duration-300 ease-in-out relative"
             >
               <img className="w-full " src={reusableCards.image} alt="image" />
-              <p className="absolute top-2 left-2 rounded-lg text-xs md:text-base bg-Secondary py-2 px-4 ">
+              <motion.p className="absolute top-2 left-2 rounded-lg text-xs md:text-base bg-Secondary py-2 px-4 ">
                 Active ad
-              </p>
+              </motion.p>
               <p className="bg-white absolute top-2 right-2 rounded-xl p-2">
                 <Edit />
               </p>
