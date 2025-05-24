@@ -26,10 +26,8 @@ const cardData = [
 
 const BuyerDashboardCard = () => {
     return (
-        <motion.div
-            variants={SlideRight(0.2)}
-            initial="initial"
-            whileInView="animate"
+        <div
+            
             className="my-8 grid grid-cols-1 sm:grid-cols-2 xlg:grid-cols-5 gap-4 md:gap-5 justify-center"
         >
             {cardData.map((card, index) => (
@@ -57,7 +55,7 @@ const BuyerDashboardCard = () => {
                     </div>
                 </div>
             ))}
-        </motion.div>
+        </div>
     );
 };
 

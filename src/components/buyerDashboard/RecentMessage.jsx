@@ -29,10 +29,8 @@ const messages = [
 
 const RecentMessage = () => {
     return (
-        <motion.div
-            variants={SlideLeft(0.2)}
-            initial="initial"
-            whileInView="animate"
+        <div
+           
             className="w-full flex-1   bg-[#FFFFFF] p-8 rounded-lg"
         >
             <h3 className="text-[20px] font-medium text-Dark">
@@ -58,7 +56,7 @@ const RecentMessage = () => {
                     </div>
                 </div>
             ))}
-        </motion.div>
+        </div>
     );
 };
 

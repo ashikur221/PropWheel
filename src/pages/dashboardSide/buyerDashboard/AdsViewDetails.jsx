@@ -6,6 +6,8 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import DetailsImageBanner from '@/components/buyerDashboard/DetailsImageBanner';
 import { CustomLocationIcon } from '@/lib/CustomIconPackages';
 import PropertyDetails from '@/components/buyerDashboard/PropertyDetails';
+import { Helmet } from 'react-helmet-async';
+import { ScrollRestoration } from 'react-router-dom';
 
 const AdsViewDetails = () => {
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -27,6 +29,10 @@ const AdsViewDetails = () => {
     };
     return (
         <div>
+            <ScrollRestoration/>
+            <Helmet>
+                <title>FusionTech | Ads View Details</title>
+            </Helmet>
             <h2 className="text-[24px] font-medium text-Dark my-2">
                 John's Trailer Deals
             </h2>
@@ -40,11 +46,11 @@ const AdsViewDetails = () => {
 
                         {/* image gallery section  */}
                         <div className="">
-                           <DetailsImageBanner/>
+                            <DetailsImageBanner />
                         </div>
 
                         {/* key points  */}
-                        <PropertyDetails/>
+                        <PropertyDetails />
                     </div>
                 </div>
             </div>

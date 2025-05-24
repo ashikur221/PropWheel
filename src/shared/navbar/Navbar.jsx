@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import Button from "@/components/common/Button";
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
@@ -73,14 +73,12 @@ const Navbar = () => {
         ease: "easeOut",
       }}
       animate={{ opacity: 1 }}
-      className={`section-padding-x hidden md:block py-4 fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${
-        scrolled ? "bg-white/80 backdrop-blur-sm shadow-md" : "bg-transparent"
-      }`}
+      className={`section-padding-x hidden md:block py-4 fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${scrolled ? "bg-white/80 backdrop-blur-sm shadow-md" : "bg-transparent"
+        }`}
     >
       <div
-        className={`flex items-center justify-between border-[#8E969C] p-4 rounded-12 ${
-          scrolled ? "backdrop-blur-0 " : "backdrop-blur-md border"
-        }`}
+        className={`flex items-center justify-between border-[#8E969C] p-4 rounded-12 ${scrolled ? "backdrop-blur-0 " : "backdrop-blur-md border"
+          }`}
       >
         <div className={`text-2xl ${scrolled ? "text-black" : "text-white"}`}>
           Logo Here
@@ -103,11 +101,10 @@ const Navbar = () => {
                       hover:after:w-full`}
                   >
                     {item.name}
-                    <ChevronDown 
-                      size={16} 
-                      className={`transition-transform duration-200 ${
-                        buyDropdownOpen ? 'rotate-180' : ''
-                      }`}
+                    <ChevronDown
+                      size={16}
+                      className={`transition-transform duration-200 ${buyDropdownOpen ? 'rotate-180' : ''
+                        }`}
                     />
                   </button>
 
@@ -117,9 +114,8 @@ const Navbar = () => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 10 }}
                       transition={{ duration: 0.2 }}
-                      className={`absolute left-0 mt-2 w-48 rounded-md shadow-lg py-1 z-50 ${
-                        scrolled ? "bg-white" : "bg-gray-800"
-                      }`}
+                      className={`absolute left-0 mt-2 w-48 rounded-md shadow-lg py-1 z-50 ${scrolled ? "bg-white" : "bg-gray-800"
+                        }`}
                       onMouseEnter={handleMouseEnter}
                       onMouseLeave={handleMouseLeave}
                     >
@@ -127,9 +123,8 @@ const Navbar = () => {
                         <NavLink
                           key={subIndex}
                           to={`${subItem.link}/${subItem.name}`}
-                          className={`block px-4 py-2 text-sm ${
-                            scrolled ? "text-gray-700 hover:bg-gray-100" : "text-white hover:bg-gray-700"
-                          }`}
+                          className={`block px-4 py-2 text-sm ${scrolled ? "text-gray-700 hover:bg-gray-100" : "text-white hover:bg-gray-700"
+                            }`}
                           onClick={() => setBuyDropdownOpen(false)}
                         >
                           {subItem.name}
@@ -157,7 +152,9 @@ const Navbar = () => {
           ))}
         </div>
         <div>
-          <Button className="bg-Secondary py-2.5 px-6">Sign Up / Log In</Button>
+          <Link to={'/signin'}>
+            <Button className="bg-Secondary py-2.5 px-6">Sign Up / Log In</Button>
+          </Link>
         </div>
       </div>
     </motion.nav>
