@@ -23,6 +23,7 @@ import SignIn from "@/pages/auth/signin/SignIn";
 import Price from "@/pages/price/Price";
 import BuyDetailsPage from "@/pages/buy/BuyDetailsPage";
 import CategoryDetails from "@/pages/categoryDetails/CategoryDetails";
+import AdsViewDetails from "@/pages/dashboardSide/buyerDashboard/AdsViewDetails";
 
 const router = createBrowserRouter([
   {
@@ -90,7 +91,11 @@ const router = createBrowserRouter([
       },
       {
         path: "buyer-messages",
-        element: <SellerMessages />,
+        element: <BuyerMessages/>,
+      },
+      {
+        path: "ads-view-details",
+        element:<AdsViewDetails/>,
       },
       {
         path: "buyer-settings",

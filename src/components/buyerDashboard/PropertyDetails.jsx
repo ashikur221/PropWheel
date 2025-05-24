@@ -1,5 +1,6 @@
 import { CustomLocationIcon } from "@/lib/CustomIconPackages";
 import React from "react";
+import { Link } from "react-router-dom";
 
 const PropertyDetails = () => {
     return (
@@ -45,7 +46,9 @@ const PropertyDetails = () => {
             </div>
 
             <div className="w-fit mx-auto my-5">
-                <button className="bg-[#015289] text-white px-4 rounded py-2">Message Seller</button>
+                <Link to={"/buyer-dashboard/buyer-messages"}>
+                    <button className="bg-[#015289] text-white px-4 rounded py-2 cursor-pointer">Message Seller</button>
+                </Link>
             </div>
         </div>
     );
