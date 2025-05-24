@@ -12,7 +12,7 @@ import {
   ChevronUp,
 } from "lucide-react";
 
-const BuyCards = ({data}) => {
+const BuyCards = ({ data }) => {
   const [openSections, setOpenSections] = useState({
     Category: false,
     Make: false,
@@ -162,11 +162,7 @@ const BuyCards = ({data}) => {
                 key={index}
                 className="bg-[#F4F2F2] rounded-lg mb-6 overflow-hidden hover:scale-95 transform transition-all duration-300 ease-in-out"
               >
-                <img
-                  className="w-full hover:scale-105 transform transition-all duration-300 ease-in-out"
-                  src={card.image}
-                  alt="image"
-                />
+                <img className="w-full" src={card.image} alt="image" />
                 <div className="px-4 sm:px-6 md:px-8 pt-8 pb-3">
                   <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-4 sm:gap-8">
                     <h2 className="text-[#191919] text-lg font-medium text-center sm:text-left">

@@ -22,7 +22,13 @@ import pending from "@/assets/logo/pending.png";
 import mail from "@/assets/logo/mail.png";
 import view from "@/assets/logo/view.png";
 import man from "@/assets/logo/man.png";
-import recommendation from "@/assets/images/recomendation.png"
+import recommendation from "@/assets/images/recomendation.png";
+import message from "@/assets/logo/message.png";
+import star from "@/assets/logo/star.png";
+import man1 from "@/assets/logo/man1.png";
+import women from "@/assets/logo/women.png";
+import link from "@/assets/logo/link.png";
+import send from "@/assets/logo/send.png";
 
 export const imageProvider = {
   car1,
@@ -49,5 +55,11 @@ export const imageProvider = {
   mail,
   view,
   man,
-  recommendation
+  recommendation,
+  message,
+  star,
+  man1,
+  women,
+  link,
+  send,
 };
