@@ -11,6 +11,7 @@ import {
     ChevronRight,
     ChevronUp,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const BrowseListingComponents = ({ data }) => {
 
@@ -188,12 +189,16 @@ const BrowseListingComponents = ({ data }) => {
                                         {card.type}
                                     </p>
                                     <div className="flex flex-col sm:flex-row items-center gap-5 my-4">
-                                        <button className="py-[10px] px-[16px] bg-Primary rounded-lg text-[#FFF] text-[14px] font-medium">
-                                            Contact Seller
-                                        </button>
-                                        <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg [#191919] font-medium">
-                                            View Details
-                                        </button>
+                                        <Link to={'/buyer-dashboard/contact-seller'}>
+                                            <button className="py-[10px] px-[16px] bg-Primary rounded-lg text-[#FFF] text-[14px] font-medium cursor-pointer">
+                                                Contact Seller
+                                            </button>
+                                        </Link>
+                                        <Link to={'/buyer-dashboard/ads-view-details'}>
+                                            <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg [#191919] font-medium cursor-pointer">
+                                                View Details
+                                            </button>
+                                        </Link>
                                     </div>
                                 </div>
                             </div>
