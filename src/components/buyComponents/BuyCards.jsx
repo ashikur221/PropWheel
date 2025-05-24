@@ -24,6 +24,16 @@ const BuyCards = ({ data }) => {
 
   const [isFeatureModal, setIsFeatureModal] = useState(false);
   const [selectedOption, setSelectedOption] = useState("Feature");
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  const [selectedOptions, setSelectedOptions] = useState({
+    Category: "Trailers",
+    Make: "",
+    Brand: "",
+    Price: "",
+    Weight: "",
+    Height: "",
+  });
 
   const toggleSection = (section) => {
     setOpenSections((prev) => ({
@@ -31,10 +41,16 @@ const BuyCards = ({ data }) => {
       [section]: !prev[section],
     }));
   };
+  const handleOptionSelect = (section, option) => {
+    setSelectedOptions((prev) => ({
+      ...prev,
+      [section]: option,
+    }));
+  };
 
-  const renderSection = (label, content) => (
+  const renderSection = (label, options) => (
     <div className="my-6">
-      {/* Section header */}
+      {/* Header */}
       <div
         className="flex justify-between items-center cursor-pointer"
         onClick={() => toggleSection(label)}
@@ -47,10 +63,22 @@ const BuyCards = ({ data }) => {
         )}
       </div>
 
-      {/* Section content */}
+      {/* Body */}
       {openSections[label] && (
         <div className="ml-4 mt-3 p-2 px-4 border border-[#E5E5E5] rounded-lg text-sm space-y-3 font-light">
-          {content}
+          {options.map((option, index) => (
+            <p
+              key={index}
+              className={`cursor-pointer ${
+                selectedOptions[label] === option
+                  ? "text-Primary font-medium"
+                  : ""
+              }`}
+              onClick={() => handleOptionSelect(label, option)}
+            >
+              {option}
+            </p>
+          ))}
         </div>
       )}
     </div>
@@ -73,6 +101,17 @@ const BuyCards = ({ data }) => {
     setIsFeatureModal(false);
   };
 
+  const clearAllSelections = () => {
+    setSelectedOptions({
+      Category: "",
+      Make: "",
+      Brand: "",
+      Price: "",
+      Weight: "",
+      Height: "",
+    });
+  };
+
   return (
     <div>
       <Title level="title48" className="mb-8">
@@ -83,71 +122,50 @@ const BuyCards = ({ data }) => {
       <div className="flex flex-col lg:flex-row justify-between gap-8">
         <div className="w-full lg:w-[26%]">
           <div className="bg-[#F4F2F2] rounded-lg p-3">
-            <div className="flex justify-between item py-2">
+            {/* Header */}
+            <div className="flex justify-between items-center p-2">
               <div className="flex items-center gap-3">
-                <img src={filtterLogo} alt="icon" />
+                <img
+                  className="w-[22px] cursor-pointer"
+                  src={filtterLogo}
+                  alt="icon"
+                  onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+                />
                 <h2 className="text-[#5A5C5F] font-medium">Refine Search</h2>
               </div>
-              <p className="text-[#5A5C5F] font-medium">Clear All</p>
+              <button
+                className="text-[#5A5C5F] font-medium cursor-pointer hover:scale-105 transform transition-all duration-200 ease-in-out"
+                onClick={clearAllSelections}
+              >
+                Clear All
+              </button>
             </div>
-            <div className="bg-[#FFF] p-4 mt-5 mb-3 rounded-lg cursor-pointer">
-              {renderSection(
-                "Category",
-                <>
-                  <p>Car</p>
-                  <p>Bike</p>
-                  <p>Boat</p>
-                  <p className="font-normal">Trailers</p>
-                </>
-              )}
 
-              {renderSection(
-                "Make",
-                <>
-                  <p>Toyota</p>
-                  <p>Ford</p>
-                  <p>Tesla</p>
-                </>
-              )}
-
-              {renderSection(
-                "Brand",
-                <>
-                  <p>Honda</p>
-                  <p>BMW</p>
-                  <p>Chevrolet</p>
-                </>
-              )}
-
-              {renderSection(
-                "Price",
-                <>
-                  <p>$0 - $10,000</p>
-                  <p>$10,001 - $20,000</p>
-                  <p>$20,001+</p>
-                </>
-              )}
-
-              {renderSection(
-                "Weight",
-                <>
-                  <p>Light</p>
-                  <p>Medium</p>
-                  <p>Heavy</p>
-                </>
-              )}
-
-              {renderSection(
-                "Height",
-                <>
-                  <p>Short</p>
-                  <p>Average</p>
-                  <p>Tall</p>
-                </>
-              )}
+            {/* Main filter body */}
+            <div
+              className={`bg-[#FFF] p-4 mt-5 mb-3 rounded-lg cursor-pointer transition-all duration-300 ease-in-out ${
+                isSidebarOpen ? "block" : "hidden"
+              } sm:block`}
+            >
+              {renderSection("Category", ["Car", "Bike", "Boat", "Trailers"])}
+              {renderSection("Make", ["Toyota", "Ford", "Tesla"])}
+              {renderSection("Brand", ["Honda", "BMW", "Chevrolet"])}
+              {renderSection("Price", [
+                "$0 - $10,000",
+                "$10,001 - $20,000",
+                "$20,001+",
+              ])}
+              {renderSection("Weight", ["Light", "Medium", "Heavy"])}
+              {renderSection("Height", ["Short", "Average", "Tall"])}
+              <div className="flex justify-end px-2">
+                <button className="px-2.5 text-sm cursor-pointer  py-1 border border-Primary rounded-lg">
+                  Apply
+                </button>
+              </div>
             </div>
           </div>
         </div>
+
         <div className="w-full lg:w-[56%]">
           {Array(8)
             .fill({
@@ -160,16 +178,20 @@ const BuyCards = ({ data }) => {
             .map((card, index) => (
               <div
                 key={index}
-                className="bg-[#F4F2F2] rounded-lg mb-6 overflow-hidden hover:scale-95 transform transition-all duration-300 ease-in-out"
+                className="bg-[#F4F2F2] rounded-lg mb-6 overflow-hidden"
               >
-                <img className="w-full" src={card.image} alt="image" />
+                <img
+                  className="w-full  hover:scale-105 transform transition-all duration-300 ease-in-out"
+                  src={card.image}
+                  alt="image"
+                />
                 <div className="px-4 sm:px-6 md:px-8 pt-8 pb-3">
                   <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-4 sm:gap-8">
                     <h2 className="text-[#191919] text-lg font-medium text-center sm:text-left">
                       {card.title}
                     </h2>
                     <div className="flex items-center gap-4 font-light">
-                      <div className="flex items-center gap-0.5">
+                      <div className="flex items-center gap-0.5 cursor-pointer hover:border hover:border-Primary rounded-lg p-1 transform transition-all duration-300 ease-in-out">
                         <Bookmark size={20} />
                         <p>{card.saves}</p>
                       </div>
@@ -183,10 +205,10 @@ const BuyCards = ({ data }) => {
                     {card.type}
                   </p>
                   <div className="flex flex-col sm:flex-row items-center gap-5 my-4">
-                    <button className="py-[10px] px-[16px] bg-Primary rounded-lg text-[#FFF] text-[14px] font-medium">
+                    <button className="py-[10px] px-[16px] bg-Primary rounded-lg text-[#FFF] text-[14px] font-medium cursor-pointer">
                       Contact Seller
                     </button>
-                    <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg [#191919] font-medium">
+                    <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg [#191919] font-medium cursor-pointer">
                       View Details
                     </button>
                   </div>
@@ -204,7 +226,7 @@ const BuyCards = ({ data }) => {
           </div>
         </div>
 
-        <div className="w-full lg:w-[15%]">
+        <div className="w-full hidden sm:block lg:w-[15%]">
           <div className="relative">
             <div
               onClick={() => setIsFeatureModal((prev) => !prev)}
