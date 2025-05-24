@@ -33,10 +33,10 @@ const AdsViewDetails = () => {
                 <p className="text-Grey my-5">Drop Deck-New</p>
 
                 <div className="">
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-                        {/* Image Gallery */}
-                        <div className="lg:col-span-2 order-1 lg:order-1">
-                            <div className="relative mb-4">
+                    <div className=" gap-6 lg:gap-8">
+
+                        <div className="flex">
+                            {/* <div className="w-2/3 border relative mb-4">
                                 <div className="aspect-video bg-gray-200 rounded-lg overflow-hidden">
                                     <img
                                         src={images[currentImageIndex]}
@@ -61,8 +61,8 @@ const AdsViewDetails = () => {
                                 </div>
                             </div>
 
-                            {/* Thumbnail Gallery */}
-                            <div className="grid grid-cols-4 gap-1 sm:gap-2">
+                           
+                            <div className="w-1/3 sm:gap-2">
                                 {images.map((image, index) => (
                                     <button
                                         key={index}
@@ -77,6 +77,40 @@ const AdsViewDetails = () => {
                                         />
                                     </button>
                                 ))}
+                            </div> */}
+                        </div>
+                        <div className="">
+                            <div className="flex  ">
+                                <div className="w-full md:w-[75%] p-2 flex">
+                                    <img
+                                        src={details1}
+                                        alt="Semi-truck"
+                                        className="w-full h-full object-cover rounded-lg shadow-lg"
+                                    />
+                                </div>
+                                <div className="w-full md:w-[33%] p-2 flex flex-col space-y-2">
+                                    <div className="flex-1">
+                                        <img
+                                            src={details2}
+                                            alt="Semi-truck side view"
+                                            className="object-cover rounded-lg shadow-lg"
+                                        />
+                                    </div>
+                                    <div className="flex-1">
+                                        <img
+                                            src={details2}
+                                            alt="Semi-truck rear view"
+                                            className="object-cover rounded-lg shadow-lg"
+                                        />
+                                    </div>
+                                    <div className="flex-1">
+                                        <img
+                                            src={details2}
+                                            alt="Semi-truck dark view"
+                                            className="object-cover rounded-lg shadow-lg"
+                                        />
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
