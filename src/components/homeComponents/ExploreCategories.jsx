@@ -185,9 +185,13 @@ const ExploreCategories = () => {
         Explore by <span className="text-Primary">categories</span>
       </MotionTitle>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {exploreCategories.map((item, index) => (
-          <Link to={`/catgory-details/${item.name}`} state={{ data: item }} key={index}>
+          <Link
+            to={`/catgory-details/${item.name}`}
+            state={{ data: item }}
+            key={index}
+          >
             <motion.div
               initial={{ y: 100, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
