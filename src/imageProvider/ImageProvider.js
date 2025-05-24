@@ -22,6 +22,7 @@ import pending from "@/assets/logo/pending.png";
 import mail from "@/assets/logo/mail.png";
 import view from "@/assets/logo/view.png";
 import man from "@/assets/logo/man.png";
+import recommendation from "@/assets/images/recomendation.png"
 
 export const imageProvider = {
   car1,
@@ -48,4 +49,5 @@ export const imageProvider = {
   mail,
   view,
   man,
+  recommendation
 };
