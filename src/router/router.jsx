@@ -75,7 +75,7 @@ const router = createBrowserRouter([
   {
     path: "/buyer-dashboard",
     element: (
-      <ProtectedRoutes allowedRoles={["buyer", "seller"]}>
+      <ProtectedRoutes allowedRoles={["buyer", "seller", "admin"]}>
         <BuyerLayout />
       </ProtectedRoutes>
     ),
