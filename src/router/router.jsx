@@ -23,6 +23,10 @@ import SignIn from "@/pages/auth/signin/SignIn";
 import Price from "@/pages/price/Price";
 import BuyDetailsPage from "@/pages/buy/BuyDetailsPage";
 import CategoryDetails from "@/pages/categoryDetails/CategoryDetails";
+import AdsViewDetails from "@/pages/dashboardSide/buyerDashboard/AdsViewDetails";
+import ContactSeller from "@/pages/dashboardSide/buyerDashboard/ContactSeller";
+import AddCardDetails from "@/components/sellerDashboard/AddCardDetails";
+import EditCardDetails from "@/components/sellerDashboard/EditCardDetails";
 
 const router = createBrowserRouter([
   {
@@ -90,7 +94,15 @@ const router = createBrowserRouter([
       },
       {
         path: "buyer-messages",
-        element: <SellerMessages />,
+        element: <BuyerMessages />,
+      },
+      {
+        path: "ads-view-details",
+        element: <AdsViewDetails />,
+      },
+      {
+        path: "contact-seller",
+        element: <ContactSeller />,
       },
       {
         path: "buyer-settings",
@@ -114,6 +126,14 @@ const router = createBrowserRouter([
       {
         path: "my-ads",
         element: <SellerMyAds />,
+      },
+      {
+        path: "card-details",
+        element: <AddCardDetails />,
+      },
+      {
+        path: "edit-card-details",
+        element: <EditCardDetails />,
       },
       {
         path: "seller-messages",
