@@ -35,11 +35,13 @@ const SavedAdsCard = ({ reusableCards }) => {
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-5 my-4">
                     <div className="flex gap-5">
                         <Link to={'/buyer-dashboard/contact-seller'}>
-                            <button className="bg-[#015289] text-sm font-semibold text-white px-2 py-[10px] rounded-lg">Contact Seller</button>
+                            <button className="bg-[#015289] text-sm font-semibold text-white px-2 py-[10px] rounded-lg cursor-pointer">Contact Seller</button>
                         </Link>
-                        <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg border border-Primary [#191919] font-medium">
-                            View Details
-                        </button>
+                        <Link to={'/buyer-dashboard/ads-view-details'}>
+                            <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg border border-Primary [#191919] font-medium cursor-pointer">
+                                View Details
+                            </button>
+                        </Link>
                     </div>
                     <div className="flex items-center gap-1">
                         <CustomBookMarkIcon />
@@ -57,7 +59,7 @@ const BuyerSavedAds = () => {
     return (
         <div>
             <div
-              
+
                 className="w-full  bg-[#FFFFFF] p-5 rounded-lg"
             >
                 <div className="flex justify-between">
@@ -76,7 +78,7 @@ const BuyerSavedAds = () => {
                 </div>
             </div>
 
-            
+
 
         </div>
     );

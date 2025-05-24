@@ -1,7 +1,8 @@
 import { useAuth } from '@/hooks/useAuth';
 import { CustomBookMarkIcon } from '@/lib/CustomIconPackages';
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
+import { Link, ScrollRestoration } from 'react-router-dom';
 
 
 const SavedAdsCard = ({ reusableCards }) => {
@@ -10,12 +11,16 @@ const SavedAdsCard = ({ reusableCards }) => {
 
             className="bg-white border rounded-lg mb-6 hover:scale-95 transform transition-all duration-300 ease-in-out relative"
         >
+            <Helmet>
+                <title>FusionTech | Contact Seller</title>
+            </Helmet>
             <img
                 className="w-full "
                 src={reusableCards.image}
                 alt="image"
             />
 
+            <ScrollRestoration />
 
             <div className="px-4 sm:px-6 md:px-8 pt-8 pb-3">
                 <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-4 sm:gap-8">
@@ -74,11 +79,13 @@ const ContactSeller = () => {
 
                 <div className="flex justify-center gap-5">
                     <Link to={'/buyer-dashboard/browse-listing'}>
-                        <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg border border-Primary [#191919] font-medium">
+                        <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg border border-Primary [#191919] font-medium cursor-pointer">
                             View Listing
                         </button>
                     </Link>
-                    <button className="bg-[#015289] text-sm font-semibold text-white px-2 py-[10px] rounded-lg">Message Seller</button>
+                    <Link to={'/buyer-dashboard/buyer-messages'}>
+                        <button className="bg-[#015289] text-sm font-semibold text-white px-2 py-[10px] rounded-lg cursor-pointer">Message Seller</button>
+                    </Link>
                 </div>
             </div>
         </div>

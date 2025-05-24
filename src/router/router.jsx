@@ -90,7 +90,7 @@ const router = createBrowserRouter([
       },
       {
         path: "buyer-messages",
-        element: <BuyerMessages />,
+        element: <SellerMessages />,
       },
       {
         path: "buyer-settings",

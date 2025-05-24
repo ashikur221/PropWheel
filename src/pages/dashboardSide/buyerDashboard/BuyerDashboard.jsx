@@ -14,14 +14,12 @@ const BuyerDashboard = () => {
         <div>
             <div className="">
                 <div>
-                    <motion.h3
-                        variants={SlideLeft(0.2)}
-                        initial="initial"
-                        whileInView="animate"
+                    <h3
+                       
                         className="text-[24px] font-medium text-Dark"
                     >
                         Welcome Back, John Smith
-                    </motion.h3>
+                    </h3>
                     <p className="my-2 font-light">
                         Find your next perfect deal. Browse new listings or check your saved favorites!
                     </p>
