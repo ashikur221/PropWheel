@@ -1,6 +1,7 @@
 import { AuthContext } from "@/context";
 import { ArrowLeft, ArrowRight, Edit, Eye, Mail } from "lucide-react";
 import React, { useContext } from "react";
+import { Link } from "react-router-dom";
 
 const SellerAddCards = () => {
   const { reusableCards } = useContext(AuthContext);
@@ -42,9 +43,11 @@ const SellerAddCards = () => {
                   {reusableCards.type}
                 </p>
                 <div className="flex flex-col sm:flex-row items-center gap-5 my-4">
-                  <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] border border-Primary rounded-lg [#191919] font-medium">
-                    View Details
-                  </button>
+                  <Link to={"/seller-dashboard/card-details"}>
+                    <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] border border-Primary rounded-lg [#191919] font-medium">
+                      View Details
+                    </button>
+                  </Link>
                 </div>
               </div>
             </div>

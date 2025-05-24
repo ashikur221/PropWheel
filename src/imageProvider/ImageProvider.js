@@ -29,6 +29,7 @@ import man1 from "@/assets/logo/man1.png";
 import women from "@/assets/logo/women.png";
 import link from "@/assets/logo/link.png";
 import send from "@/assets/logo/send.png";
+import logo from "@/assets/logo/CreateLogo.png";
 
 export const imageProvider = {
   car1,
@@ -62,4 +63,5 @@ export const imageProvider = {
   women,
   link,
   send,
+  logo,
 };
