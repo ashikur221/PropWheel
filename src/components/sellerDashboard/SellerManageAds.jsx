@@ -30,21 +30,21 @@ const messages = [
 const SellerManageAds = () => {
   const { reusableCards } = useContext(AuthContext);
   return (
-    <div className="flex gap-5">
-      <div className="w-full md:w-2/3 bg-[#FFFFFF] p-5 rounded-lg">
+    <div className="flex flex-col lg:flex-row gap-5">
+      <div className="w-full lg:w-2/3 bg-[#FFFFFF] p-5 rounded-lg">
         <h2 className="text-[20px] font-medium text-Dark my-2">
           Manage My Ads
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
           {Array(6)
             .fill(null)
             .map((_, index) => (
               <div
                 key={index}
-                className="bg-[#F4F2F2] rounded-lg mb-6 hover:scale-95 transform transition-all duration-300 ease-in-out relative"
+                className="bg-[#F4F2F2] rounded-lg mb-6 overflow-hidden relative"
               >
                 <img
-                  className="w-full "
+                  className="w-full hover:scale-105 transform transition-all duration-300 ease-in-out "
                   src={reusableCards.image}
                   alt="image"
                 />
@@ -75,7 +75,7 @@ const SellerManageAds = () => {
                   </p>
                   <div className="flex flex-col sm:flex-row items-center gap-5 my-4">
                     <Link to={"/seller-dashboard/card-details"}>
-                      <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg border border-Primary [#191919] font-medium">
+                      <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg border border-Primary [#191919] font-medium cursor-pointer">
                         View Details
                       </button>
                     </Link>

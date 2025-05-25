@@ -67,10 +67,11 @@ const HowWorks = () => {
       </div>
 
       {/* Right Grid Section */}
-      <div className="w-full lg:w-[60%] grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div className="w-full lg:w-[60%] grid grid-cols-1 md:grid-cols-2 gap-6 ">
         {data.map((item, index) => (
-          <div key={index} className="flex gap-5">
+          <div key={index} className="flex flex-col lg:flex-row gap-4">
             <motion.p
+              className="block"
               initial={{ x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               transition={{

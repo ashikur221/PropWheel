@@ -21,7 +21,7 @@ const ServiceSection = () => {
   const MotionTitle = motion(Title);
   return (
     <div className=" flex flex-col lg:flex-row gap-5 md:gap-20 w-full">
-      <div className="md:w-[40%]">
+      <div className="lg:w-[40%]">
         <MotionTitle
           initial={{ x: -100, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
@@ -57,9 +57,9 @@ const ServiceSection = () => {
           few easy steps to get started and you're on your way.
         </MotionTitle>
       </div>
-      <div className="md:w-[60%] grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div className="lg:w-[60%] grid grid-cols-1 md:grid-cols-2 gap-10">
         {data.map((item, index) => (
-          <div key={index} className="flex gap-5">
+          <div key={index} className="flex flex-col lg:flex-row gap-5">
             <motion.p
               className="hidden md:block"
               initial={{ x: -100, opacity: 0 }}
