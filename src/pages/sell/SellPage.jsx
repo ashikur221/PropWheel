@@ -7,7 +7,6 @@ import { Link, ScrollRestoration } from "react-router-dom";
 const SellPage = () => {
   return (
     <div
-
       className="min-h-screen flex justify-center items-center px-4 py-8 mb-8"
       style={{
         backgroundImage: `linear-gradient(0deg, #00000066, #00000066), url(${image})`,

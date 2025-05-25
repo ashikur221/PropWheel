@@ -78,24 +78,24 @@ const Banner = () => {
               <input
                 type="text"
                 placeholder="Search by Category"
-                className="flex-1 min-w-[230px] px-4 py-2 rounded-[8px] border border-gray-300 text-black"
+                className="flex-1 min-w-[230px] px-4 py-2 rounded-[8px] border border-gray-300 text-black text-sm md:text-base"
               />
               <input
                 type="text"
                 placeholder="Search by Subcategory"
-                className="flex-1 min-w-[230px] px-4 py-2 rounded-[8px] border border-gray-300 text-black"
+                className="flex-1 min-w-[230px] px-4 py-2 rounded-[8px] border border-gray-300 text-black text-sm md:text-base"
               />
               <input
                 type="text"
                 placeholder="Make"
-                className="flex-1 min-w-[230px] px-4 py-2 rounded-[8px] border border-gray-300 text-black"
+                className="flex-1 min-w-[230px] px-4 py-2 rounded-[8px] border border-gray-300 text-black text-sm md:text-base"
               />
               <input
                 type="text"
                 placeholder="Keyword"
-                className="flex-1 min-w-[230px] px-4 py-2 rounded-[8px] border border-gray-300 text-black"
+                className="flex-1 min-w-[230px] px-4 py-2 rounded-[8px] border border-gray-300 text-black text-sm md:text-base"
               />
-              <Button className="bg-Primary text-white flex items-center justify-center gap-2 px-6 py-2.5 rounded-[8px] hover:bg-primary-dark transition-all whitespace-nowrap w-full sm:w-auto">
+              <Button className="bg-Primary text-white flex items-center justify-center gap-2 px-6 py-2.5 rounded-[8px] hover:bg-primary-dark transition-all whitespace-nowrap w-full sm:w-auto text-sm md:text-base">
                 <FaSearch size={14} />
                 Search
               </Button>
