@@ -4,7 +4,7 @@ import React from "react";
 
 const RecommendationCard = () => {
   return (
-    <div className="border rounded-xl flex flex-col md:flex-row justify-between gap-5 p-5">
+    <div className="border rounded-xl flex flex-col md:flex-row gap-5 p-5">
       <img
         src={imageProvider.recommendation}
         className="w-full md:h-auto md:w-24 h-24 object-contain"

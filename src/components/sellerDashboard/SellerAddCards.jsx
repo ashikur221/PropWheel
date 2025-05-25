@@ -14,9 +14,13 @@ const SellerAddCards = () => {
           .map((_, index) => (
             <div
               key={index}
-              className="bg-[#F4F2F2] rounded-lg mb-6 hover:scale-95 transform transition-all duration-300 ease-in-out relative"
+              className="bg-[#F4F2F2] rounded-lg mb-6 overflow-hidden relative"
             >
-              <img className="w-full " src={reusableCards.image} alt="image" />
+              <img
+                className="w-full hover:scale-105 transform transition-all duration-300 ease-in-out"
+                src={reusableCards.image}
+                alt="image"
+              />
               <p className="absolute top-2 left-2 rounded-lg text-xs md:text-base bg-Secondary py-2 px-4 ">
                 Active ad
               </p>
