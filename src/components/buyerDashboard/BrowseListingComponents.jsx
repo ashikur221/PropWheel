@@ -178,7 +178,7 @@ const BrowseListingComponents = ({ data }) => {
             .map((card, index) => (
               <div
                 key={index}
-                className="bg-[#F4F2F2] rounded-lg mb-6 overflow-hidden hover:scale-95 transform transition-all duration-300 ease-in-out"
+                className="bg-[#F4F2F2] rounded-lg mb-6 overflow-hidden "
               >
                 <img
                   className="w-full hover:scale-105 transform transition-all duration-300 ease-in-out"

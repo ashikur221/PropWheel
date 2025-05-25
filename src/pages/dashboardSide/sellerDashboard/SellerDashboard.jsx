@@ -5,15 +5,11 @@ import { ScrollRestoration } from "react-router-dom";
 
 const SellerDashboard = () => {
   return (
-    
     <div className="min-w-full p-5">
-        <ScrollRestoration/>
-      <div className="flex justify-between items-center">
+      <ScrollRestoration />
+      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center">
         <div>
-          <h3
-           
-            className="text-[24px] font-medium text-Dark"
-          >
+          <h3 className="text-[24px] font-medium text-Dark">
             Welcome Back, John Smith
           </h3>
           <p className="my-2 font-light">
