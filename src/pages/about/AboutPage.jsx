@@ -16,7 +16,7 @@ const AboutPage = () => {
             <AboutBanner />
             <CommonPageWrapper>
                 <AboutSection />
-                <ServiceSection />
+                {/* <ServiceSection /> */}
             </CommonPageWrapper>
             <ChooseSection />
             <CommonPageWrapper>
