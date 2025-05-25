@@ -301,7 +301,6 @@ const BuyerMessage = () => {
       >
         {activeChat ? (
           <>
-            {/* Chat Header */}
             <div className="p-4 border-b flex items-center gap-3 bg-white rounded-t-lg">
               <button className="lg:hidden" onClick={() => setActiveChat(null)}>
                 <ChevronLeft size={18} className="text-[#5A5C5F]" />

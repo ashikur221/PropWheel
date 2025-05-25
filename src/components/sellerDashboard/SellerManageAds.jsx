@@ -94,7 +94,7 @@ const SellerManageAds = () => {
         {messages.map((msg, index) => (
           <div
             key={index}
-            className="flex justify-between gap-3 mt-4 mb-2 border border-[#F0F0F0] p-5 rounded-lg"
+            className="flex  gap-3 mt-4 mb-2 border border-[#F0F0F0] p-5 rounded-lg"
           >
             <img className="w-[54px] h-[54px]" src={msg.image} alt={msg.name} />
             <div>
