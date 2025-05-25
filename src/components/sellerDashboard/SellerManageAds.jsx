@@ -30,8 +30,8 @@ const messages = [
 const SellerManageAds = () => {
   const { reusableCards } = useContext(AuthContext);
   return (
-    <div className="flex flex-col lg:flex-row gap-5">
-      <div className="w-full lg:w-2/3 bg-[#FFFFFF] p-5 rounded-lg">
+    <div className="flex flex-col xl:flex-row gap-5">
+      <div className="w-full xl:w-2/3 bg-[#FFFFFF] p-5 rounded-lg">
         <h2 className="text-[20px] font-medium text-Dark my-2">
           Manage My Ads
         </h2>
@@ -86,7 +86,7 @@ const SellerManageAds = () => {
         </div>
       </div>
 
-      <div className="w-full flex-1 h-[578px]  bg-[#FFFFFF] p-8 rounded-lg">
+      <div className="w-full flex-1 min-h-[578px]  bg-[#FFFFFF] p-8 rounded-lg">
         <h3 className="text-[20px] font-medium text-Dark">
           Recent Buyer Messages
         </h3>
