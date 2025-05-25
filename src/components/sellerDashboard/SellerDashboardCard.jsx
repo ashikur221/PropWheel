@@ -50,7 +50,7 @@ const SellerDashboardCard = () => {
           />
           <p className="ml-2 text-[#5A5C5F] mt-8">
             <span className="text-[32px] font-semibold text-Dark">
-              {card.value}
+              {card.value}{" "}
             </span>
             {card.label}
           </p>
