@@ -28,7 +28,7 @@ const BuyerDashboardCard = () => {
       {cardData.map((card, index) => (
         <div
           key={index}
-          className="w-full md:max-w-[273px] mx-auto  bg-[#FFF] rounded-lg p-4 button-hover shadow-sm hover:shadow-md transition-shadow"
+          className="w-full md:max-w-[273px] mx-auto  bg-[#FFF] rounded-lg p-4  shadow-sm hover:shadow-md"
         >
           <div className="flex items-start">
             <img

@@ -8,8 +8,12 @@ import { Link } from "react-router-dom";
 
 const SavedAdsCard = ({ reusableCards }) => {
   return (
-    <div className="bg-white border rounded-lg mb-6 hover:scale-95 transform transition-all duration-300 ease-in-out relative">
-      <img className="w-full " src={reusableCards.image} alt="image" />
+    <div className="bg-white border rounded-lg mb-6 overflow-hidden relative">
+      <img
+        className="w-full hover:scale-105 transform transition-all duration-300 ease-in-out"
+        src={reusableCards.image}
+        alt="image"
+      />
 
       <div className="px-4 sm:px-6 md:px-8 pt-8 pb-3">
         <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-4 sm:gap-8">
