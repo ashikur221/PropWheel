@@ -5,7 +5,7 @@ import { ScrollRestoration } from "react-router-dom";
 
 const SellerDashboard = () => {
   return (
-    <div className="min-w-full p-5">
+    <div className="w-full p-2 lg:p-5">
       <ScrollRestoration />
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center">
         <div>
