@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import image from "../../../assets/images/sellerimage.png";
-import { Link, ScrollRestoration, useLocation } from "react-router-dom";
+import { Link, ScrollRestoration, useLocation, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import google from "../../../assets/logo/google.png";
 import facebook from "../../../assets/logo/facebook.png";
@@ -9,6 +9,9 @@ import { Eye, EyeOff } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { motion } from "framer-motion";
 import { SlideLeft, SlideRight } from "@/animation/animate";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
+import toast from "react-hot-toast";
+import { setItem } from "@/lib/LocalStorage";
 
 const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -16,9 +19,25 @@ const Signup = () => {
   const location = useLocation();
   const currentPath = location.pathname;
   const { register, handleSubmit } = useForm();
+  const navigate = useNavigate();
 
-  const onSubmit = (data) => {
-    console.log("Form Data:", data);
+  const axiosPublic = useAxiosPublic();
+
+  const onSubmit = async (data) => {
+
+    const payload = { ...data, isBuyer: true, phone: '242323423423' }
+    console.log("Form Data:", payload);
+    const toastId = toast.loading("Registering...");
+
+    try {
+      const res = await axiosPublic.post('/auth/registration', payload);
+      toast.success(res.data.message, { id: toastId });
+      setItem('email', payload.email);
+      navigate('/otp-verification');
+    } catch (error) {
+      console.log(error);
+      toast.error(error.response.data.message, { id: toastId });
+    }
   };
 
   return (
@@ -37,14 +56,17 @@ const Signup = () => {
       </Helmet>
 
       <div className="text-center text-[#FFF]">
-        <motion.h2
-          variants={SlideRight(0.2)}
-          initial="initial"
-          animate="animate"
-          className="text-[32px] lg:text-[48px] mb-7 font-semibold"
-        >
-          Logo Here
-        </motion.h2>
+        <Link to={"/"}>
+
+          <motion.h2
+            variants={SlideRight(0.2)}
+            initial="initial"
+            animate="animate"
+            className="text-[32px] lg:text-[48px] mb-7 font-semibold"
+          >
+            Logo Here
+          </motion.h2>
+        </Link>
         <motion.p
           variants={SlideLeft(0.2)}
           initial="initial"
@@ -62,11 +84,10 @@ const Signup = () => {
         <div className="flex justify-center items-center my-4 gap-4">
           <Link to="/signin">
             <p
-              className={`cursor-pointer transition-all text-lg ${
-                currentPath === "/signin"
-                  ? " font-semibold  text-white"
-                  : "text-[#FFF] font-extralight"
-              }`}
+              className={`cursor-pointer transition-all text-lg ${currentPath === "/signin"
+                ? " font-semibold  text-white"
+                : "text-[#FFF] font-extralight"
+                }`}
             >
               SignIn
             </p>
@@ -74,18 +95,17 @@ const Signup = () => {
 
           <Link to="/signup">
             <p
-              className={`cursor-pointer transition-all text-lg${
-                currentPath === "/signup"
-                  ? " font-semibold  text-white"
-                  : "text-[#FFF] font-extralight"
-              }`}
+              className={`cursor-pointer transition-all text-lg${currentPath === "/signup"
+                ? " font-semibold  text-white"
+                : "text-[#FFF] font-extralight"
+                }`}
             >
               SignUp
             </p>
           </Link>
         </div>
 
-        <p className="text-[24px] font-medium my-4">Create an Account</p>
+        <p className="text-[24px] font-medium my-4">Create an Account as Buyer</p>
 
         <form
           onSubmit={handleSubmit(onSubmit)}
@@ -97,7 +117,7 @@ const Signup = () => {
             </label>
             <input
               type="text"
-              {...register("name", { required: "Name is required" })}
+              {...register("fullName", { required: "Name is required" })}
               className="w-full py-3 px-4 bg-white text-black rounded-lg outline-none placeholder:text-[#5A5C5F]"
               placeholder="Jane Smith"
             />
@@ -166,6 +186,13 @@ const Signup = () => {
               <Link to={"/signin"}>
                 <span className="underline font-medium cursor-pointer">
                   Sign in here
+                </span>
+              </Link>
+            </p>
+            <p>
+              <Link to={"/signup-seller"}>
+                <span className="underline font-medium cursor-pointer">
+                  Sign up as Seller
                 </span>
               </Link>
             </p>

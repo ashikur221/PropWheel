@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import image from "../../../assets/images/sellerimage.png";
-import { Link, ScrollRestoration, useLocation } from "react-router-dom";
+import { Link, ScrollRestoration, useLocation, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import google from "../../../assets/logo/google.png";
 import facebook from "../../../assets/logo/facebook.png";
@@ -9,16 +9,36 @@ import { Eye, EyeOff } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { motion } from "framer-motion";
 import { SlideLeft, SlideRight } from "@/animation/animate";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
+import toast from "react-hot-toast";
+import { setItem } from "@/lib/LocalStorage";
+import { useAuth } from "@/hooks/useAuth";
 
 const SignIn = () => {
   const [showPassword, setShowPassword] = useState(false);
   const location = useLocation();
   const currentPath = location.pathname;
-
+  const axiosPublic = useAxiosPublic();
   const { register, handleSubmit } = useForm();
+  const navigate = useNavigate();
+    const { login } = useAuth();
 
-  const onSubmit = (data) => {
-    console.log("Form Data:", data);
+
+  const onSubmit = async (data) => {
+
+
+    const toastId = toast.loading("Signing in...");
+
+    try {
+      const res = await axiosPublic.post('/auth/login', data);
+      // setItem('token', res.data.token);
+      login(res.data.token);
+      toast.success(res.data.message, { id: toastId });
+      navigate('/');
+    } catch (error) {
+      console.log(error);
+      toast.error(error.response.data.message, { id: toastId });
+    }
   };
   return (
     <div
@@ -36,14 +56,16 @@ const SignIn = () => {
       </Helmet>
 
       <div className="text-center text-[#FFF]">
-        <motion.h2
-          variants={SlideLeft(0.2)}
-          initial="initial"
-          animate="animate"
-          className="text-[32px] lg:text-[48px] mb-7 font-semibold"
-        >
-          Logo Here
-        </motion.h2>
+        <Link to={"/"}>
+          <motion.h2
+            variants={SlideLeft(0.2)}
+            initial="initial"
+            animate="animate"
+            className="text-[32px] lg:text-[48px] mb-7 font-semibold"
+          >
+            Logo Here
+          </motion.h2>
+        </Link>
         <motion.p
           variants={SlideRight(0.2)}
           initial="initial"
@@ -61,23 +83,21 @@ const SignIn = () => {
         <div className="flex justify-center items-center my-4 gap-4">
           <Link to="/signin">
             <p
-              className={`cursor-pointer transition-all text-lg ${
-                currentPath === "/signin"
-                  ? " font-semibold  text-white"
-                  : "text-[#FFF] font-extralight"
-              }`}
+              className={`cursor-pointer transition-all text-lg ${currentPath === "/signin"
+                ? " font-semibold  text-white"
+                : "text-[#FFF] font-extralight"
+                }`}
             >
               SignIn
             </p>
           </Link>
 
-          <Link to="/signup">
+          <Link to="/signup-buyer">
             <p
-              className={`cursor-pointer transition-all text-lg ${
-                currentPath === "/signup"
-                  ? " font-semibold  text-white"
-                  : "text-[#FFF] font-extralight"
-              }`}
+              className={`cursor-pointer transition-all text-lg ${currentPath === "/signup-buyer"
+                ? " font-semibold  text-white"
+                : "text-[#FFF] font-extralight"
+                }`}
             >
               SignUp
             </p>
@@ -128,9 +148,18 @@ const SignIn = () => {
           <div className="text-center mt-2">
             <p className="text-sm font-light">
               Already have an account?{" "}
-              <Link to={"/signup"}>
+              <Link to={"/signup-buyer"}>
                 <span className="underline font-medium cursor-pointer">
                   Sign up here
+                </span>
+              </Link>
+            </p>
+
+            <p className="text-sm font-light">
+
+              <Link to={"/signup-buyer"}>
+                <span className="underline font-medium cursor-pointer">
+                  Forget Password?{" "} Click Here
                 </span>
               </Link>
             </p>

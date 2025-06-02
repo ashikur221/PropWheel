@@ -27,6 +27,8 @@ import AdsViewDetails from "@/pages/dashboardSide/buyerDashboard/AdsViewDetails"
 import ContactSeller from "@/pages/dashboardSide/buyerDashboard/ContactSeller";
 import AddCardDetails from "@/components/sellerDashboard/AddCardDetails";
 import EditCardDetails from "@/components/sellerDashboard/EditCardDetails";
+import SignupSeller from "@/pages/auth/signup/SignUpSeller";
+import OTPpage from "@/pages/auth/OTPpage";
 
 const router = createBrowserRouter([
   {
@@ -146,12 +148,20 @@ const router = createBrowserRouter([
     ],
   },
   {
-    path: "/signup",
+    path: "/signup-buyer",
     element: <Signup />,
   },
   {
     path: "/signin",
     element: <SignIn />,
+  },
+  {
+    path: "/signup-seller",
+    element: <SignupSeller />,
+  },
+  {
+    path: "/otp-verification",
+    element: <OTPpage />,
   },
   {
     path: "/price",
