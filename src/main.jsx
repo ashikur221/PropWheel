@@ -9,6 +9,7 @@ import AuthProvider from "./providers/AuthProvider";
 import { PrimeReactProvider } from "primereact/api";
 import "primereact/resources/themes/lara-light-cyan/theme.css";
 import { HelmetProvider } from "react-helmet-async";
+import { Toaster } from "react-hot-toast";
 const queryClient = new QueryClient();
 
 createRoot(document.getElementById("root")).render(
@@ -17,6 +18,7 @@ createRoot(document.getElementById("root")).render(
       <HelmetProvider>
         <PrimeReactProvider>
           <AuthProvider>
+            <Toaster />
             <RouterProvider router={router} />
           </AuthProvider>
         </PrimeReactProvider>

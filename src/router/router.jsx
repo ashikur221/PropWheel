@@ -27,6 +27,13 @@ import AdsViewDetails from "@/pages/dashboardSide/buyerDashboard/AdsViewDetails"
 import ContactSeller from "@/pages/dashboardSide/buyerDashboard/ContactSeller";
 import AddCardDetails from "@/components/sellerDashboard/AddCardDetails";
 import EditCardDetails from "@/components/sellerDashboard/EditCardDetails";
+import SignupSeller from "@/pages/auth/signup/SignUpSeller";
+import OTPpage from "@/pages/auth/OTPpage";
+import ForgetPassword from "@/pages/auth/ForgetPassword";
+import ForgetOTPpage from "@/pages/auth/ForgetOTPpage";
+import ResetPassword from "@/pages/auth/ResetPassword";
+import Profile from "@/pages/Profile";
+import ChangePassword from "@/pages/auth/ChangePassword";
 
 const router = createBrowserRouter([
   {
@@ -68,6 +75,10 @@ const router = createBrowserRouter([
       {
         path: "/manage-ads",
         element: <ManageAds />,
+      },
+      {
+        path: "/manage-profile",
+        element: <Profile />,
       },
     ],
   },
@@ -146,7 +157,7 @@ const router = createBrowserRouter([
     ],
   },
   {
-    path: "/signup",
+    path: "/signup-buyer",
     element: <Signup />,
   },
   {
@@ -154,9 +165,33 @@ const router = createBrowserRouter([
     element: <SignIn />,
   },
   {
+    path: "/signup-seller",
+    element: <SignupSeller />,
+  },
+  {
+    path: "/otp-verification",
+    element: <OTPpage />,
+  },
+  {
     path: "/price",
     element: <Price />,
   },
+  {
+    path: "/forget-password",
+    element: <ForgetPassword />,
+  },
+  {
+    path: "/verify-otp",
+    element: <ForgetOTPpage />
+  },
+  {
+    path: "/reset-password",
+    element: <ResetPassword />
+  },
+  {
+    path: "/change-password",
+    element: <ChangePassword />
+  }
 ]);
 
 export default router;

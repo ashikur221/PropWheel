@@ -1,7 +1,59 @@
 import { AuthContext } from "@/context";
 import buycard from "@/assets/images/buycard.png";
+import { useEffect, useState, useCallback } from "react";
+import { getItem, setItem, removeItem } from "@/lib/LocalStorage";
+import axios from "axios"; // assuming you're using axios
 
 const AuthProvider = ({ children }) => {
+  const [token, setToken] = useState(null);
+  const [profile, setProfile] = useState(null); // <--- profile state
+
+  // Load token from localStorage on initial mount
+  useEffect(() => {
+    const storedToken = getItem("token");
+    if (storedToken) {
+      setToken(storedToken);
+    }
+  }, []);
+
+  // Fetch profile data when token is set
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const response = await axios.get(`${import.meta.env.VITE_API_URL}/profile`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+        setProfile(response?.data?.data);
+      } catch (error) {
+        console.error("Failed to fetch profile:", error);
+        // Optional: handle logout or show error
+      }
+    };
+
+    if (token) {
+      fetchProfile();
+    } else {
+      setProfile(null);
+    }
+  }, [token]);
+
+
+
+  // Login function
+  const login = useCallback((newToken) => {
+    setToken(newToken);
+    setItem("token", newToken);
+  }, []);
+
+  // Logout function
+  const logout = useCallback(() => {
+    setToken(null);
+    removeItem("token");
+    setProfile(null); // clear profile on logout
+  }, []);
+
   const reusableCards = {
     title: "2017 FTE 16 Pallet, Tri Zone, Tail gate",
     type: "Refrigerated Trailer",
@@ -9,8 +61,9 @@ const AuthProvider = ({ children }) => {
     views: 24,
     mail: 12,
   };
+
   return (
-    <AuthContext.Provider value={{ reusableCards }}>
+    <AuthContext.Provider value={{ token, login, logout, profile, setProfile, reusableCards }}>
       {children}
     </AuthContext.Provider>
   );
