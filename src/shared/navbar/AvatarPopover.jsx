@@ -14,9 +14,12 @@ import { removeItem } from "@/lib/LocalStorage"
 import useAxiosSecure from "@/hooks/useAxiosSecure"
 import toast from "react-hot-toast"
 import { useAuth } from "@/hooks/useAuth"
+import { Link, useNavigate } from "react-router-dom"
 
 export default function AvatarPopover() {
-    const { logout } = useAuth();
+    const { logout, profile } = useAuth();
+    console.log(profile)
+    const navigate = useNavigate();
 
     const axiosSecure = useAxiosSecure();
 
@@ -39,6 +42,7 @@ export default function AvatarPopover() {
             toast.success(res.data.message, { id: toastId });
             // removeItem('token');
             logout();
+            navigate('/')
         } catch (error) {
             console.log(error);
             toast.error(error.response.data.message, { id: toastId });
@@ -50,23 +54,27 @@ export default function AvatarPopover() {
             <PopoverTrigger asChild>
                 <Button variant="ghost" className="p-0 rounded-full">
                     <Avatar className="w-10 h-10">
-                        <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+                        <AvatarImage src={profile?.avatar !== null ? profile?.avatar : "https://github.com/shadcn.png"} alt="@shadcn" />
                         <AvatarFallback>CN</AvatarFallback>
                     </Avatar>
                 </Button>
             </PopoverTrigger>
             <PopoverContent className="w-56 p-2">
                 <div className="text-center mb-2">
-                    <p className="font-semibold text-sm">Charles Nolan</p>
-                    <p className="text-xs text-muted-foreground">@shadcn</p>
+                    <p className="font-semibold text-sm">{profile?.fullName}</p>
+                    <p className="text-xs text-muted-foreground"></p>
                 </div>
                 <div className="flex flex-col gap-1">
-                    <Button variant="ghost" className="w-full justify-start text-sm">
-                        <User className="mr-2 h-4 w-4" /> Profile
-                    </Button>
-                    <Button variant="ghost" className="w-full justify-start text-sm">
-                        <Settings className="mr-2 h-4 w-4" /> Settings
-                    </Button>
+                    <Link to={'/manage-profile'}>
+                        <Button variant="ghost" className="w-full justify-start text-sm">
+                            <User className="mr-2 h-4 w-4" /> Profile
+                        </Button>
+                    </Link>
+                    <Link to={'/change-password'}>
+                        <Button variant="ghost" className="w-full justify-start text-sm">
+                            <Settings className="mr-2 h-4 w-4" /> Settings
+                        </Button>
+                    </Link>
                     <Button onClick={handleLogout} variant="ghost" className="w-full justify-start text-sm text-red-500 hover:bg-red-50">
                         <LogOut className="mr-2 h-4 w-4" /> Logout
                     </Button>

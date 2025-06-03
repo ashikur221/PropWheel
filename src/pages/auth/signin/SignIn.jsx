@@ -1,10 +1,10 @@
 import React, { useState } from "react";
-import image from "../../../assets/images/sellerimage.png";
+import image from "@/assets/images/sellerimage.png";
 import { Link, ScrollRestoration, useLocation, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import google from "../../../assets/logo/google.png";
-import facebook from "../../../assets/logo/facebook.png";
-import gmail from "../../../assets/logo/gmail.png";
+import google from "@/assets/logo/google.png";
+import facebook from "@/assets/logo/facebook.png";
+import gmail from "@/assets/logo/gmail.png";
 import { Eye, EyeOff } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { motion } from "framer-motion";
@@ -157,7 +157,7 @@ const SignIn = () => {
 
             <p className="text-sm font-light">
 
-              <Link to={"/signup-buyer"}>
+              <Link to={"/forget-password"}>
                 <span className="underline font-medium cursor-pointer">
                   Forget Password?{" "} Click Here
                 </span>
@@ -165,7 +165,7 @@ const SignIn = () => {
             </p>
           </div>
 
-          <div className="w-full max-w-lg mx-auto flex items-center gap-4 mt-4">
+          {/* <div className="w-full max-w-lg mx-auto flex items-center gap-4 mt-4">
             <hr className="flex-grow border-t border-[#C1C1C1]" />
             <p className="text-center font-light text-[#FFF] whitespace-nowrap">
               Or continue with
@@ -177,7 +177,7 @@ const SignIn = () => {
             <img src={google} alt="google icon" className="w-8 h-8" />
             <img src={facebook} alt="facebook icon" className="w-8 h-8" />
             <img src={gmail} alt="gmail icon" className="w-8 h-8" />
-          </div>
+          </div> */}
         </form>
       </div>
     </div>

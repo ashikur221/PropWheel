@@ -24,7 +24,7 @@ const SignupSeller = () => {
 
     const onSubmit = async (data) => {
 
-        const payload = { ...data, isBuyer: true, phone: '242323423423' }
+        const payload = { ...data, isSeller: true, phone: '242323423423' }
         console.log("Form Data:", payload);
         const toastId = toast.loading("Registering...");
 
@@ -199,7 +199,7 @@ const SignupSeller = () => {
                         </p>
                     </div>
 
-                    <div className="w-full max-w-lg mx-auto flex items-center gap-4 mt-4">
+                    {/* <div className="w-full max-w-lg mx-auto flex items-center gap-4 mt-4">
                         <hr className="flex-grow border-t border-[#C1C1C1]" />
                         <p className="text-center font-light text-[#FFF] whitespace-nowrap">
                             Or continue with
@@ -211,7 +211,7 @@ const SignupSeller = () => {
                         <img src={google} alt="google icon" className="w-8 h-8" />
                         <img src={facebook} alt="facebook icon" className="w-8 h-8" />
                         <img src={gmail} alt="gmail icon" className="w-8 h-8" />
-                    </div>
+                    </div> */}
                 </form>
             </div>
         </div>

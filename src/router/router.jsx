@@ -29,6 +29,11 @@ import AddCardDetails from "@/components/sellerDashboard/AddCardDetails";
 import EditCardDetails from "@/components/sellerDashboard/EditCardDetails";
 import SignupSeller from "@/pages/auth/signup/SignUpSeller";
 import OTPpage from "@/pages/auth/OTPpage";
+import ForgetPassword from "@/pages/auth/ForgetPassword";
+import ForgetOTPpage from "@/pages/auth/ForgetOTPpage";
+import ResetPassword from "@/pages/auth/ResetPassword";
+import Profile from "@/pages/Profile";
+import ChangePassword from "@/pages/auth/ChangePassword";
 
 const router = createBrowserRouter([
   {
@@ -70,6 +75,10 @@ const router = createBrowserRouter([
       {
         path: "/manage-ads",
         element: <ManageAds />,
+      },
+      {
+        path: "/manage-profile",
+        element: <Profile />,
       },
     ],
   },
@@ -167,6 +176,22 @@ const router = createBrowserRouter([
     path: "/price",
     element: <Price />,
   },
+  {
+    path: "/forget-password",
+    element: <ForgetPassword />,
+  },
+  {
+    path: "/verify-otp",
+    element: <ForgetOTPpage />
+  },
+  {
+    path: "/reset-password",
+    element: <ResetPassword />
+  },
+  {
+    path: "/change-password",
+    element: <ChangePassword />
+  }
 ]);
 
 export default router;

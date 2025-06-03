@@ -2,9 +2,11 @@ import { AuthContext } from "@/context";
 import buycard from "@/assets/images/buycard.png";
 import { useEffect, useState, useCallback } from "react";
 import { getItem, setItem, removeItem } from "@/lib/LocalStorage";
+import axios from "axios"; // assuming you're using axios
 
 const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(null);
+  const [profile, setProfile] = useState(null); // <--- profile state
 
   // Load token from localStorage on initial mount
   useEffect(() => {
@@ -14,16 +16,42 @@ const AuthProvider = ({ children }) => {
     }
   }, []);
 
-  // Function to update token in both localStorage and state
+  // Fetch profile data when token is set
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const response = await axios.get(`${import.meta.env.VITE_API_URL}/profile`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+        setProfile(response?.data?.data);
+      } catch (error) {
+        console.error("Failed to fetch profile:", error);
+        // Optional: handle logout or show error
+      }
+    };
+
+    if (token) {
+      fetchProfile();
+    } else {
+      setProfile(null);
+    }
+  }, [token]);
+
+
+
+  // Login function
   const login = useCallback((newToken) => {
     setToken(newToken);
     setItem("token", newToken);
   }, []);
 
-  // Function to clear the token from both localStorage and state
+  // Logout function
   const logout = useCallback(() => {
     setToken(null);
     removeItem("token");
+    setProfile(null); // clear profile on logout
   }, []);
 
   const reusableCards = {
@@ -35,7 +63,7 @@ const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ token, login, logout, reusableCards }}>
+    <AuthContext.Provider value={{ token, login, logout, profile, setProfile, reusableCards }}>
       {children}
     </AuthContext.Provider>
   );
