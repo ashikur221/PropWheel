@@ -14,7 +14,6 @@ const HotPicks = () => {
   }
 
   const { sectionTitle, items } = hotPickData;
-  console.log(hotPickData);
 
   const MotionTitle = motion(Title);
   return (

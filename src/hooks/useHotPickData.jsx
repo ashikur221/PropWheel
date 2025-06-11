@@ -8,7 +8,6 @@ export const useHotPickData = () => {
     queryKey: ["hotPickData"],
     queryFn: async () => {
       const res = await axiosPublic.get("/hot-pick");
-    //   console.log(res);
       if (res) {
         return res?.data;
       } else {
