@@ -1,10 +1,36 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import video from "@/assets/videos/bannerVideo.mp4";
 import Title from "../common/Title";
 import { FaSearch } from "react-icons/fa";
 import Button from "../common/Button";
 import { motion } from "framer-motion";
+import { useBannerData } from "@/hooks/useBannerdata";
 const Banner = () => {
+  const { data: heroData, isLoading, isError, error } = useBannerData();
+
+  if (isLoading) {
+    return <div className="text-center py-10 text-white">Loading...</div>;
+  }
+
+  if (isError) {
+    return (
+      <div className="text-center py-10 text-red-500">
+        Error: {error.message}
+      </div>
+    );
+  }
+
+  const {
+    sectionTitle,
+    sectionDescription,
+    backgroundContent,
+    category,
+    subcategory,
+    make,
+    keyword,
+    buttonText,
+  } = heroData;
+  console.log(heroData);
   const MotionTitle = motion(Title);
   return (
     <section className="relative w-full section-padding-x min-h-screen md:h-screen overflow-hidden">
@@ -15,7 +41,7 @@ const Banner = () => {
         muted
         className="absolute top-0 left-0 w-full h-full object-cover"
       >
-        <source src={video} type="video/mp4" />
+        <source src={backgroundContent} type="video/mp4" />
       </video>
 
       {/* Optional Dark Overlay */}
@@ -39,8 +65,7 @@ const Banner = () => {
             level="title64"
             viewport={{ once: true }}
           >
-            A smarter way to buy and sell - Cars, Boats, Bikes, Trailers,
-            Trucks, Machinery, Property and more.
+            {sectionTitle}
           </MotionTitle>
 
           <MotionTitle
@@ -56,8 +81,7 @@ const Banner = () => {
             className="leading-custom mt-4 sm:mt-6 max-w-full sm:max-w-[970px] text-[16px] sm:text-[20px] lg:text-[24px]"
             level="title24"
           >
-            Neatly Organised Made To Move. Browse by category, discover featured
-            deals, or promote your listings today.
+            {sectionDescription}
           </MotionTitle>
 
           <motion.div
@@ -77,27 +101,27 @@ const Banner = () => {
             <div className="bg-white rounded-12 shadow-sm p-4 flex flex-col lg:flex-row flex-wrap items-stretch gap-3 sm:gap-4">
               <input
                 type="text"
-                placeholder="Search by Category"
+                placeholder={category}
                 className="flex-1 min-w-[230px] px-4 py-2 rounded-[8px] border border-gray-300 text-black text-sm md:text-base"
               />
               <input
                 type="text"
-                placeholder="Search by Subcategory"
+                placeholder={subcategory}
                 className="flex-1 min-w-[230px] px-4 py-2 rounded-[8px] border border-gray-300 text-black text-sm md:text-base"
               />
               <input
                 type="text"
-                placeholder="Make"
+                placeholder={make}
                 className="flex-1 min-w-[230px] px-4 py-2 rounded-[8px] border border-gray-300 text-black text-sm md:text-base"
               />
               <input
                 type="text"
-                placeholder="Keyword"
+                placeholder={keyword}
                 className="flex-1 min-w-[230px] px-4 py-2 rounded-[8px] border border-gray-300 text-black text-sm md:text-base"
               />
               <Button className="bg-Primary text-white flex items-center justify-center gap-2 px-6 py-2.5 rounded-[8px] hover:bg-primary-dark transition-all whitespace-nowrap w-full sm:w-auto text-sm md:text-base">
                 <FaSearch size={14} />
-                Search
+                {buttonText}
               </Button>
             </div>
           </motion.div>
