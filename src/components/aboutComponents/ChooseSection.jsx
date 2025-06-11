@@ -1,14 +1,31 @@
 import { Zooming } from "@/animation/animate";
 import truck from "@/assets/images/chooseSection.png";
+import { useWhyChooseUsData } from "@/hooks/useAboutUsData";
 import { motion } from "framer-motion";
 
 const ChooseSection = () => {
+  const {
+    data: whyChooseUsData,
+    isLoading,
+    isError,
+    error,
+  } = useWhyChooseUsData();
+
+  if (isLoading) {
+    return <div>Loading data...</div>;
+  }
+
+  if (isError) {
+    return <div>Error: {error.message}</div>;
+  }
+  const { sectionTitle, keyPoints, backgroundContent } = whyChooseUsData;
+
   return (
     <div className="mx-4 md:mx-8">
       <div className=" relative w-full h-[500px] md:h-[600px] rounded-2xl overflow-hidden">
         {/* Background Image */}
         <img
-          src={truck}
+          src={backgroundContent}
           alt="Truck Banner"
           className="w-full h-full object-cover"
         />
@@ -25,31 +42,16 @@ const ChooseSection = () => {
           className="absolute top-1/2 mx-3 md:right-12 lg:right-24 transform -translate-y-1/2 bg-white p-6 md:p-8 rounded-xl max-w-sm md:max-w-md shadow-lg"
         >
           <h2 className="text-2xl md:text-3xl font-bold text-black mb-4">
-            Why Choose Us
+            {sectionTitle}
           </h2>
 
           <div className="text-left text-gray-700 text-sm md:text-base space-y-4">
-            <div>
-              <p className="font-semibold">Thousands Of Active Listings</p>
-              <p>
-                Browse through an ever-growing list of trailers and find the one
-                that fits your needs.
-              </p>
-            </div>
-            <div>
-              <p className="font-semibold">Secure & Trusted Platform</p>
-              <p>
-                We prioritize user safety with secure payment systems and
-                anti-fraud measures.
-              </p>
-            </div>
-            <div>
-              <p className="font-semibold">24/7 Support</p>
-              <p>
-                Our support team is always available to assist you with any
-                issues.
-              </p>
-            </div>
+            {keyPoints?.map(({ title, des, _id }) => (
+              <div key={_id}>
+                <p className="font-semibold">{title}</p>
+                <p>{des}</p>
+              </div>
+            ))}
           </div>
         </motion.div>
       </div>

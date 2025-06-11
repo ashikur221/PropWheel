@@ -1,16 +1,26 @@
 import banner from "@/assets/images/aboutBanner.png";
 import { motion } from "framer-motion";
 import Title from "../common/Title";
+import useAboutUsData from "@/hooks/useAboutUsData";
 
 const AboutBanner = () => {
+  const { data: aboutUsData, isLoading, isError, error } = useAboutUsData();
+
+  if (isLoading) {
+    return <div>Loading data...</div>;
+  }
+
+  if (isError) {
+    return <div>Error: {error.message}</div>;
+  }
+  const { sectionTitle, sectionSubtitle, backgroundContent } = aboutUsData;
+  
   const MotionTitle = motion(Title);
 
   return (
     <section className="relative w-full section-padding-x h-[350px] md:h-screen overflow-hidden">
-      {/* Video Background */}
-
       <img
-        src={banner}
+        src={backgroundContent}
         alt="Banner"
         className="absolute top-0 left-0 w-full h-full object-cover"
       />
@@ -36,7 +46,7 @@ const AboutBanner = () => {
             level="title64"
             viewport={{ once: true }}
           >
-            About Us
+            {sectionTitle}
           </MotionTitle>
 
           <MotionTitle
@@ -52,8 +62,7 @@ const AboutBanner = () => {
             viewport={{ once: true }}
             className="leading-custom md:mt-6 max-w-[970px] w-full  text-center mx-auto md:text-2xl font-opensans"
           >
-            From heavy-duty haulers to light utility trailers — find it all
-            here.
+            {sectionSubtitle}
           </MotionTitle>
         </div>
       </div>

@@ -1,6 +1,11 @@
 import React, { useState } from "react";
 import image from "@/assets/images/sellerimage.png";
-import { Link, ScrollRestoration, useLocation, useNavigate } from "react-router-dom";
+import {
+  Link,
+  ScrollRestoration,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import google from "@/assets/logo/google.png";
 import facebook from "@/assets/logo/facebook.png";
@@ -13,6 +18,7 @@ import useAxiosPublic from "@/hooks/useAxiosPublic";
 import toast from "react-hot-toast";
 import { setItem } from "@/lib/LocalStorage";
 import { useAuth } from "@/hooks/useAuth";
+import useSignInSignUpData from "@/hooks/useSignInSignUpData";
 
 const SignIn = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -21,25 +27,38 @@ const SignIn = () => {
   const axiosPublic = useAxiosPublic();
   const { register, handleSubmit } = useForm();
   const navigate = useNavigate();
-    const { login } = useAuth();
-
+  const { login } = useAuth();
 
   const onSubmit = async (data) => {
-
-
     const toastId = toast.loading("Signing in...");
 
     try {
-      const res = await axiosPublic.post('/auth/login', data);
+      const res = await axiosPublic.post("/auth/login", data);
       // setItem('token', res.data.token);
       login(res.data.token);
       toast.success(res.data.message, { id: toastId });
-      navigate('/');
+      navigate("/");
     } catch (error) {
       console.log(error);
       toast.error(error.response.data.message, { id: toastId });
     }
   };
+  // signin data
+  const {
+    data: signinSignupData,
+    isLoading,
+    isError,
+    error,
+  } = useSignInSignUpData();
+
+  if (isLoading) {
+    return <div>Loading data...</div>;
+  }
+
+  if (isError) {
+    return <div>Error: {error.message}</div>;
+  }
+  const { title, des, signInText, signUpText } = signinSignupData;
   return (
     <div
       className="min-h-screen flex justify-center items-center px-4 py-8"
@@ -72,21 +91,18 @@ const SignIn = () => {
           animate="animate"
           className="font-bold text-[20px] md:text-[32px] mb-6 w-full md:w-[70%] mx-auto"
         >
-          A smarter way to buy and sell - Cars, Boats, Bikes, Trailers, Trucks,
-          Machinery, Property and more.
+          {title}
         </motion.p>
-        <p className="text-[18px] font-extralight my-4">
-          Neatly Organised Made To Move. Bro wse by category, discover featured
-          deals, or promote your listings today.
-        </p>
+        <p className="text-[18px] font-extralight my-4">{des}</p>
 
         <div className="flex justify-center items-center my-4 gap-4">
           <Link to="/signin">
             <p
-              className={`cursor-pointer transition-all text-lg ${currentPath === "/signin"
-                ? " font-semibold  text-white"
-                : "text-[#FFF] font-extralight"
-                }`}
+              className={`cursor-pointer transition-all text-lg ${
+                currentPath === "/signin"
+                  ? " font-semibold  text-white"
+                  : "text-[#FFF] font-extralight"
+              }`}
             >
               SignIn
             </p>
@@ -94,10 +110,11 @@ const SignIn = () => {
 
           <Link to="/signup-buyer">
             <p
-              className={`cursor-pointer transition-all text-lg ${currentPath === "/signup-buyer"
-                ? " font-semibold  text-white"
-                : "text-[#FFF] font-extralight"
-                }`}
+              className={`cursor-pointer transition-all text-lg ${
+                currentPath === "/signup-buyer"
+                  ? " font-semibold  text-white"
+                  : "text-[#FFF] font-extralight"
+              }`}
             >
               SignUp
             </p>
@@ -142,7 +159,7 @@ const SignIn = () => {
             type="submit"
             className="w-full bg-Primary text-[#FFF] font-medium py-3 rounded-lg hover:bg-opacity-90 my-2 hover:scale-95 transform transition-all duration-300 ease-in-out"
           >
-            Sign In
+            {signInText}
           </button>
 
           <div className="text-center mt-2">
@@ -156,10 +173,9 @@ const SignIn = () => {
             </p>
 
             <p className="text-sm font-light">
-
               <Link to={"/forget-password"}>
                 <span className="underline font-medium cursor-pointer">
-                  Forget Password?{" "} Click Here
+                  Forget Password? Click Here
                 </span>
               </Link>
             </p>

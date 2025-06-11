@@ -94,7 +94,7 @@ const SignupSeller = () => {
 
                     <Link to="/signup">
                         <p
-                            className={`cursor-pointer transition-all text-lg${currentPath === "/signup"
+                            className={`cursor-pointer transition-all text-lg ${currentPath === "/signup"
                                 ? " font-semibold  text-white"
                                 : "text-[#FFF] font-extralight"
                                 }`}

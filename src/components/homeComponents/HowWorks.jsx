@@ -1,31 +1,25 @@
 import React from "react";
 import Title from "../common/Title";
-import CreateAcc from "../common/Icons/CreateAcc";
-
-import Message from "../common/Icons/Message";
-import Verify from "../common/Icons/Verify";
 import { motion } from "framer-motion";
-const data = [
-  {
-    icons: <CreateAcc />,
-    title: "Create an account",
-    description:
-      "Lorem ipsum dolor sit amet consectetur. Euismod integer dignissim mollis diam nisl sed. Tellus volutpat tortor arcu nisl.",
-  },
-  {
-    icons: <Message />,
-    title: "Post or browse ads",
-    description:
-      "Lorem ipsum dolor sit amet consectetur. Euismod integer dignissim mollis diam nisl sed. Tellus volutpat tortor arcu nisl.",
-  },
-  {
-    icons: <Verify />,
-    title: "Connect and deal directly",
-    description:
-      "Lorem ipsum dolor sit amet consectetur. Euismod integer dignissim mollis diam nisl sed. Tellus volutpat tortor arcu nisl.",
-  },
-];
+import useHowToWorkData from "@/hooks/useHowToWorkData";
+
 const HowWorks = () => {
+  const {
+    data: howitWorksData,
+    isLoading,
+    isError,
+    error,
+  } = useHowToWorkData();
+
+  if (isLoading) {
+    return <div>Loading data...</div>;
+  }
+
+  if (isError) {
+    return <div>Error: {error.message}</div>;
+  }
+  const { sectionTitle, sectionSubTitle, steps } = howitWorksData;
+
   const MotionTitle = motion(Title);
   return (
     <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 w-full px-4 md:px-0">
@@ -45,7 +39,7 @@ const HowWorks = () => {
           className=""
           level="title48"
         >
-          How it works
+          {sectionTitle}
         </MotionTitle>
         <MotionTitle
           initial={{ y: 100, opacity: 0 }}
@@ -60,15 +54,13 @@ const HowWorks = () => {
           className="text-Grey mt-6"
           level="title16"
         >
-          Buying or selling a trailer has never been easier. Our platform is
-          built to make the process simple, fast, and hassle-free. Just follow a
-          few easy steps to get started and you're on your way.
+          {sectionSubTitle}
         </MotionTitle>
       </div>
 
       {/* Right Grid Section */}
       <div className="w-full lg:w-[60%] grid grid-cols-1 md:grid-cols-2 gap-6 ">
-        {data.map((item, index) => (
+        {steps.map((item, index) => (
           <div key={index} className="flex flex-col lg:flex-row gap-4">
             <motion.p
               className="block"
@@ -82,7 +74,7 @@ const HowWorks = () => {
                 ease: "easeOut",
               }}
             >
-              {item.icons}
+              <img className="w-16 h-16" src={item.icon} alt="icon" />
             </motion.p>
             <div className="border-l pl-3 flex flex-col gap-6 border-Grey">
               <MotionTitle
