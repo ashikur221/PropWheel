@@ -1,68 +1,96 @@
-
 import Title from "@/components/common/Title";
-import { Facebook, Instagram, Linkedin, Mail, Phone, Twitter, Youtube } from "lucide-react";
+import useFooterData from "@/hooks/useFooterData";
+import {
+  Facebook,
+  Instagram,
+  Linkedin,
+  Mail,
+  Phone,
+  Twitter,
+  Youtube,
+} from "lucide-react";
 
 const Footer = () => {
+  const { data: footerData, isLoading, isError, error } = useFooterData();
+
+  if (isLoading) {
+    return <div>Loading hot picks...</div>;
+  }
+
+  if (isError) {
+    return <div>Error: {error.message}</div>;
+  }
+
+  const { socialLinks } = footerData;
   return (
     <footer className="section-padding-x py-8">
-    
-        <div className="flex flex-col md:flex-row justify-between w-full gap-8 md:gap-0">
-          {/* Logo and Description */}
-          <div className="md:max-w-[50%] lg:max-w-[40%]">
-            <p>Logo Here</p>
-          <Title className="mt-4 font-normal" level={'title16'}>Lorem ipsum dolor sit amet consectetur. Et fermentum sagittis viverra mi egestas at feugiat. Elementum turpis proin magna eu ullamcorper sem.</Title>
-            <div className="flex space-x-4 mt-6 md:mt-10">
-              {[Facebook, Instagram, Linkedin, Youtube, Twitter].map((Icon, index) => (
-                <a
-                  key={index}
-                  href="#"
-                  className="p-2 bg-Primary text-white rounded-[6px] cursor-pointer border hover:bg-black transition-colors duration-300"
-                  aria-label={`${Icon.name} social media link`}
-                >
-                  <Icon className="size-5 md:size-6" />
-                </a>
-              ))}
-            </div>
+      <div className="flex flex-col md:flex-row justify-between w-full gap-8 md:gap-0">
+        {/* Logo and Description */}
+        <div className="md:max-w-[50%] lg:max-w-[40%]">
+          <p>Logo Here</p>
+          <Title className="mt-4 font-normal" level={"title16"}>
+            Lorem ipsum dolor sit amet consectetur. Et fermentum sagittis
+            viverra mi egestas at feugiat. Elementum turpis proin magna eu
+            ullamcorper sem.
+          </Title>
+          <div className="flex space-x-4 mt-6 md:mt-10">
+            {socialLinks.map((Icon, index) => (
+              <a
+                key={index}
+                href="#"
+                className="p-1 bg-Primary text-white rounded-[6px] cursor-pointer border hover:bg-black transition-colors duration-300"
+                aria-label={`${Icon.name} social media link`}
+              >
+                <img className="w-8 h-8" src={Icon.iconUrl} alt="icon" />
+              </a>
+            ))}
           </div>
+        </div>
 
-          {/* Links Grid */}
-          <div className="grid grid-cols-1 xs:grid-cols-2 gap-6 md:gap-8 lg:gap-12 mt-6 md:mt-0">
-            {/* Quick Links */}
-            <div>
-              <h2 className="text-base md:text-lg font-semibold border-b pb-2">Quick Links</h2>
-              <ul className="mt-3 md:mt-4 space-y-3 md:space-y-4 text-sm md:text-base text-Dark">
-                {['Home', 'Buy ', 'Sell ', 'About Us', 'Contact'].map((item, index) => (
-                  <li 
+        {/* Links Grid */}
+        <div className="grid grid-cols-1 xs:grid-cols-2 gap-6 md:gap-8 lg:gap-12 mt-6 md:mt-0">
+          {/* Quick Links */}
+          <div>
+            <h2 className="text-base md:text-lg font-semibold border-b pb-2">
+              Quick Links
+            </h2>
+            <ul className="mt-3 md:mt-4 space-y-3 md:space-y-4 text-sm md:text-base text-Dark">
+              {["Home", "Buy ", "Sell ", "About Us", "Contact"].map(
+                (item, index) => (
+                  <li
                     key={index}
                     className="cursor-pointer transition hover:text-Grey "
                   >
                     {item}
                   </li>
-                ))}
-              </ul>
-            </div>
+                )
+              )}
+            </ul>
+          </div>
 
-            {/* Contact Info */}
-            <div>
-              <h2 className="text-base md:text-lg font-semibold border-b pb-2">Contact</h2>
-              <ul className="mt-3 md:mt-4 space-y-3 md:space-y-4 text-sm md:text-base text-Grey">
-                <li className="flex items-center gap-2 cursor-pointer">
-                  <Mail className="text-Primary size-4 md:size-5" />
-                  <span>info@gmail.com</span>
-                </li>
-                <li className="flex items-center gap-2 cursor-pointer ">
-                  <Phone className="text-Primary size-4 md:size-5" />
-                  <span>+989 5541 4511</span>
-                </li>
-              </ul>
-            </div>
+          {/* Contact Info */}
+          <div>
+            <h2 className="text-base md:text-lg font-semibold border-b pb-2">
+              Contact
+            </h2>
+            <ul className="mt-3 md:mt-4 space-y-3 md:space-y-4 text-sm md:text-base text-Grey">
+              <li className="flex items-center gap-2 cursor-pointer">
+                <Mail className="text-Primary size-4 md:size-5" />
+                <span>info@gmail.com</span>
+              </li>
+              <li className="flex items-center gap-2 cursor-pointer ">
+                <Phone className="text-Primary size-4 md:size-5" />
+                <span>+989 5541 4511</span>
+              </li>
+            </ul>
           </div>
         </div>
+      </div>
 
-        {/* Copyright */}
-  <Title className="mt-8 text-center" level="title16">©{new Date().getFullYear()}  Fully Decked Up. All rights reserved
-</Title>
-     
+      {/* Copyright */}
+      <Title className="mt-8 text-center" level="title16">
+        ©{new Date().getFullYear()} Fully Decked Up. All rights reserved
+      </Title>
     </footer>
   );
 };

@@ -12,7 +12,7 @@ const HowWorks = () => {
   } = useHowToWorkData();
 
   if (isLoading) {
-    return <div>Loading hot picks...</div>;
+    return <div>Loading data...</div>;
   }
 
   if (isError) {
