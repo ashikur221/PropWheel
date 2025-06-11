@@ -18,3 +18,19 @@ const useFooterData = () => {
 };
 
 export default useFooterData;
+
+export const useContactInfoData = () => {
+  const axiosPublic = useAxiosPublic();
+
+  return useQuery({
+    queryKey: ["contactData"],
+    queryFn: async () => {
+      const { data } = await axiosPublic.get("/contact-info");
+      if (data) {
+        return data.data;
+      } else {
+        throw new Error(data.message || "Failed to fetch contact info data");
+      }
+    },
+  });
+};

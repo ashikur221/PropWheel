@@ -1,15 +1,32 @@
 import banner from "@/assets/images/contactBanner.png";
 import { motion } from "framer-motion";
 import Title from "../common/Title";
+import useContactBannerData from "@/hooks/useContactData";
 
 const ContactBanner = () => {
+  const {
+    data: contactBannerData,
+    isLoading,
+    isError,
+    error,
+  } = useContactBannerData();
+
+  if (isLoading) {
+    return <div>Loading data...</div>;
+  }
+
+  if (isError) {
+    return <div>Error: {error.message}</div>;
+  }
+  const { sectionTitle, backgroundContent } = contactBannerData;
+
   const MotionTitle = motion(Title);
   return (
     <section className="relative w-full section-padding-x h-[350px] md:h-[500px] overflow-hidden">
       {/* Video Background */}
 
       <img
-        src={banner}
+        src={backgroundContent}
         alt="Banner"
         className="absolute top-0 left-0 w-full h-full object-cover"
       />
@@ -35,7 +52,7 @@ const ContactBanner = () => {
             level="title64"
             viewport={{ once: true }}
           >
-            Welcome! How can we help you?
+            {sectionTitle}
           </MotionTitle>
 
           <MotionTitle

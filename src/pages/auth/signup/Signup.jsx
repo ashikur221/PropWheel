@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import image from "../../../assets/images/sellerimage.png";
-import { Link, ScrollRestoration, useLocation, useNavigate } from "react-router-dom";
+import {
+  Link,
+  ScrollRestoration,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import google from "../../../assets/logo/google.png";
-import facebook from "../../../assets/logo/facebook.png";
-import gmail from "../../../assets/logo/gmail.png";
 import { Eye, EyeOff } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { motion } from "framer-motion";
@@ -12,6 +14,7 @@ import { SlideLeft, SlideRight } from "@/animation/animate";
 import useAxiosPublic from "@/hooks/useAxiosPublic";
 import toast from "react-hot-toast";
 import { setItem } from "@/lib/LocalStorage";
+import useSignInSignUpData from "@/hooks/useSignInSignUpData";
 
 const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -24,21 +27,37 @@ const Signup = () => {
   const axiosPublic = useAxiosPublic();
 
   const onSubmit = async (data) => {
-
-    const payload = { ...data, isBuyer: true, phone: '242323423423' }
+    const payload = { ...data, isBuyer: true, phone: "242323423423" };
     console.log("Form Data:", payload);
     const toastId = toast.loading("Registering...");
 
     try {
-      const res = await axiosPublic.post('/auth/registration', payload);
+      const res = await axiosPublic.post("/auth/registration", payload);
       toast.success(res.data.message, { id: toastId });
-      setItem('email', payload.email);
-      navigate('/otp-verification');
+      setItem("email", payload.email);
+      navigate("/otp-verification");
     } catch (error) {
       console.log(error);
       toast.error(error.response.data.message, { id: toastId });
     }
   };
+
+  // signup data
+  const {
+    data: signinSignupData,
+    isLoading,
+    isError,
+    error,
+  } = useSignInSignUpData();
+
+  if (isLoading) {
+    return <div>Loading data...</div>;
+  }
+
+  if (isError) {
+    return <div>Error: {error.message}</div>;
+  }
+  const { title, des, signInText, signUpText } = signinSignupData;
 
   return (
     <div
@@ -57,7 +76,6 @@ const Signup = () => {
 
       <div className="text-center text-[#FFF]">
         <Link to={"/"}>
-
           <motion.h2
             variants={SlideRight(0.2)}
             initial="initial"
@@ -73,39 +91,39 @@ const Signup = () => {
           animate="animate"
           className="font-bold text-[20px] md:text-[32px] mb-6 w-full md:w-[70%] mx-auto"
         >
-          A smarter way to buy and sell - Cars, Boats, Bikes, Trailers, Trucks,
-          Machinery, Property and more.
+          {title}
         </motion.p>
-        <p className="text-[18px] font-extralight my-4">
-          Neatly Organised Made To Move. Bro wse by category, discover featured
-          deals, or promote your listings today.
-        </p>
+        <p className="text-[18px] font-extralight my-4">{des}</p>
 
         <div className="flex justify-center items-center my-4 gap-4">
           <Link to="/signin">
             <p
-              className={`cursor-pointer transition-all text-lg ${currentPath === "/signin"
-                ? " font-semibold  text-white"
-                : "text-[#FFF] font-extralight"
-                }`}
+              className={`cursor-pointer transition-all text-lg ${
+                currentPath === "/signin"
+                  ? " font-semibold  text-white"
+                  : "text-[#FFF] font-extralight"
+              }`}
             >
               SignIn
             </p>
           </Link>
 
-          <Link to="/signup">
+          <Link to="/signup-buyer">
             <p
-              className={`cursor-pointer transition-all text-lg${currentPath === "/signup"
-                ? " font-semibold  text-white"
-                : "text-[#FFF] font-extralight"
-                }`}
+              className={`cursor-pointer transition-all text-lg ${
+                currentPath === "/signup-buyer"
+                  ? " font-semibold  text-white"
+                  : "text-[#FFF] font-extralight"
+              }`}
             >
               SignUp
             </p>
           </Link>
         </div>
 
-        <p className="text-[24px] font-medium my-4">Create an Account as Buyer</p>
+        <p className="text-[24px] font-medium my-4">
+          Create an Account as Buyer
+        </p>
 
         <form
           onSubmit={handleSubmit(onSubmit)}
@@ -177,7 +195,7 @@ const Signup = () => {
             type="submit"
             className="w-full bg-Primary text-[#FFF] font-medium py-3 rounded-lg hover:bg-opacity-90  my-2 hover:scale-95 transform transition-all duration-300 ease-in-out"
           >
-            Sign Up
+            {signUpText}
           </button>
 
           <div className="text-center mt-2">

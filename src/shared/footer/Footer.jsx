@@ -1,17 +1,10 @@
 import Title from "@/components/common/Title";
-import useFooterData from "@/hooks/useFooterData";
-import {
-  Facebook,
-  Instagram,
-  Linkedin,
-  Mail,
-  Phone,
-  Twitter,
-  Youtube,
-} from "lucide-react";
+import useFooterData, { useContactInfoData } from "@/hooks/useFooterData";
+import { Mail, MapPinCheckInside, Phone } from "lucide-react";
 
 const Footer = () => {
   const { data: footerData, isLoading, isError, error } = useFooterData();
+  const { data: contactData } = useContactInfoData();
 
   if (isLoading) {
     return <div>Loading hot picks...</div>;
@@ -22,6 +15,7 @@ const Footer = () => {
   }
 
   const { socialLinks } = footerData;
+  const { email, phone, address } = contactData;
   return (
     <footer className="section-padding-x py-8">
       <div className="flex flex-col md:flex-row justify-between w-full gap-8 md:gap-0">
@@ -76,11 +70,15 @@ const Footer = () => {
             <ul className="mt-3 md:mt-4 space-y-3 md:space-y-4 text-sm md:text-base text-Grey">
               <li className="flex items-center gap-2 cursor-pointer">
                 <Mail className="text-Primary size-4 md:size-5" />
-                <span>info@gmail.com</span>
+                <span>{email}</span>
               </li>
               <li className="flex items-center gap-2 cursor-pointer ">
                 <Phone className="text-Primary size-4 md:size-5" />
-                <span>+989 5541 4511</span>
+                <span>{phone}</span>
+              </li>
+              <li className="flex items-center gap-2 cursor-pointer ">
+                <MapPinCheckInside className="text-Primary size-4 md:size-5" />
+                <span>{address}</span>
               </li>
             </ul>
           </div>

@@ -1,12 +1,21 @@
 import React from "react";
 import Title from "../common/Title";
-import about1 from "@/assets/images/about1.png";
-import about2 from "@/assets/images/about2.png";
-import about3 from "@/assets/images/about3.png";
 import { motion } from "framer-motion";
-import { SlideLeft, SpringFromLeft, Zooming } from "@/animation/animate";
+import { SlideLeft, Zooming } from "@/animation/animate";
+import { useAboutUsData1 } from "@/hooks/useAboutUsData";
 
 const AboutSection = () => {
+  const { data: aboutUsData1, isLoading, isError, error } = useAboutUsData1();
+
+  if (isLoading) {
+    return <div>Loading data...</div>;
+  }
+
+  if (isError) {
+    return <div>Error: {error.message}</div>;
+  }
+  const { sectionTitle, sectionDescription, image1Url, image2Url, image3Url } =
+    aboutUsData1;
   return (
     <div className="flex flex-col lg:flex-row justify-between gap-10 md:gap-16 items-center ">
       {/* Image Grid Section */}
@@ -18,8 +27,8 @@ const AboutSection = () => {
               initial="initial"
               whileInView={"animate"}
               viewport={{ once: true }}
-              src={about1}
-              className="rounded w-full h-full object-cover"
+              src={image1Url}
+              className="rounded w-full h-full md:h-[32vh] object-cover"
               alt="About illustration 1"
             />
           </div>
@@ -29,8 +38,8 @@ const AboutSection = () => {
               initial="initial"
               whileInView={"animate"}
               viewport={{ once: true }}
-              src={about2}
-              className="rounded w-full h-full object-cover"
+              src={image2Url}
+              className="rounded w-full h-full md:h-[32vh] object-cover"
               alt="About illustration 2"
             />
           </div>
@@ -41,8 +50,8 @@ const AboutSection = () => {
             initial="initial"
             whileInView={"animate"}
             viewport={{ once: true }}
-            src={about3}
-            className="rounded w-full h-full object-cover"
+            src={image3Url}
+            className="rounded w-full h-full md:h-[32vh] object-cover"
             alt="About illustration 3"
           />
         </div>
@@ -54,7 +63,7 @@ const AboutSection = () => {
           level={"title48"}
           className="mb-3 lg:mb-7 text-center md:text-left"
         >
-          About Us
+          {sectionTitle}
         </Title>
         <motion.div
           variants={SlideLeft(0.4)}
@@ -63,31 +72,13 @@ const AboutSection = () => {
           viewport={{ once: true }}
           className="text-grayText font-opensans space-y-5 md:space-y-6 text-justify md:text-left"
         >
-          <p className="">
-            Lorem ipsum dolor sit amet consectetur. Leo ipsum ipsum euismod non
-            mattis commodo. Lectus donec vulputate vulputate ut adipiscing in.
-            Ac et nec imperdiet diam. Tortor blandit faucibus magna mi
-            suspendisse potenti amet aliquam euismod. Varius magnis scelerisque
-            habitant facilisi risus. Quis phasellus commodo varius egestas. Dui
-            aliquet interdum mi molestie non ultricies fringilla habitasse
-            gravida. Maecenas volutpat erat congue turpis malesuada ac
-            malesuada. Vitae sit quam nunc nulla sem mattis adipiscing mi.
-            Fringilla faucibus praesent at scelerisque.
-          </p>
-          <p className="">
-            Cras vulputate odio accumsan sit. Lorem ipsum dolor sit amet
-            consectetur. Leo ipsum ipsum euismod non mattis commodo. Lectus
-            donec vulputate vulputate ut adipiscing in. Ac et nec imperdiet
-            diam. Tortor blandit faucibus magna mi suspendisse potenti amet
-            aliquam euismod. Varius magnis scelerisque habitant facilisi risus.
-          </p>
-          <p className="">
-            Quis phasellus commodo varius egestas. Dui aliquet interdum mi
-            molestie non ultricies fringilla habitasse gravida. Maecenas
-            volutpat erat congue turpis malesuada ac malesuada. Vitae sit quam
-            nunc nulla sem mattis adipiscing mi. Fringilla faucibus praesent at
-            scelerisque. Cras vulputate odio accumsan sit.
-          </p>
+          {sectionDescription.split("scelerisque").map((sentence, idx) => (
+            <span key={idx}>
+              {sentence}
+              <br />
+              <br />
+            </span>
+          ))}
         </motion.div>
       </div>
     </div>
