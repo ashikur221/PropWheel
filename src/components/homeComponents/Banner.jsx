@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from "react";
-import video from "@/assets/videos/bannerVideo.mp4";
+import React from "react";
 import Title from "../common/Title";
 import { FaSearch } from "react-icons/fa";
 import Button from "../common/Button";
@@ -30,7 +29,7 @@ const Banner = () => {
     keyword,
     buttonText,
   } = heroData;
-  console.log(heroData);
+
   const MotionTitle = motion(Title);
   return (
     <section className="relative w-full section-padding-x min-h-screen md:h-screen overflow-hidden">
