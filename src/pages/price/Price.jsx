@@ -5,13 +5,24 @@ import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { SlideLeft, SlideRight } from "@/animation/animate";
 import { CommonPageWrapper } from "@/components/common/CommonPageWrapper";
+import usePriceData from "@/hooks/usePriceData";
 
 const Price = () => {
+  const { data: priceData, isLoading, isError, error } = usePriceData();
+
+  if (isLoading) {
+    return <div>Loading data...</div>;
+  }
+
+  if (isError) {
+    return <div>Error: {error.message}</div>;
+  }
+  const { title, subTitle, backgroundContent, logoWhiteUrl } = priceData;
   return (
     <div
       className="min-h-screen flex justify-center items-center px-4 py-8"
       style={{
-        backgroundImage: `linear-gradient(0deg, #00000066, #00000066), url(${image})`,
+        backgroundImage: `linear-gradient(0deg, #00000066, #00000066), url(${backgroundContent})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
@@ -19,7 +30,7 @@ const Price = () => {
     >
       <ScrollRestoration />
       <Helmet>
-        <title>Fusion Tech || Price</title>
+        <title> Price</title>
       </Helmet>
 
       <div className="text-center text-[#FFF]">
@@ -29,7 +40,7 @@ const Price = () => {
           animate="animate"
           className="text-[32px] lg:text-[48px] mb-7 font-semibold"
         >
-          Logo Here
+          {logoWhiteUrl ? logoWhiteUrl : "Logo Here"}
         </motion.h2>
         <motion.p
           variants={SlideRight(0.2)}
@@ -37,15 +48,13 @@ const Price = () => {
           animate="animate"
           className="font-bold text-[20px] md:text-[32px] mb-6 w-full md:w-[70%] mx-auto"
         >
-          Congratulations!
+          {title}
         </motion.p>
         <p className="w-full md:w-[60%] mx-auto text-[18px] font-extralight my-4">
-          Lorem ipsum dolor sit amet consectetur. Magna amet et viverra porta
-          fermentum amet commodo. Eget urna condimentum urna quis quis. Morbi
-          non orci adipiscing nulla tellus convallis.
+          {subTitle}
         </p>
         <CommonPageWrapper>
-          <div className="pt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-center items-center gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-center items-center gap-6">
             <div className="w-full max-w-md mx-auto bg-[#E6F2EA] rounded-2xl shadow-xl p-8 flex flex-col justify-between h-[545px] hover:scale-95 transform transition-all duration-300 ease-in-out">
               {/* Plan Button */}
               <button className="self-start bg-[#FFF] text-gray-800  font-semibold px-4 py-2 rounded-lg">
