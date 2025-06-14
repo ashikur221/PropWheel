@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import Title from "../common/Title";
 import useContactBannerData from "@/hooks/useContactData";
+import SkeletonBanner from "./SkeletonBanner";
 
 const ContactBanner = () => {
   const {
@@ -11,7 +12,11 @@ const ContactBanner = () => {
   } = useContactBannerData();
 
   if (isLoading) {
-    return <div>Loading data...</div>;
+    return (
+      <div>
+        <SkeletonBanner />
+      </div>
+    );
   }
 
   if (isError) {
