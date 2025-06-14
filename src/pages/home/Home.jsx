@@ -9,23 +9,25 @@ import React from "react";
 import { ScrollRestoration } from "react-router-dom";
 
 const Home = () => {
-  return <div className="">
-    <ScrollRestoration />
+  return (
+    <div className="">
+      <ScrollRestoration />
 
-    <Banner />
+      <Banner />
 
-    <CommonPageWrapper>
-      <ExploreCategories />
-      <HotPicks />
-    </CommonPageWrapper>
+      <CommonPageWrapper>
+        <ExploreCategories />
+        <HotPicks />
+      </CommonPageWrapper>
 
-    <OurClientSay />
+      <OurClientSay />
 
-    <CommonPageWrapper>
-      <HowWorks />
-      <BuyOrSell />
-    </CommonPageWrapper>
-  </div>;
+      <CommonPageWrapper>
+        {/* <HowWorks /> */}
+        <BuyOrSell />
+      </CommonPageWrapper>
+    </div>
+  );
 };
 
 export default Home;
