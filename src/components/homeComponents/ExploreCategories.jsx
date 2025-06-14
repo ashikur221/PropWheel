@@ -3,6 +3,8 @@ import Title from "../common/Title";
 import { motion } from "framer-motion";
 import { imageProvider } from "@/imageProvider/ImageProvider";
 import { Link } from "react-router-dom";
+import useCategorydata from "@/hooks/useCategorydata";
+import SkeletonCard from "../contactComponents/SkeletonCard";
 
 const exploreCategories = [
   {
@@ -167,6 +169,20 @@ const exploreCategories = [
   },
 ];
 const ExploreCategories = () => {
+  const { data: categoryData, isLoading, isError, error } = useCategorydata();
+  if (isLoading) {
+    return <SkeletonCard />;
+  }
+
+  if (isError) {
+    return (
+      <div className="text-center py-10 text-red-500">
+        Error: {error.message}
+      </div>
+    );
+  }
+  const { title, category } = categoryData;
+  console.log(categoryData);
   const MotionTitle = motion(Title);
   return (
     <div className="">
@@ -182,11 +198,11 @@ const ExploreCategories = () => {
         className="text-center mb-12"
         level="title48"
       >
-        Explore by <span className="text-Primary">categories</span>
+        {title}
       </MotionTitle>
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {exploreCategories.map((item, index) => (
+        {category.map((item, index) => (
           <Link
             to={`/catgory-details/${item.name}`}
             state={{ data: item }}
