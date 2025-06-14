@@ -9,7 +9,6 @@ const useCategorydata = () => {
     queryKey: ["categoryData"],
     queryFn: async () => {
       const { data } = await axiosPublic.get("/category");
-      console.log(data);
       if (data.success) {
         return data.data;
       } else {

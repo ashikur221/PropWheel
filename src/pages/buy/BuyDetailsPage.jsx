@@ -8,14 +8,12 @@ import { ScrollRestoration, useParams } from "react-router-dom";
 const BuyDetailsPage = () => {
     const { category } = useParams();
     const [data, setData] = useState([]);
-    console.log(category);
     useEffect(() => {
         if (category) {
             setData(buyData[category]);
         }
     }, [category])
 
-    console.log(data)
     return (
         <>
             <ScrollRestoration />
