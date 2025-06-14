@@ -69,7 +69,7 @@ const router = createBrowserRouter([
         element: <BuyDetailsPage />,
       },
       {
-        path: "/catgory-details/:name",
+        path: "/catgory-details/:_id",
         element: <CategoryDetails />,
       },
       {
@@ -182,16 +182,16 @@ const router = createBrowserRouter([
   },
   {
     path: "/verify-otp",
-    element: <ForgetOTPpage />
+    element: <ForgetOTPpage />,
   },
   {
     path: "/reset-password",
-    element: <ResetPassword />
+    element: <ResetPassword />,
   },
   {
     path: "/change-password",
-    element: <ChangePassword />
-  }
+    element: <ChangePassword />,
+  },
 ]);
 
 export default router;

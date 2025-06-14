@@ -182,7 +182,9 @@ const ExploreCategories = () => {
     );
   }
   const { title, category } = categoryData;
-  console.log(categoryData);
+  const words = title.split(" ");
+  const lastWord = words.pop();
+  const rest = words.join(" ");
   const MotionTitle = motion(Title);
   return (
     <div className="">
@@ -198,13 +200,13 @@ const ExploreCategories = () => {
         className="text-center mb-12"
         level="title48"
       >
-        {title}
+        {rest} <span className="text-Primary">{lastWord}</span>
       </MotionTitle>
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {category.map((item, index) => (
           <Link
-            to={`/catgory-details/${item.name}`}
+            to={`/catgory-details/${item._id}`}
             state={{ data: item }}
             key={index}
           >
