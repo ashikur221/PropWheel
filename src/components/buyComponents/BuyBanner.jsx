@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { SlideLeft, SlideRight } from "@/animation/animate";
 
 const BuyBanner = ({ data }) => {
-  console.log(data);
   return (
     <div
       className="h-[450px] md:min-h-screen flex justify-center items-center px-4 py-8 md:mb-22"

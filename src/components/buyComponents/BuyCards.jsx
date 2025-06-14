@@ -11,8 +11,14 @@ import {
   ChevronRight,
   ChevronUp,
 } from "lucide-react";
+import useBrandData from "@/hooks/useBrandData";
+import useMakeData from "@/hooks/useMakeData";
 
 const BuyCards = ({ data }) => {
+  const { data: brandData } = useBrandData();
+  const { data: makeData } = useMakeData();
+  console.log(makeData);
+
   const [openSections, setOpenSections] = useState({
     Category: false,
     Make: false,
@@ -111,7 +117,6 @@ const BuyCards = ({ data }) => {
       Height: "",
     });
   };
-
   return (
     <div>
       <Title level="title48" className="mb-8">
@@ -148,8 +153,15 @@ const BuyCards = ({ data }) => {
               } sm:block`}
             >
               {renderSection("Category", ["Car", "Bike", "Boat", "Trailers"])}
-              {renderSection("Make", ["Toyota", "Ford", "Tesla"])}
-              {renderSection("Brand", ["Honda", "BMW", "Chevrolet"])}
+              {renderSection(
+                "Make",
+                makeData.map((item) => item.name)
+              )}
+
+              {renderSection(
+                "Brand",
+                brandData.map((item) => item.title)
+              )}
               {renderSection("Price", [
                 "$0 - $10,000",
                 "$10,001 - $20,000",

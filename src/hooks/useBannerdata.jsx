@@ -8,7 +8,6 @@ export const useBannerData = () => {
     queryKey: ["heroData"],
     queryFn: async () => {
       const { data } = await axiosPublic.get("/home-hero");
-      console.log(data);
       if (data.success) {
         return data.data;
       } else {
