@@ -1,4 +1,3 @@
-import banner from "@/assets/images/contactBanner.png";
 import { motion } from "framer-motion";
 import Title from "../common/Title";
 import useContactBannerData from "@/hooks/useContactData";
