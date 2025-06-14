@@ -3,12 +3,17 @@ import { motion } from "framer-motion";
 import { SlideLeft, SlideRight } from "@/animation/animate";
 import { Link, ScrollRestoration } from "react-router-dom";
 import useSellData from "@/hooks/useSellData";
+import SkeletonCard from "@/components/contactComponents/SkeletonCard";
 
 const SellPage = () => {
   const { data: sellData, isLoading, isError, error } = useSellData();
 
   if (isLoading) {
-    return <div>Loading data...</div>;
+    return (
+      <div className="flex items-center gap-5 w-full">
+        <SkeletonCard /> <SkeletonCard />
+      </div>
+    );
   }
 
   if (isError) {

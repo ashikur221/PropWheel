@@ -4,11 +4,11 @@ import { FaSearch } from "react-icons/fa";
 import Button from "../common/Button";
 import { motion } from "framer-motion";
 import { useBannerData } from "@/hooks/useBannerdata";
+import SkeletonBanner from "../contactComponents/SkeletonBanner";
 const Banner = () => {
   const { data: heroData, isLoading, isError, error } = useBannerData();
-
   if (isLoading) {
-    return <div className="text-center py-10 text-white">Loading...</div>;
+    return <SkeletonBanner />;
   }
 
   if (isError) {

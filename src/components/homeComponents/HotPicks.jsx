@@ -2,11 +2,16 @@ import React from "react";
 import Title from "../common/Title";
 import { motion } from "framer-motion";
 import { useHotPickData } from "@/hooks/useHotPickData";
+import SkeletonCard from "../contactComponents/SkeletonCard";
 const HotPicks = () => {
   const { data: hotPickData, isLoading, isError, error } = useHotPickData();
 
   if (isLoading) {
-    return <div>Loading hot picks...</div>;
+    return (
+      <div className="flex items-center gap-6 w-full">
+        <SkeletonCard /> <SkeletonCard /> <SkeletonCard />
+      </div>
+    );
   }
 
   if (isError) {

@@ -2,19 +2,24 @@ import banner from "@/assets/images/aboutBanner.png";
 import { motion } from "framer-motion";
 import Title from "../common/Title";
 import useAboutUsData from "@/hooks/useAboutUsData";
+import SkeletonBanner from "../contactComponents/SkeletonBanner";
 
 const AboutBanner = () => {
   const { data: aboutUsData, isLoading, isError, error } = useAboutUsData();
 
   if (isLoading) {
-    return <div>Loading data...</div>;
+    return (
+      <div>
+        <SkeletonBanner />
+      </div>
+    );
   }
 
   if (isError) {
     return <div>Error: {error.message}</div>;
   }
   const { sectionTitle, sectionSubtitle, backgroundContent } = aboutUsData;
-  
+
   const MotionTitle = motion(Title);
 
   return (
