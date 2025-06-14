@@ -1,14 +1,15 @@
 import React from "react";
-import image from "../../assets/images/sellerimage.png";
 import { ScrollRestoration } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { SlideLeft, SlideRight } from "@/animation/animate";
 import { CommonPageWrapper } from "@/components/common/CommonPageWrapper";
-import usePriceData from "@/hooks/usePriceData";
+import usePriceData, { usePriceCardData } from "@/hooks/usePriceData";
 
 const Price = () => {
   const { data: priceData, isLoading, isError, error } = usePriceData();
+
+  const { data: priceCardData } = usePriceCardData();
 
   if (isLoading) {
     return <div>Loading data...</div>;
@@ -18,6 +19,7 @@ const Price = () => {
     return <div>Error: {error.message}</div>;
   }
   const { title, subTitle, backgroundContent, logoWhiteUrl } = priceData;
+
   return (
     <div
       className="min-h-screen flex justify-center items-center px-4 py-8"
@@ -40,7 +42,7 @@ const Price = () => {
           animate="animate"
           className="text-[32px] lg:text-[48px] mb-7 font-semibold"
         >
-          {logoWhiteUrl ? logoWhiteUrl : "Logo Here"}
+          {logoWhiteUrl ? <img src={logoWhiteUrl} alt="logo" /> : "Logo Here"}
         </motion.h2>
         <motion.p
           variants={SlideRight(0.2)}
@@ -55,105 +57,82 @@ const Price = () => {
         </p>
         <CommonPageWrapper>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-center items-center gap-6">
-            <div className="w-full max-w-md mx-auto bg-[#E6F2EA] rounded-2xl shadow-xl p-8 flex flex-col justify-between h-[545px] hover:scale-95 transform transition-all duration-300 ease-in-out">
-              {/* Plan Button */}
-              <button className="self-start bg-[#FFF] text-gray-800  font-semibold px-4 py-2 rounded-lg">
-                Free Plan
-              </button>
+            {priceCardData?.map((card) => (
+              <div
+                key={card._id}
+                className={`w-full max-w-md mx-auto ${
+                  card.highlighted ? "bg-Primary text-[#FFF]" : "bg-[#E6F2EA]"
+                } rounded-2xl shadow-xl p-8 flex flex-col justify-between h-[545px] hover:scale-95 transform transition-all duration-300 ease-in-out`}
+              >
+                {/* Plan Button */}
+                <button
+                  className={`self-start ${
+                    card.highlighted
+                      ? "bg-[#FFFFFF3D] text-[#FFF]"
+                      : "bg-[#FFF] text-gray-800"
+                  } font-semibold px-4 py-2 rounded-lg`}
+                >
+                  {card.name}
+                </button>
 
-              {/* Price */}
-              <p className="text-3xl md:text-5xl text-left font-bold text-Primary">
-                $200{" "}
-                <span className="text-base font-medium text-gray-600">
-                  / Month
-                </span>
-              </p>
-              <hr className="text-[#09BD3F]" />
-              {/* Features */}
-              <div className="text-left">
-                <h2 className="text-xl font-semibold text-gray-800 mb-2">
-                  Why should you take this
-                </h2>
-                <ul className="space-y-2 text-gray-700 list-disc list-inside">
-                  <li>Lorem ipsum dolor sit amet</li>
-                  <li>Lorem ipsum dolor sit amet</li>
-                  <li>Lorem ipsum dolor sit amet</li>
-                  <li>Lorem ipsum dolor sit amet</li>
-                  <li>Lorem ipsum dolor sit amet</li>
-                </ul>
+                {/* Price */}
+                <p
+                  className={`text-3xl md:text-5xl text-left font-bold ${
+                    card.highlighted ? "" : "text-Primary"
+                  }`}
+                >
+                  ${card.price}{" "}
+                  <span
+                    className={`text-base font-medium ${
+                      card.highlighted ? "text-[#B3D8BE]" : "text-gray-600"
+                    }`}
+                  >
+                    / {card.unit}
+                  </span>
+                </p>
+
+                <hr
+                  className={`${
+                    card.highlighted ? "text-[#FFF]" : "text-[#09BD3F]"
+                  }`}
+                />
+
+                {/* Features */}
+                <div className="text-left">
+                  <h2
+                    className={`text-xl font-semibold mb-2 ${
+                      card.highlighted ? "" : "text-gray-800"
+                    }`}
+                  >
+                    Why should you take this
+                  </h2>
+                  <ul
+                    className={`space-y-2 list-disc list-inside ${
+                      card.highlighted ? "" : "text-gray-700"
+                    }`}
+                  >
+                    {card.features.length > 0 ? (
+                      card.features.map((feature) => (
+                        <li key={feature._id}>{feature.text}</li>
+                      ))
+                    ) : (
+                      <li>No features listed</li>
+                    )}
+                  </ul>
+                </div>
+
+                {/* Purchase Button */}
+                <button
+                  className={`my-2 font-medium py-3 rounded-lg hover:bg-opacity-90 transition ${
+                    card.highlighted
+                      ? "bg-[#FFF] text-Primary"
+                      : "bg-Primary text-white"
+                  }`}
+                >
+                  {card.buttonText}
+                </button>
               </div>
-
-              {/* Purchase Button */}
-              <button className="my-2 bg-Primary text-white font-medium py-3 rounded-lg hover:bg-opacity-90 transition">
-                Purchase Now
-              </button>
-            </div>
-            <div className="w-full max-w-md mx-auto bg-Primary text-[#FFF] rounded-2xl shadow-xl p-8 flex flex-col justify-between h-[545px] hover:scale-95 transform transition-all duration-300 ease-in-out">
-              {/* Plan Button */}
-              <button className="self-start bg-[#FFFFFF3D] text-[#FFF] font-semibold px-4 py-2 rounded-lg">
-                Basic Plan
-              </button>
-
-              {/* Price */}
-              <p className="text-3xl md:text-5xl text-left font-bold">
-                $800{" "}
-                <span className="text-base font-medium text-[#B3D8BE]">
-                  / Month
-                </span>
-              </p>
-              <hr className="text-[#FFF]" />
-              {/* Features */}
-              <div className="text-left">
-                <h2 className="text-xl font-semibold mb-2">
-                  Why should you take this
-                </h2>
-                <ul className="space-y-2 list-disc list-inside">
-                  <li>Lorem ipsum dolor sit amet</li>
-                  <li>Lorem ipsum dolor sit amet</li>
-                  <li>Lorem ipsum dolor sit amet</li>
-                  <li>Lorem ipsum dolor sit amet</li>
-                  <li>Lorem ipsum dolor sit amet</li>
-                </ul>
-              </div>
-
-              {/* Purchase Button */}
-              <button className="my-2 bg-[#FFF] text-Primary font-medium py-3 rounded-lg hover:bg-opacity-90 transition">
-                Purchase Now
-              </button>
-            </div>
-            <div className="w-full max-w-md mx-auto bg-[#E6F2EA] rounded-2xl shadow-xl p-8 flex flex-col justify-between h-[545px] hover:scale-95 transform transition-all duration-300 ease-in-out">
-              {/* Plan Button */}
-              <button className="self-start bg-[#FFF] text-gray-800  font-semibold px-4 py-2 rounded-lg">
-                Professional Plan
-              </button>
-
-              {/* Price */}
-              <p className="text-3xl md:text-5xl text-left font-bold text-Primary">
-                $1000{" "}
-                <span className="text-base font-medium text-gray-600">
-                  / Month
-                </span>
-              </p>
-              <hr className="text-[#09BD3F]" />
-              {/* Features */}
-              <div className="text-left">
-                <h2 className="text-xl font-semibold text-gray-800 mb-2">
-                  Why should you take this
-                </h2>
-                <ul className="space-y-2 text-gray-700 list-disc list-inside">
-                  <li>Lorem ipsum dolor sit amet</li>
-                  <li>Lorem ipsum dolor sit amet</li>
-                  <li>Lorem ipsum dolor sit amet</li>
-                  <li>Lorem ipsum dolor sit amet</li>
-                  <li>Lorem ipsum dolor sit amet</li>
-                </ul>
-              </div>
-
-              {/* Purchase Button */}
-              <button className="my-2 bg-Primary text-white font-medium py-3 rounded-lg hover:bg-opacity-90 transition">
-                Purchase Now
-              </button>
-            </div>
+            ))}
           </div>
         </CommonPageWrapper>
       </div>
