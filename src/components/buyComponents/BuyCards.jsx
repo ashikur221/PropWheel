@@ -15,9 +15,8 @@ import useBrandData from "@/hooks/useBrandData";
 import useMakeData from "@/hooks/useMakeData";
 
 const BuyCards = ({ data }) => {
-  const { data: brandData } = useBrandData();
-  const { data: makeData } = useMakeData();
-  console.log(brandData);
+  const { data: brandData } = useBrandData({});
+  const { data: makeData } = useMakeData({});
 
   const [openSections, setOpenSections] = useState({
     Category: false,

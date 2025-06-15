@@ -3,6 +3,7 @@ import Title from "../common/Title";
 import Marquee from "react-fast-marquee";
 import MarqueeComponent from "../common/MarqueeComponent";
 import useTestimonialData from "@/hooks/useTestimonialData";
+import SkeletonCard from "../contactComponents/SkeletonCard";
 
 const OurClientSay = () => {
   const {
@@ -13,17 +14,21 @@ const OurClientSay = () => {
   } = useTestimonialData();
 
   if (isLoading) {
-    return <div>Loading testimonial...</div>;
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <SkeletonCard /> <SkeletonCard /> <SkeletonCard />
+      </div>
+    );
   }
 
   if (isError) {
     return <div>Error: {error.message}</div>;
   }
-  const { sectionTitle, testimonials } = testimonialData;
+  const { sectionTitle, testimonials } = testimonialData || {};
   return (
     <div className="">
       <Title className="text-center mb-12" level="title48">
-        {sectionTitle.split("our client").map((part, index, arr) => (
+        {sectionTitle?.split("our client").map((part, index, arr) => (
           <React.Fragment key={index}>
             {part}
             {index < arr.length - 1 && (

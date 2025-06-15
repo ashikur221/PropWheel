@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { motion } from "framer-motion";
 import { SlideLeft, SlideRight, Zooming } from "@/animation/animate";
 import { useContactContantData } from "@/hooks/useContactData";
+import SkeletonCard from "./SkeletonCard";
 
 const ContactForm = () => {
   const {
@@ -24,7 +25,11 @@ const ContactForm = () => {
   } = useContactContantData();
 
   if (isLoading) {
-    return <div>Loading data...</div>;
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <SkeletonCard /> <SkeletonCard /> <SkeletonCard />
+      </div>
+    );
   }
 
   if (isError) {
@@ -38,7 +43,7 @@ const ContactForm = () => {
     image2Url,
     image3Url,
     image4Url,
-  } = contactContentData;
+  } = contactContentData || {};
 
   return (
     <div className="flex flex-col gap-5 lg:gap-8 lg:flex-row items-center">

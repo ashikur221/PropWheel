@@ -1,4 +1,3 @@
-import banner from "@/assets/images/aboutBanner.png";
 import { motion } from "framer-motion";
 import Title from "../common/Title";
 import useAboutUsData from "@/hooks/useAboutUsData";
@@ -18,7 +17,8 @@ const AboutBanner = () => {
   if (isError) {
     return <div>Error: {error.message}</div>;
   }
-  const { sectionTitle, sectionSubtitle, backgroundContent } = aboutUsData;
+  const { sectionTitle, sectionSubtitle, backgroundContent } =
+    aboutUsData || {};
 
   const MotionTitle = motion(Title);
 

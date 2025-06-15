@@ -28,7 +28,7 @@ const Banner = () => {
     make,
     keyword,
     buttonText,
-  } = heroData;
+  } = heroData || {};
 
   const MotionTitle = motion(Title);
   return (

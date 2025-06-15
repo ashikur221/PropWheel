@@ -3,19 +3,24 @@ import Title from "../common/Title";
 import { motion } from "framer-motion";
 import { SlideLeft, Zooming } from "@/animation/animate";
 import { useAboutUsData1 } from "@/hooks/useAboutUsData";
+import SkeletonCard from "../contactComponents/SkeletonCard";
 
 const AboutSection = () => {
   const { data: aboutUsData1, isLoading, isError, error } = useAboutUsData1();
 
   if (isLoading) {
-    return <div>Loading data...</div>;
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <SkeletonCard /> <SkeletonCard /> <SkeletonCard />
+      </div>
+    );
   }
 
   if (isError) {
     return <div>Error: {error.message}</div>;
   }
   const { sectionTitle, sectionDescription, image1Url, image2Url, image3Url } =
-    aboutUsData1;
+    aboutUsData1 || {};
   return (
     <div className="flex flex-col lg:flex-row justify-between gap-10 md:gap-16 items-center ">
       {/* Image Grid Section */}
@@ -72,7 +77,7 @@ const AboutSection = () => {
           viewport={{ once: true }}
           className="text-grayText font-opensans space-y-5 md:space-y-6 text-justify md:text-left"
         >
-          {sectionDescription.split("scelerisque").map((sentence, idx) => (
+          {sectionDescription?.split("scelerisque").map((sentence, idx) => (
             <span key={idx}>
               {sentence}
               <br />

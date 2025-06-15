@@ -6,6 +6,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { SlideUp, Zooming } from "@/animation/animate";
 import { useWhoWeAreData } from "@/hooks/useAboutUsData";
+import SkeletonCard from "../contactComponents/SkeletonCard";
 
 const WhoSection = () => {
   const { ref, inView } = useInView({ triggerOnce: true });
@@ -18,14 +19,18 @@ const WhoSection = () => {
   const { data: whoWeAreData, isLoading, isError, error } = useWhoWeAreData();
 
   if (isLoading) {
-    return <div>Loading data...</div>;
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <SkeletonCard /> <SkeletonCard /> <SkeletonCard />
+      </div>
+    );
   }
 
   if (isError) {
     return <div>Error: {error.message}</div>;
   }
   const { sectionTitle, sectionSubTitle, imageUrl, buttonText, stats } =
-    whoWeAreData;
+    whoWeAreData || {};
 
   return (
     <div className="">
@@ -65,7 +70,7 @@ const WhoSection = () => {
 
           {/* Counters */}
           <div ref={ref} className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
-            {stats.map(({ value, title }, idx) => (
+            {stats?.map(({ value, title }, idx) => (
               <motion.div
                 variants={Zooming(0.4)}
                 initial="initial"

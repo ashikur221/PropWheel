@@ -1,7 +1,7 @@
 import { Zooming } from "@/animation/animate";
-import truck from "@/assets/images/chooseSection.png";
 import { useWhyChooseUsData } from "@/hooks/useAboutUsData";
 import { motion } from "framer-motion";
+import SkeletonCard from "../contactComponents/SkeletonCard";
 
 const ChooseSection = () => {
   const {
@@ -12,13 +12,15 @@ const ChooseSection = () => {
   } = useWhyChooseUsData();
 
   if (isLoading) {
-    return <div>Loading data...</div>;
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <SkeletonCard /> <SkeletonCard /> <SkeletonCard />
+    </div>;
   }
 
   if (isError) {
     return <div>Error: {error.message}</div>;
   }
-  const { sectionTitle, keyPoints, backgroundContent } = whyChooseUsData;
+  const { sectionTitle, keyPoints, backgroundContent } = whyChooseUsData || {};
 
   return (
     <div className="mx-4 md:mx-8">

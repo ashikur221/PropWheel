@@ -18,7 +18,7 @@ const HotPicks = () => {
     return <div>Error: {error.message}</div>;
   }
 
-  const { sectionTitle, items } = hotPickData;
+  const { sectionTitle, items } = hotPickData || {};
 
   const MotionTitle = motion(Title);
   return (
@@ -39,7 +39,7 @@ const HotPicks = () => {
       </MotionTitle>
 
       <div className="flex flex-col lg:flex-row w-full items-center gap-6">
-        {items.map((item, index) => {
+        {items?.map((item, index) => {
           const isCenter = index === 1;
 
           return (
