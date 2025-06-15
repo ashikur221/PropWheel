@@ -8,7 +8,7 @@ const HotPicks = () => {
 
   if (isLoading) {
     return (
-      <div className="flex items-center gap-6 w-full">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <SkeletonCard /> <SkeletonCard /> <SkeletonCard />
       </div>
     );

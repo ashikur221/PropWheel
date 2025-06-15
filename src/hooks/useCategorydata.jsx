@@ -1,9 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import useAxiosPublic from "./useAxiosPublic";
 
-
 const useCategorydata = () => {
-     const axiosPublic = useAxiosPublic();
+  const axiosPublic = useAxiosPublic();
 
   return useQuery({
     queryKey: ["categoryData"],
