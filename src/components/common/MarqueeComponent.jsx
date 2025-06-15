@@ -4,7 +4,7 @@ import Title from "../common/Title";
 const MarqueeComponent = ({ testimonials }) => {
   return (
     <div className="flex gap-6  pl-6">
-      {testimonials.map((item, index) => (
+      {testimonials?.map((item, index) => (
         <div
           key={index}
           className="bg-[#F4F2F2] min-w-[300px] max-w-[527px] p-6 rounded-12 flex flex-col gap-6 h-full"

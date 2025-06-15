@@ -4,12 +4,9 @@ import { Skeleton } from "../ui/skeleton";
 const SkeletonBanner = () => {
   return (
     <div className="flex justify-center items-center w-full h-[50vh] mt-10">
-      <div className="flex flex-col space-y-3">
-        <Skeleton className="h-[225px] w-[998px] rounded-xl" />
-        <div className="space-y-2">
-          <Skeleton className="h-4 w-[868px]" />
-          <Skeleton className="h-4 w-[998px]" />
-        </div>
+      <div className="flex ">
+        <Skeleton className="h-[60vh] w-[100vw] rounded-xl" />
+        
       </div>
     </div>
   );

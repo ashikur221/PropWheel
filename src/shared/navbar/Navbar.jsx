@@ -86,21 +86,26 @@ const Navbar = () => {
           opacity: { duration: 0.2 },
           ease: "easeOut",
         }}
-        className={`section-padding-x py-4 fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${scrolled ? "bg-white/80 backdrop-blur-sm shadow-md " : "bg-transparent"
-          }`}
+        className={`section-padding-x py-4 fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${
+          scrolled
+            ? "bg-white/80 backdrop-blur-sm shadow-md "
+            : "bg-transparent"
+        }`}
       >
         <div
-          className={`flex items-center justify-between  rounded-12 ${scrolled
-            ? "border-transparent p-2"
-            : "backdrop-blur-md border border-[#8E969C] p-4"
-            }`}
+          className={`flex items-center justify-between  rounded-12 ${
+            scrolled
+              ? "border-transparent p-2"
+              : "backdrop-blur-md border border-[#8E969C] p-4"
+          }`}
         >
           {/* Logo */}
           <div>
             <Link
               to="/"
-              className={`text-2xl font-bold ${scrolled ? "text-black" : "text-white"
-                }`}
+              className={`text-2xl font-bold ${
+                scrolled ? "text-black" : "text-white"
+              }`}
               onClick={handleNavLinkClick}
             >
               Logo Here
@@ -129,8 +134,9 @@ const Navbar = () => {
                       {item.name}
                       <ChevronDown
                         size={16}
-                        className={`transition-transform duration-200 ${buyDropdownOpen ? "rotate-180" : ""
-                          }`}
+                        className={`transition-transform duration-200 ${
+                          buyDropdownOpen ? "rotate-180" : ""
+                        }`}
                       />
                     </button>
 
@@ -149,10 +155,11 @@ const Navbar = () => {
                           <NavLink
                             key={subIndex}
                             to={`${subItem.link}/${subItem.name}`}
-                            className={`block px-4 py-2 text-sm ${scrolled
-                              ? "text-gray-700 hover:bg-gray-100"
-                              : "text-white hover:bg-gray-700"
-                              }`}
+                            className={`block px-4 py-2 text-sm ${
+                              scrolled
+                                ? "text-gray-700 hover:bg-gray-100"
+                                : "text-white hover:bg-gray-700"
+                            }`}
                             onClick={() => setBuyDropdownOpen(false)}
                           >
                             {subItem.name}
@@ -182,23 +189,19 @@ const Navbar = () => {
 
           {/* Sign Up / Log In Button (hidden on mobile) */}
           <div className="hidden lg:block">
-
             {/* <Button className="bg-Secondary py-2.5 px-6">
                 Sign Up / Log In
               </Button> */}
-            {
-              token ? <AvatarPopover /> :
-                <PopOver />
-            }
-
+            {token ? <AvatarPopover /> : <PopOver />}
           </div>
 
           {/* Mobile Menu Button (visible on mobile, hidden on desktop) */}
           <div className="lg:hidden">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`p-2 rounded-md ${scrolled ? "bg-white shadow-md text-gray-800" : "text-white"
-                }`}
+              className={`p-2 rounded-md ${
+                scrolled ? "bg-white shadow-md text-gray-800" : "text-white"
+              }`}
             >
               {isMobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
             </button>
