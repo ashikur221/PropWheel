@@ -22,10 +22,10 @@ const ExploreCategories = () => {
       </div>
     );
   }
-  const { title, categories } = categoryData;
+  const { title, categories } = categoryData || {};
   const words = title?.split(" ");
-  const lastWord = words.pop();
-  const rest = words.join(" ");
+  const lastWord = words?.pop();
+  const rest = words?.join(" ");
   const MotionTitle = motion(Title);
   return (
     <div className="">

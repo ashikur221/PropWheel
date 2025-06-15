@@ -4,19 +4,10 @@ import Button from "../common/Button";
 import { motion } from "framer-motion";
 import { Zooming } from "@/animation/animate";
 import { Link } from "react-router-dom";
-import useBuyOrSellData from "@/hooks/useBuyOrSellData";
+
 
 const BuyOrSell = () => {
-  const { data: buyOrSellData, isLoading, isError, error } = useBuyOrSellData();
-
-  if (isLoading) {
-    return <div>Loading buy sell data...</div>;
-  }
-
-  if (isError) {
-    return <div>Error: {error.message}</div>;
-  }
-  const { message } = buyOrSellData;
+ 
   return (
     <motion.div
       variants={Zooming(0.4)}
@@ -37,7 +28,7 @@ const BuyOrSell = () => {
 
         {/* Centered Content */}
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-          <h1 className="text-white text-4xl font-semibold">{message}</h1>
+          <h1 className="text-white text-4xl font-semibold">Buy & Sell Snap</h1>
           <Link to={"/contact"}>
             <Button className="mt-6 bg-Secondary">Contact Us</Button>
           </Link>

@@ -10,7 +10,7 @@ const SellPage = () => {
 
   if (isLoading) {
     return (
-      <div className="flex items-center gap-5 w-full">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 section-padding-x  section-padding-y">
         <SkeletonCard /> <SkeletonCard />
       </div>
     );
@@ -19,7 +19,7 @@ const SellPage = () => {
   if (isError) {
     return <div>Error: {error.message}</div>;
   }
-  const { backgroundContent, content } = sellData;
+  const { backgroundContent, content } = sellData || {};
   return (
     <div
       className="min-h-screen flex justify-center items-center px-4 py-8 mb-8"

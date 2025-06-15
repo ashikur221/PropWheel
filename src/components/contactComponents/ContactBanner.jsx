@@ -22,7 +22,7 @@ const ContactBanner = () => {
   if (isError) {
     return <div>Error: {error.message}</div>;
   }
-  const { sectionTitle, backgroundContent } = contactBannerData;
+  const { sectionTitle, backgroundContent } = contactBannerData || {};
 
   const MotionTitle = motion(Title);
   return (

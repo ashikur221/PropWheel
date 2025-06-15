@@ -18,7 +18,7 @@ const HowWorks = () => {
   if (isError) {
     return <div>Error: {error.message}</div>;
   }
-  const { sectionTitle, sectionSubTitle, steps } = howitWorksData;
+  const { sectionTitle, sectionSubTitle, steps } = howitWorksData || {};
 
   const MotionTitle = motion(Title);
   return (

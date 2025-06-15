@@ -1,4 +1,5 @@
 import Title from "@/components/common/Title";
+import SkeletonBanner from "@/components/contactComponents/SkeletonBanner";
 import useFooterData, { useContactInfoData } from "@/hooks/useFooterData";
 import { Mail, MapPinCheckInside, Phone } from "lucide-react";
 
@@ -7,15 +8,19 @@ const Footer = () => {
   const { data: contactData } = useContactInfoData();
 
   if (isLoading) {
-    return <div>Loading hot picks...</div>;
+    return (
+      <div>
+        <SkeletonBanner />
+      </div>
+    );
   }
 
   if (isError) {
     return <div>Error: {error.message}</div>;
   }
 
-  const { socialLinks } = footerData;
-  const { email, phone, address } = contactData;
+  const { socialLinks } = footerData || {};
+  const { email, phone, address } = contactData || {};
   return (
     <footer className="section-padding-x py-8">
       <div className="flex flex-col md:flex-row justify-between w-full gap-8 md:gap-0">
@@ -33,9 +38,9 @@ const Footer = () => {
                 key={index}
                 href="#"
                 className="p-1 bg-Primary text-white rounded-[6px] cursor-pointer border hover:bg-black transition-colors duration-300"
-                aria-label={`${Icon.name} social media link`}
+                aria-label={`${Icon?.name} social media link`}
               >
-                <img className="w-8 h-8" src={Icon.iconUrl} alt="icon" />
+                <img className="w-8 h-8" src={Icon?.iconUrl} alt="icon" />
               </a>
             ))}
           </div>
