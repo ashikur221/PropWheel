@@ -28,7 +28,7 @@ const Footer = () => {
             ullamcorper sem.
           </Title>
           <div className="flex space-x-4 mt-6 md:mt-10">
-            {socialLinks.map((Icon, index) => (
+            {socialLinks?.map((Icon, index) => (
               <a
                 key={index}
                 href="#"

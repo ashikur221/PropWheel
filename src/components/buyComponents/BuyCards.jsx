@@ -17,7 +17,7 @@ import useMakeData from "@/hooks/useMakeData";
 const BuyCards = ({ data }) => {
   const { data: brandData } = useBrandData();
   const { data: makeData } = useMakeData();
-  console.log(makeData);
+  console.log(brandData);
 
   const [openSections, setOpenSections] = useState({
     Category: false,
@@ -155,12 +155,12 @@ const BuyCards = ({ data }) => {
               {renderSection("Category", ["Car", "Bike", "Boat", "Trailers"])}
               {renderSection(
                 "Make",
-                makeData.map((item) => item.name)
+                makeData?.map((item) => item.name)
               )}
 
               {renderSection(
                 "Brand",
-                brandData.map((item) => item.title)
+                brandData?.map((item) => item.title)
               )}
               {renderSection("Price", [
                 "$0 - $10,000",
