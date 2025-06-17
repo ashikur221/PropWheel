@@ -7,15 +7,16 @@ import useAxiosSecure from "@/hooks/useAxiosSecure";
 const PopularCategoryCard = ({ data }) => {
   const { name, _id } = data;
   const axiosSecure = useAxiosSecure();
-
+  const [serverMessage, setServerMessage] = React.useState("");
   const { data: categoryDetailsData } = useQuery({
     queryKey: ["categoryDetailsData", _id],
     queryFn: async () => {
-      const res = await axiosSecure.get(`/vehicle/category/${_id}`);
+      const res = await axiosSecure.get(`/subCategory/by-category?id=${_id}`);
+      setServerMessage(res?.data?.message);
       return res?.data?.data;
     },
   });
-
+  console.log(categoryDetailsData);
   return (
     <motion.div
       initial={{ y: 100, opacity: 0 }}
@@ -44,13 +45,13 @@ const PopularCategoryCard = ({ data }) => {
             <div className="relative w-full overflow-hidden rounded-lg">
               <img
                 className="w-full h-auto object-cover hover:scale-105 transform transition-all duration-300 ease-in-out"
-                src={item?.imageUrls?.[0]}
+                src={item?.image}
                 alt="image"
               />
               <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-[#015289] to-transparent opacity-80"></div>
               <div className="absolute bottom-0 left-0 w-full flex justify-between items-center px-4 py-3">
                 <h2 className="text-white font-medium text-[18px]">
-                  {item?.title}
+                  {item?.name}
                 </h2>
                 <button className="py-[10px] px-[16px] bg-white rounded-lg text-Dark hover:scale-95 transform transition-all duration-300 ease-in-out">
                   View Listing
@@ -60,7 +61,7 @@ const PopularCategoryCard = ({ data }) => {
           ))
         ) : (
           <p className="col-span-full text-center text-gray-400">
-            No matching product found.
+            {serverMessage}
           </p>
         )}
       </div>
