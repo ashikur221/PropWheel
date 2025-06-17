@@ -11,32 +11,35 @@ import { ScrollRestoration, useParams } from "react-router-dom";
 
 const BuyDetailsPage = () => {
     const { id } = useParams();
-    const [data, setData] = useState([]);
+    const [currentPage, setCurrentPage] = useState(1);
     const axiosSecure = useAxiosSecure();
-    const { user } = useAuth();
-
-    // console.log(user);
-    // console.log(id);
-
 
     const { data: categoryData } = useQuery({
-        queryKey: ["categoryData", id],
+        queryKey: ["categoryData", id, currentPage],
         queryFn: async () => {
-            const res = await axiosSecure.get(`/vehicle?categoryId=${id}`);
+            const res = await axiosSecure.get(`vehicle?page=${currentPage}&limit=3&categoryId=${id}`);
             return res?.data?.data;
         }
-    })
+    });
 
-    console.log('All category related data', categoryData);
+    // console.log('categoryData', categoryData);
+
+    const handlePageChange = (newPage) => {
+        setCurrentPage(newPage);
+    };
     return (
         <>
             <ScrollRestoration />
             <BuyBanner data={categoryData?.categoryHero} />
             <CommonPageWrapper>
-                <BuyCards data={categoryData} />
+                <BuyCards
+                    data={categoryData}
+                   
+                    onPageChange={handlePageChange}
+                />
             </CommonPageWrapper>
         </>
-    );
-};
+    )
+}
 
 export default BuyDetailsPage;

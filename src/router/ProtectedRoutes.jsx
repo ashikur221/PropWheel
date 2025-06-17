@@ -16,7 +16,7 @@ const ProtectedRoutes = ({ allowedRoles, children }) => {
   // Show loading or block if role is still being determined
   if (!token || !role) return <Navigate to="/" replace />;
 
-  console.log('Role right now',role)
+  // console.log('Role right now',role)
 
   // Allow access
   if (allowedRoles.includes(role)) {

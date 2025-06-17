@@ -15,13 +15,15 @@ import useBrandData from "@/hooks/useBrandData";
 import useMakeData from "@/hooks/useMakeData";
 import useAxiosSecure from "@/hooks/useAxiosSecure";
 import toast from "react-hot-toast";
+import Pagination from "../common/Pagination";
 
-const BuyCards = ({ data }) => {
+const BuyCards = ({ data, onPageChange }) => {
+  // console.log(data?.pagination)
   const { data: brandData } = useBrandData({});
   const { data: makeData } = useMakeData({});
   const axiosSecure = useAxiosSecure();
 
-  console.log(data);
+  // console.log(data);
 
   const [openSections, setOpenSections] = useState({
     Category: false,
@@ -239,14 +241,13 @@ const BuyCards = ({ data }) => {
               </div>
             ))}
 
-          <div className="flex justify-center items-center gap-5 my-6">
-            <div className="bg-Primary p-3.5 rounded-xl">
-              <ArrowLeft className="text-[#FFF]" />
-            </div>
-            <div className="border border-Primary p-3 rounded-xl">
-              <ArrowRight className="text-Primary" />
-            </div>
-          </div>
+
+          {/* pagination code  */}
+
+          <Pagination
+            pagination={data?.pagination}
+            onPageChange={onPageChange}
+          />
         </div>
 
         {/* sort by filter  */}
