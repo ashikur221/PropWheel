@@ -66,8 +66,8 @@ const router = createBrowserRouter([
         element: <BuyPage />,
       },
       {
-        path: "/buy-details/:category",
-        element: <BuyDetailsPage />,
+        path: "/buy-details/:id",
+        element: <ProtectedRoutes allowedRoles={["buyer", "seller", "admin"]}><BuyDetailsPage /></ProtectedRoutes>,
       },
       {
         path: "/catgory-details/:_id",

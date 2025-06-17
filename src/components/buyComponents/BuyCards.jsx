@@ -18,6 +18,8 @@ const BuyCards = ({ data }) => {
   const { data: brandData } = useBrandData({});
   const { data: makeData } = useMakeData({});
 
+  console.log(data);
+
   const [openSections, setOpenSections] = useState({
     Category: false,
     Make: false,
@@ -74,11 +76,10 @@ const BuyCards = ({ data }) => {
           {options.map((option, index) => (
             <p
               key={index}
-              className={`cursor-pointer ${
-                selectedOptions[label] === option
-                  ? "text-Primary font-medium"
-                  : ""
-              }`}
+              className={`cursor-pointer ${selectedOptions[label] === option
+                ? "text-Primary font-medium"
+                : ""
+                }`}
               onClick={() => handleOptionSelect(label, option)}
             >
               {option}
@@ -147,9 +148,8 @@ const BuyCards = ({ data }) => {
 
             {/* Main filter body */}
             <div
-              className={`bg-[#FFF] p-4 mt-5 mb-3 rounded-lg cursor-pointer transition-all duration-300 ease-in-out ${
-                isSidebarOpen ? "block" : "hidden"
-              } sm:block`}
+              className={`bg-[#FFF] p-4 mt-5 mb-3 rounded-lg cursor-pointer transition-all duration-300 ease-in-out ${isSidebarOpen ? "block" : "hidden"
+                } sm:block`}
             >
               {renderSection("Category", ["Car", "Bike", "Boat", "Trailers"])}
               {renderSection(
@@ -178,14 +178,7 @@ const BuyCards = ({ data }) => {
         </div>
 
         <div className="w-full lg:w-[56%]">
-          {Array(8)
-            .fill({
-              title: "2017 FTE 16 Pallet, Tri Zone, Tail gate",
-              type: "Refrigerated Trailer",
-              image: buycard,
-              saves: "Save",
-              photos: 24,
-            })
+          {data?.vehicles
             .map((card, index) => (
               <div
                 key={index}
@@ -193,13 +186,13 @@ const BuyCards = ({ data }) => {
               >
                 <img
                   className="w-full  hover:scale-105 transform transition-all duration-300 ease-in-out"
-                  src={card.image}
+                  src={card?.imageUrls[0]}
                   alt="image"
                 />
                 <div className="px-4 sm:px-6 md:px-8 pt-8 pb-3">
                   <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-4 sm:gap-8">
                     <h2 className="text-[#191919] text-lg font-medium text-center sm:text-left">
-                      {card.title}
+                      {card?.title}
                     </h2>
                     <div className="flex items-center gap-4 font-light">
                       <div className="flex items-center gap-0.5 cursor-pointer hover:border hover:border-Primary rounded-lg p-1 transform transition-all duration-300 ease-in-out">
@@ -237,6 +230,7 @@ const BuyCards = ({ data }) => {
           </div>
         </div>
 
+        {/* sort by filter  */}
         <div className="w-full hidden sm:block lg:w-[15%]">
           <div className="relative">
             <div

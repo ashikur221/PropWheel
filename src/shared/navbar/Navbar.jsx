@@ -148,7 +148,7 @@ const Navbar = () => {
                         {item.subcategories.map((subItem, subIndex) => (
                           <NavLink
                             key={subIndex}
-                            to={`/buy-details/${subItem.name}`}
+                            to={`/buy-details/${subItem._id}`}
                             className={`block px-4 py-2 text-sm ${scrolled
                               ? "text-gray-700 hover:bg-gray-100"
                               : "text-white hover:bg-gray-700"

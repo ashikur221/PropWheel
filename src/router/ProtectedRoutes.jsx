@@ -1,13 +1,26 @@
-import React, { useState } from "react";
-import { Navigate, Outlet } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
+import { Navigate } from "react-router-dom";
 
 const ProtectedRoutes = ({ allowedRoles, children }) => {
-  const [currentUser, setCurrentUser] = useState({
-    role: "seller",
-  });
+  const { user, token } = useAuth();
 
-  if (allowedRoles.includes(currentUser.role)) {
-    return <div>{children}</div>;
+  // Derive role safely
+  const role = user?.isAdmin
+    ? "admin"
+    : user?.isSeller
+      ? "seller"
+      : user?.isBuyer
+        ? "buyer"
+        : null;
+
+  // Show loading or block if role is still being determined
+  if (!token || !role) return <Navigate to="/" replace />;
+
+  console.log('Role right now',role)
+
+  // Allow access
+  if (allowedRoles.includes(role)) {
+    return <>{children}</>;
   } else {
     return <Navigate to="/" replace />;
   }

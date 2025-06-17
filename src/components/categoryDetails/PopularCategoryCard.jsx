@@ -6,7 +6,7 @@ import useAxiosSecure from "@/hooks/useAxiosSecure";
 
 const PopularCategoryCard = ({ data }) => {
   const { name, _id } = data;
-  console.log(_id);
+  // console.log(_id);
   const axiosSecure = useAxiosSecure();
   const [serverMessage, setServerMessage] = React.useState("");
   const { data: categoryDetailsData } = useQuery({
@@ -17,7 +17,7 @@ const PopularCategoryCard = ({ data }) => {
       return res?.data?.data;
     },
   });
-  console.log(categoryDetailsData);
+  // console.log(categoryDetailsData);
   return (
     <motion.div
       initial={{ y: 100, opacity: 0 }}
