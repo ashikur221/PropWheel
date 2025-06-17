@@ -13,10 +13,13 @@ import {
 } from "lucide-react";
 import useBrandData from "@/hooks/useBrandData";
 import useMakeData from "@/hooks/useMakeData";
+import useAxiosSecure from "@/hooks/useAxiosSecure";
+import toast from "react-hot-toast";
 
 const BuyCards = ({ data }) => {
   const { data: brandData } = useBrandData({});
   const { data: makeData } = useMakeData({});
+  const axiosSecure = useAxiosSecure();
 
   console.log(data);
 
@@ -117,6 +120,22 @@ const BuyCards = ({ data }) => {
       Height: "",
     });
   };
+
+  const saveAddsFunction = async (id) => {
+    const payload = { vehicleId: id };
+    const toastId = toast.loading("Saving...");
+    try {
+      const res = await axiosSecure.post('/save', payload);
+      if (res) {
+        toast.success("Saved", { id: toastId });
+      }
+    } catch (error) {
+      console.log(error)
+      toast.error(error?.response?.data?.message, { id: toastId });
+    }
+  }
+
+
   return (
     <div>
       <Title level="title48" className="mb-8">
@@ -195,18 +214,18 @@ const BuyCards = ({ data }) => {
                       {card?.title}
                     </h2>
                     <div className="flex items-center gap-4 font-light">
-                      <div className="flex items-center gap-0.5 cursor-pointer hover:border hover:border-Primary rounded-lg p-1 transform transition-all duration-300 ease-in-out">
+                      <div onClick={() => saveAddsFunction(card?._id)} className="flex items-center gap-0.5 cursor-pointer hover:border hover:border-Primary rounded-lg p-1 transform transition-all duration-300 ease-in-out">
                         <Bookmark size={20} />
-                        <p>{card.saves}</p>
+                        <p>Save</p>
                       </div>
                       <div className="flex items-center gap-1.5">
                         <Camera size={20} />
-                        <p>{card.photos}</p>
+                        <p>{card?.imageUrls?.length}</p>
                       </div>
                     </div>
                   </div>
                   <p className="py-4 text-[#5A5C5F] font-light text-center sm:text-left">
-                    {card.type}
+                    {card?.category?.name}
                   </p>
                   <div className="flex flex-col sm:flex-row items-center gap-5 my-4">
                     <button className="py-[10px] px-[16px] bg-Primary rounded-lg text-[#FFF] text-[14px] font-medium cursor-pointer">
