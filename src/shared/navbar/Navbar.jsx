@@ -10,6 +10,8 @@ import { getItem } from "@/lib/LocalStorage";
 import { Avatar, AvatarFallback, AvatarImage } from "@radix-ui/react-avatar";
 import AvatarPopover from "./AvatarPopover";
 import { useAuth } from "@/hooks/useAuth";
+import { useQuery } from "@tanstack/react-query";
+import useCategorydata from "@/hooks/useCategorydata";
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -48,18 +50,14 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const { data, isLoading, isError } = useCategorydata();
+
   const NavLinks = [
     { name: "Home", link: "/" },
     {
       name: "Buy",
       link: "/buy",
-      subcategories: [
-        { name: "Cars", link: "/buy-details" },
-        { name: "Trucks", link: "/buy-details" },
-        { name: "Bikes", link: "/buy-details" },
-        { name: "SUVs", link: "/buy-details" },
-        { name: "Vans", link: "/buy-details" },
-      ],
+      subcategories: data?.categories
     },
     { name: "Sell", link: "/sell" },
     { name: "About Us", link: "/about" },
@@ -86,26 +84,23 @@ const Navbar = () => {
           opacity: { duration: 0.2 },
           ease: "easeOut",
         }}
-        className={`section-padding-x py-4 fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${
-          scrolled
-            ? "bg-white/80 backdrop-blur-sm shadow-md "
-            : "bg-transparent"
-        }`}
+        className={`section-padding-x py-4 fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${scrolled
+          ? "bg-white/80 backdrop-blur-sm shadow-md "
+          : "bg-transparent"
+          }`}
       >
         <div
-          className={`flex items-center justify-between  rounded-12 ${
-            scrolled
-              ? "border-transparent p-2"
-              : "backdrop-blur-md border border-[#8E969C] p-4"
-          }`}
+          className={`flex items-center justify-between  rounded-12 ${scrolled
+            ? "border-transparent p-2"
+            : "backdrop-blur-md border border-[#8E969C] p-4"
+            }`}
         >
           {/* Logo */}
           <div>
             <Link
               to="/"
-              className={`text-2xl font-bold ${
-                scrolled ? "text-black" : "text-white"
-              }`}
+              className={`text-2xl font-bold ${scrolled ? "text-black" : "text-white"
+                }`}
               onClick={handleNavLinkClick}
             >
               Logo Here
@@ -134,9 +129,8 @@ const Navbar = () => {
                       {item.name}
                       <ChevronDown
                         size={16}
-                        className={`transition-transform duration-200 ${
-                          buyDropdownOpen ? "rotate-180" : ""
-                        }`}
+                        className={`transition-transform duration-200 ${buyDropdownOpen ? "rotate-180" : ""
+                          }`}
                       />
                     </button>
 
@@ -154,12 +148,11 @@ const Navbar = () => {
                         {item.subcategories.map((subItem, subIndex) => (
                           <NavLink
                             key={subIndex}
-                            to={`${subItem.link}/${subItem.name}`}
-                            className={`block px-4 py-2 text-sm ${
-                              scrolled
-                                ? "text-gray-700 hover:bg-gray-100"
-                                : "text-white hover:bg-gray-700"
-                            }`}
+                            to={`/buy-details/${subItem.name}`}
+                            className={`block px-4 py-2 text-sm ${scrolled
+                              ? "text-gray-700 hover:bg-gray-100"
+                              : "text-white hover:bg-gray-700"
+                              }`}
                             onClick={() => setBuyDropdownOpen(false)}
                           >
                             {subItem.name}
@@ -199,9 +192,8 @@ const Navbar = () => {
           <div className="lg:hidden">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`p-2 rounded-md ${
-                scrolled ? "bg-white shadow-md text-gray-800" : "text-white"
-              }`}
+              className={`p-2 rounded-md ${scrolled ? "bg-white shadow-md text-gray-800" : "text-white"
+                }`}
             >
               {isMobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
             </button>

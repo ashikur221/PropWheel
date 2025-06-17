@@ -13,7 +13,7 @@ const CategoryDetails = () => {
   const location = useLocation();
 
   const data = location.state?.data;
-  const mainData = { name: data.name, image: data.image };
+  const mainData = { name: data?.name, image: data?.image };
 
   if (!data) return <div>No category data found.</div>;
   return (
