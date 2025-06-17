@@ -27,7 +27,7 @@ const SignIn = () => {
   const axiosPublic = useAxiosPublic();
   const { register, handleSubmit } = useForm();
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { login, setUser } = useAuth();
 
   const onSubmit = async (data) => {
     const toastId = toast.loading("Signing in...");
@@ -35,7 +35,8 @@ const SignIn = () => {
     try {
       const res = await axiosPublic.post("/auth/login", data);
       // setItem('token', res.data.token);
-      login(res.data.token);
+      login(res?.data?.token);
+      setUser(res?.data?.data);
       toast.success(res.data.message, { id: toastId });
       navigate("/");
     } catch (error) {
@@ -98,11 +99,10 @@ const SignIn = () => {
         <div className="flex justify-center items-center my-4 gap-4">
           <Link to="/signin">
             <p
-              className={`cursor-pointer transition-all text-lg ${
-                currentPath === "/signin"
+              className={`cursor-pointer transition-all text-lg ${currentPath === "/signin"
                   ? " font-semibold  text-white"
                   : "text-[#FFF] font-extralight"
-              }`}
+                }`}
             >
               SignIn
             </p>
@@ -110,11 +110,10 @@ const SignIn = () => {
 
           <Link to="/signup-buyer">
             <p
-              className={`cursor-pointer transition-all text-lg ${
-                currentPath === "/signup-buyer"
+              className={`cursor-pointer transition-all text-lg ${currentPath === "/signup-buyer"
                   ? " font-semibold  text-white"
                   : "text-[#FFF] font-extralight"
-              }`}
+                }`}
             >
               SignUp
             </p>

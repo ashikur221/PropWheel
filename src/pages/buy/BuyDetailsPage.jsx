@@ -1,28 +1,78 @@
 import BuyBanner from "@/components/buyComponents/BuyBanner";
 import BuyCards from "@/components/buyComponents/BuyCards";
 import { CommonPageWrapper } from "@/components/common/CommonPageWrapper";
+import { useAuth } from "@/hooks/useAuth";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
+import useAxiosSecure from "@/hooks/useAxiosSecure";
 import { buyData } from "@/utils/data";
+import { useQuery } from "@tanstack/react-query";
 import React, { useEffect, useState } from "react";
 import { ScrollRestoration, useParams } from "react-router-dom";
 
 const BuyDetailsPage = () => {
-    const { category } = useParams();
-    const [data, setData] = useState([]);
-    useEffect(() => {
-        if (category) {
-            setData(buyData[category]);
+    const { id } = useParams();
+    const [currentPage, setCurrentPage] = useState(1);
+    const [filters, setFilters] = useState({
+        keyword: '',
+        subCategory: '',
+        make: '',
+        brand: '',
+        price: '',
+        weight: '',
+        height: '',
+        location: '',
+        sortBy: ''
+    });
+    const axiosSecure = useAxiosSecure();
+
+    const { data: categoryData } = useQuery({
+        queryKey: ["categoryData", id, currentPage, filters],
+        queryFn: async () => {
+            const params = {
+                page: currentPage,
+                limit: 3,
+                categoryId: id,
+                ...filters
+            };
+
+            // Remove empty filters
+            Object.keys(params).forEach(key => {
+                if (params[key] === '') {
+                    delete params[key];
+                }
+            });
+
+            console.log('params in buy details page', params)
+            const res = await axiosSecure.get(`vehicle`, { params });
+            return res?.data?.data;
         }
-    }, [category])
+    });
+
+    console.log('categoryData', categoryData);
+
+    const handlePageChange = (newPage) => {
+        setCurrentPage(newPage);
+    };
+
+    const handleFilterChange = (newFilters) => {
+        setCurrentPage(1);
+        setFilters(newFilters);
+    }
 
     return (
         <>
             <ScrollRestoration />
-            <BuyBanner data={data} />
+            <BuyBanner data={categoryData?.categoryHero} />
             <CommonPageWrapper>
-                <BuyCards data={data} />
+                <BuyCards
+                    data={categoryData}
+                    onPageChange={handlePageChange}
+                    onFilterChange={handleFilterChange}
+                    currentFilters={filters}
+                />
             </CommonPageWrapper>
         </>
-    );
-};
+    )
+}
 
 export default BuyDetailsPage;

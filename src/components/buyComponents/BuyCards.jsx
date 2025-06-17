@@ -13,10 +13,17 @@ import {
 } from "lucide-react";
 import useBrandData from "@/hooks/useBrandData";
 import useMakeData from "@/hooks/useMakeData";
+import useAxiosSecure from "@/hooks/useAxiosSecure";
+import toast from "react-hot-toast";
+import Pagination from "../common/Pagination";
 
-const BuyCards = ({ data }) => {
+const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters }) => {
+  console.log(data)
   const { data: brandData } = useBrandData({});
   const { data: makeData } = useMakeData({});
+  const axiosSecure = useAxiosSecure();
+
+  // console.log(data);
 
   const [openSections, setOpenSections] = useState({
     Category: false,
@@ -47,47 +54,102 @@ const BuyCards = ({ data }) => {
     }));
   };
   const handleOptionSelect = (section, option) => {
+
+    const newFilters = {
+      ...currentFilters,
+      [section.toLowerCase()]: option === selectedOptions[section] ? '' : option
+    };
+
     setSelectedOptions((prev) => ({
       ...prev,
-      [section]: option,
+      [section]: option === prev[section] ? '' : option
     }));
+    onFilterChange(newFilters)
   };
 
-  const renderSection = (label, options) => (
-    <div className="my-6">
-      {/* Header */}
-      <div
-        className="flex justify-between items-center cursor-pointer"
-        onClick={() => toggleSection(label)}
-      >
-        <h4 className="text-[#191919] font-light">{label}</h4>
-        {openSections[label] ? (
-          <ChevronDown size={18} />
-        ) : (
-          <ChevronRight size={18} />
+  const handleSortSelect = (option) => {
+    const sortMap = {
+      'Newest': 'newest',
+      'Price High to Low': 'priceHighToLow',
+      'Price Low to High': 'priceLowToHigh',
+      'Featured': 'featured',
+      'Make (A-Z)': 'makeAsc',
+      'Make (Z-A)': 'makeDesc',
+      'Last Update': 'lastUpdated'
+    };
+
+    const newFilters = {
+      ...currentFilters,
+      sortBy: sortMap[option] || ''
+    };
+
+    setSelectedOption(option);
+    setIsFeatureModal(false);
+    onFilterChange(newFilters);
+  }
+
+  const clearAllSelections = () => {
+    setSelectedOptions({
+      Category: "",
+      Make: "",
+      Brand: "",
+      Price: "",
+      Weight: "",
+      Height: "",
+    });
+    onFilterChange({
+      keyword: '',
+      subCategory: '',
+      make: '',
+      brand: '',
+      price: '',
+      weight: '',
+      height: '',
+      location: '',
+      sortBy: ''
+    });
+  };
+
+  const renderSection = (label, options) => {
+    const filterKey = label.toLowerCase();
+    return (
+      <div className="my-6">
+        {/* Header */}
+        <div
+          className="flex justify-between items-center cursor-pointer"
+          onClick={() => toggleSection(label)}
+        >
+          <h4 className="text-[#191919] font-light">{label}</h4>
+          {openSections[label] ? (
+            <ChevronDown size={18} />
+          ) : (
+            <ChevronRight size={18} />
+          )}
+        </div>
+
+        {/* Body */}
+        {openSections[label] && (
+          <div className="ml-4 mt-3 p-2 px-4 border border-[#E5E5E5] rounded-lg text-sm space-y-3 font-light">
+            {options.map((option, index) => (
+              <p
+                key={index}
+                className={`cursor-pointer 
+
+                ${currentFilters[filterKey] === option
+                    ? "text-Primary font-medium"
+                    : ""
+                  }`}
+
+                onClick={() => handleOptionSelect(label, option)}
+              >
+                {option}
+              </p>
+            ))}
+          </div>
         )}
       </div>
-
-      {/* Body */}
-      {openSections[label] && (
-        <div className="ml-4 mt-3 p-2 px-4 border border-[#E5E5E5] rounded-lg text-sm space-y-3 font-light">
-          {options.map((option, index) => (
-            <p
-              key={index}
-              className={`cursor-pointer ${
-                selectedOptions[label] === option
-                  ? "text-Primary font-medium"
-                  : ""
-              }`}
-              onClick={() => handleOptionSelect(label, option)}
-            >
-              {option}
-            </p>
-          ))}
-        </div>
-      )}
-    </div>
-  );
+    )
+  }
 
   const options = [
     "Newest",
@@ -101,21 +163,28 @@ const BuyCards = ({ data }) => {
     "Last Update",
   ];
 
+  // Update your sort options handler 
   const handleSelect = (option) => {
-    setSelectedOption(option);
-    setIsFeatureModal(false);
+    handleSortSelect(option);
   };
 
-  const clearAllSelections = () => {
-    setSelectedOptions({
-      Category: "",
-      Make: "",
-      Brand: "",
-      Price: "",
-      Weight: "",
-      Height: "",
-    });
-  };
+
+
+  const saveAddsFunction = async (id) => {
+    const payload = { vehicleId: id };
+    const toastId = toast.loading("Saving...");
+    try {
+      const res = await axiosSecure.post('/save', payload);
+      if (res) {
+        toast.success("Saved", { id: toastId });
+      }
+    } catch (error) {
+      console.log(error)
+      toast.error(error?.response?.data?.message, { id: toastId });
+    }
+  }
+
+
   return (
     <div>
       <Title level="title48" className="mb-8">
@@ -147,11 +216,10 @@ const BuyCards = ({ data }) => {
 
             {/* Main filter body */}
             <div
-              className={`bg-[#FFF] p-4 mt-5 mb-3 rounded-lg cursor-pointer transition-all duration-300 ease-in-out ${
-                isSidebarOpen ? "block" : "hidden"
-              } sm:block`}
+              className={`bg-[#FFF] p-4 mt-5 mb-3 rounded-lg cursor-pointer transition-all duration-300 ease-in-out ${isSidebarOpen ? "block" : "hidden"
+                } sm:block`}
             >
-              {renderSection("Category", ["Car", "Bike", "Boat", "Trailers"])}
+              {/* {renderSection("Category", ["Car", "Bike", "Boat", "Trailers"])} */}
               {renderSection(
                 "Make",
                 makeData?.map((item) => item.name)
@@ -178,14 +246,7 @@ const BuyCards = ({ data }) => {
         </div>
 
         <div className="w-full lg:w-[56%]">
-          {Array(8)
-            .fill({
-              title: "2017 FTE 16 Pallet, Tri Zone, Tail gate",
-              type: "Refrigerated Trailer",
-              image: buycard,
-              saves: "Save",
-              photos: 24,
-            })
+          {data?.vehicles
             .map((card, index) => (
               <div
                 key={index}
@@ -193,28 +254,31 @@ const BuyCards = ({ data }) => {
               >
                 <img
                   className="w-full  hover:scale-105 transform transition-all duration-300 ease-in-out"
-                  src={card.image}
+                  src={card?.imageUrls[0]}
                   alt="image"
                 />
                 <div className="px-4 sm:px-6 md:px-8 pt-8 pb-3">
                   <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-4 sm:gap-8">
                     <h2 className="text-[#191919] text-lg font-medium text-center sm:text-left">
-                      {card.title}
+                      {card?.title}
                     </h2>
                     <div className="flex items-center gap-4 font-light">
-                      <div className="flex items-center gap-0.5 cursor-pointer hover:border hover:border-Primary rounded-lg p-1 transform transition-all duration-300 ease-in-out">
+                      <div onClick={() => saveAddsFunction(card?._id)} className="flex items-center gap-0.5 cursor-pointer hover:border hover:border-Primary rounded-lg p-1 transform transition-all duration-300 ease-in-out">
                         <Bookmark size={20} />
-                        <p>{card.saves}</p>
+                        <p>Save</p>
                       </div>
                       <div className="flex items-center gap-1.5">
                         <Camera size={20} />
-                        <p>{card.photos}</p>
+                        <p>{card?.imageUrls?.length}</p>
                       </div>
                     </div>
                   </div>
                   <p className="py-4 text-[#5A5C5F] font-light text-center sm:text-left">
-                    {card.type}
+                    {card?.category?.name}
                   </p>
+                  <p className="text-[#5A5C5F] font-light">Price: {card?.price}</p>
+                  <p className="text-[#5A5C5F] font-light">Brand: {card?.brand}</p>
+                  <p className="text-[#5A5C5F] font-light">Make: {card?.make}</p>
                   <div className="flex flex-col sm:flex-row items-center gap-5 my-4">
                     <button className="py-[10px] px-[16px] bg-Primary rounded-lg text-[#FFF] text-[14px] font-medium cursor-pointer">
                       Contact Seller
@@ -227,16 +291,16 @@ const BuyCards = ({ data }) => {
               </div>
             ))}
 
-          <div className="flex justify-center items-center gap-5 my-6">
-            <div className="bg-Primary p-3.5 rounded-xl">
-              <ArrowLeft className="text-[#FFF]" />
-            </div>
-            <div className="border border-Primary p-3 rounded-xl">
-              <ArrowRight className="text-Primary" />
-            </div>
-          </div>
+
+          {/* pagination code  */}
+
+          <Pagination
+            pagination={data?.pagination}
+            onPageChange={onPageChange}
+          />
         </div>
 
+        {/* sort by filter  */}
         <div className="w-full hidden sm:block lg:w-[15%]">
           <div className="relative">
             <div
@@ -262,7 +326,7 @@ const BuyCards = ({ data }) => {
                   <div key={index}>
                     <p
                       onClick={() => handleSelect(option)}
-                      className="hover:text-[#1B1B1B] cursor-pointer"
+                      className={`hover:text-[#1B1B1B] cursor-pointer ${selectedOption === option ? "text-Primary font-medium" : ""}`}
                     >
                       {option}
                     </p>

@@ -7,6 +7,7 @@ import axios from "axios"; // assuming you're using axios
 const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(null);
   const [profile, setProfile] = useState(null); // <--- profile state
+  const [user, setUser] = useState(null);
 
   // Load token from localStorage on initial mount
   useEffect(() => {
@@ -26,6 +27,7 @@ const AuthProvider = ({ children }) => {
           },
         });
         setProfile(response?.data?.data);
+        setUser(response?.data?.data);
       } catch (error) {
         console.error("Failed to fetch profile:", error);
         // Optional: handle logout or show error
@@ -63,7 +65,7 @@ const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ token, login, logout, profile, setProfile, reusableCards }}>
+    <AuthContext.Provider value={{ token, login, logout, profile, setProfile, reusableCards, user, setUser }}>
       {children}
     </AuthContext.Provider>
   );
