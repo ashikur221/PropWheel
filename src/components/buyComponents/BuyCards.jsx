@@ -17,8 +17,8 @@ import useAxiosSecure from "@/hooks/useAxiosSecure";
 import toast from "react-hot-toast";
 import Pagination from "../common/Pagination";
 
-const BuyCards = ({ data, onPageChange }) => {
-  // console.log(data?.pagination)
+const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters }) => {
+  console.log(data)
   const { data: brandData } = useBrandData({});
   const { data: makeData } = useMakeData({});
   const axiosSecure = useAxiosSecure();
@@ -54,46 +54,102 @@ const BuyCards = ({ data, onPageChange }) => {
     }));
   };
   const handleOptionSelect = (section, option) => {
+
+    const newFilters = {
+      ...currentFilters,
+      [section.toLowerCase()]: option === selectedOptions[section] ? '' : option
+    };
+
     setSelectedOptions((prev) => ({
       ...prev,
-      [section]: option,
+      [section]: option === prev[section] ? '' : option
     }));
+    onFilterChange(newFilters)
   };
 
-  const renderSection = (label, options) => (
-    <div className="my-6">
-      {/* Header */}
-      <div
-        className="flex justify-between items-center cursor-pointer"
-        onClick={() => toggleSection(label)}
-      >
-        <h4 className="text-[#191919] font-light">{label}</h4>
-        {openSections[label] ? (
-          <ChevronDown size={18} />
-        ) : (
-          <ChevronRight size={18} />
+  const handleSortSelect = (option) => {
+    const sortMap = {
+      'Newest': 'newest',
+      'Price High to Low': 'priceHighToLow',
+      'Price Low to High': 'priceLowToHigh',
+      'Featured': 'featured',
+      'Make (A-Z)': 'makeAsc',
+      'Make (Z-A)': 'makeDesc',
+      'Last Update': 'lastUpdated'
+    };
+
+    const newFilters = {
+      ...currentFilters,
+      sortBy: sortMap[option] || ''
+    };
+
+    setSelectedOption(option);
+    setIsFeatureModal(false);
+    onFilterChange(newFilters);
+  }
+
+  const clearAllSelections = () => {
+    setSelectedOptions({
+      Category: "",
+      Make: "",
+      Brand: "",
+      Price: "",
+      Weight: "",
+      Height: "",
+    });
+    onFilterChange({
+      keyword: '',
+      subCategory: '',
+      make: '',
+      brand: '',
+      price: '',
+      weight: '',
+      height: '',
+      location: '',
+      sortBy: ''
+    });
+  };
+
+  const renderSection = (label, options) => {
+    const filterKey = label.toLowerCase();
+    return (
+      <div className="my-6">
+        {/* Header */}
+        <div
+          className="flex justify-between items-center cursor-pointer"
+          onClick={() => toggleSection(label)}
+        >
+          <h4 className="text-[#191919] font-light">{label}</h4>
+          {openSections[label] ? (
+            <ChevronDown size={18} />
+          ) : (
+            <ChevronRight size={18} />
+          )}
+        </div>
+
+        {/* Body */}
+        {openSections[label] && (
+          <div className="ml-4 mt-3 p-2 px-4 border border-[#E5E5E5] rounded-lg text-sm space-y-3 font-light">
+            {options.map((option, index) => (
+              <p
+                key={index}
+                className={`cursor-pointer 
+
+                ${currentFilters[filterKey] === option
+                    ? "text-Primary font-medium"
+                    : ""
+                  }`}
+
+                onClick={() => handleOptionSelect(label, option)}
+              >
+                {option}
+              </p>
+            ))}
+          </div>
         )}
       </div>
-
-      {/* Body */}
-      {openSections[label] && (
-        <div className="ml-4 mt-3 p-2 px-4 border border-[#E5E5E5] rounded-lg text-sm space-y-3 font-light">
-          {options.map((option, index) => (
-            <p
-              key={index}
-              className={`cursor-pointer ${selectedOptions[label] === option
-                ? "text-Primary font-medium"
-                : ""
-                }`}
-              onClick={() => handleOptionSelect(label, option)}
-            >
-              {option}
-            </p>
-          ))}
-        </div>
-      )}
-    </div>
-  );
+    )
+  }
 
   const options = [
     "Newest",
@@ -107,21 +163,12 @@ const BuyCards = ({ data, onPageChange }) => {
     "Last Update",
   ];
 
+  // Update your sort options handler 
   const handleSelect = (option) => {
-    setSelectedOption(option);
-    setIsFeatureModal(false);
+    handleSortSelect(option);
   };
 
-  const clearAllSelections = () => {
-    setSelectedOptions({
-      Category: "",
-      Make: "",
-      Brand: "",
-      Price: "",
-      Weight: "",
-      Height: "",
-    });
-  };
+
 
   const saveAddsFunction = async (id) => {
     const payload = { vehicleId: id };
@@ -172,7 +219,7 @@ const BuyCards = ({ data, onPageChange }) => {
               className={`bg-[#FFF] p-4 mt-5 mb-3 rounded-lg cursor-pointer transition-all duration-300 ease-in-out ${isSidebarOpen ? "block" : "hidden"
                 } sm:block`}
             >
-              {renderSection("Category", ["Car", "Bike", "Boat", "Trailers"])}
+              {/* {renderSection("Category", ["Car", "Bike", "Boat", "Trailers"])} */}
               {renderSection(
                 "Make",
                 makeData?.map((item) => item.name)
@@ -229,6 +276,9 @@ const BuyCards = ({ data, onPageChange }) => {
                   <p className="py-4 text-[#5A5C5F] font-light text-center sm:text-left">
                     {card?.category?.name}
                   </p>
+                  <p className="text-[#5A5C5F] font-light">Price: {card?.price}</p>
+                  <p className="text-[#5A5C5F] font-light">Brand: {card?.brand}</p>
+                  <p className="text-[#5A5C5F] font-light">Make: {card?.make}</p>
                   <div className="flex flex-col sm:flex-row items-center gap-5 my-4">
                     <button className="py-[10px] px-[16px] bg-Primary rounded-lg text-[#FFF] text-[14px] font-medium cursor-pointer">
                       Contact Seller
@@ -276,7 +326,7 @@ const BuyCards = ({ data, onPageChange }) => {
                   <div key={index}>
                     <p
                       onClick={() => handleSelect(option)}
-                      className="hover:text-[#1B1B1B] cursor-pointer"
+                      className={`hover:text-[#1B1B1B] cursor-pointer ${selectedOption === option ? "text-Primary font-medium" : ""}`}
                     >
                       {option}
                     </p>

@@ -12,21 +12,53 @@ import { ScrollRestoration, useParams } from "react-router-dom";
 const BuyDetailsPage = () => {
     const { id } = useParams();
     const [currentPage, setCurrentPage] = useState(1);
+    const [filters, setFilters] = useState({
+        keyword: '',
+        subCategory: '',
+        make: '',
+        brand: '',
+        price: '',
+        weight: '',
+        height: '',
+        location: '',
+        sortBy: ''
+    });
     const axiosSecure = useAxiosSecure();
 
     const { data: categoryData } = useQuery({
-        queryKey: ["categoryData", id, currentPage],
+        queryKey: ["categoryData", id, currentPage, filters],
         queryFn: async () => {
-            const res = await axiosSecure.get(`vehicle?page=${currentPage}&limit=3&categoryId=${id}`);
+            const params = {
+                page: currentPage,
+                limit: 3,
+                categoryId: id,
+                ...filters
+            };
+
+            // Remove empty filters
+            Object.keys(params).forEach(key => {
+                if (params[key] === '') {
+                    delete params[key];
+                }
+            });
+
+            console.log('params in buy details page', params)
+            const res = await axiosSecure.get(`vehicle`, { params });
             return res?.data?.data;
         }
     });
 
-    // console.log('categoryData', categoryData);
+    console.log('categoryData', categoryData);
 
     const handlePageChange = (newPage) => {
         setCurrentPage(newPage);
     };
+
+    const handleFilterChange = (newFilters) => {
+        setCurrentPage(1);
+        setFilters(newFilters);
+    }
+
     return (
         <>
             <ScrollRestoration />
@@ -34,8 +66,9 @@ const BuyDetailsPage = () => {
             <CommonPageWrapper>
                 <BuyCards
                     data={categoryData}
-                   
                     onPageChange={handlePageChange}
+                    onFilterChange={handleFilterChange}
+                    currentFilters={filters}
                 />
             </CommonPageWrapper>
         </>
