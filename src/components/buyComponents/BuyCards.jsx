@@ -16,6 +16,7 @@ import useMakeData from "@/hooks/useMakeData";
 import useAxiosSecure from "@/hooks/useAxiosSecure";
 import toast from "react-hot-toast";
 import Pagination from "../common/Pagination";
+import { Link } from "react-router-dom";
 
 const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters, refetchAllVehicles }) => {
   console.log(data)
@@ -175,7 +176,7 @@ const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters, refetchA
     const toastId = toast.loading(state ? "Removing..." : "Saving...");
     try {
       console.log('State', state)
-      const res = state ? await axiosSecure.delete(`/save`, payload) :
+      const res = state ? await axiosSecure.delete(`/save/${id}`) :
         await axiosSecure.post('/save', payload);
       // const res = await axiosSecure.delete(`/save`, payload);
       if (res) {
@@ -287,9 +288,12 @@ const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters, refetchA
                     <button className="py-[10px] px-[16px] bg-Primary rounded-lg text-[#FFF] text-[14px] font-medium cursor-pointer">
                       Contact Seller
                     </button>
-                    <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg [#191919] font-medium cursor-pointer">
-                      View Details
-                    </button>
+                    <Link to={`/ads-view-details/${card?._id}`}>
+
+                      <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg [#191919] font-medium cursor-pointer">
+                        View Details
+                      </button>
+                    </Link>
                   </div>
                 </div>
               </div>

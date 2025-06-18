@@ -2,13 +2,13 @@ import { CustomLocationIcon } from "@/lib/CustomIconPackages";
 import React from "react";
 import { Link } from "react-router-dom";
 
-const PropertyDetails = () => {
+const PropertyDetails = ({data}) => {
   return (
     <div className="my-10">
       <div className="flex flex-col lg:flex-row">
         <div className="lg:w-1/2">
           <p className="text-Grey flex gap-2">
-            <CustomLocationIcon /> 3525 Hamill Rapid, Queeniechester 97312-2934
+            <CustomLocationIcon /> {data?.locationPostcode} {data?.locationState},  {data?.locationSuburb}
           </p>
           <div className="grid grid-cols-2 w-1/2 gap-5 my-5">
             <p className="font-bold">Make</p>

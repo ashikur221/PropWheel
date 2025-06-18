@@ -84,6 +84,7 @@ const router = createBrowserRouter([
     ],
   },
 
+  // buyer Dashboard 
   {
     path: "/buyer-dashboard",
     element: (
@@ -108,10 +109,7 @@ const router = createBrowserRouter([
         path: "buyer-messages",
         element: <BuyerMessages />,
       },
-      {
-        path: "ads-view-details",
-        element: <AdsViewDetails />,
-      },
+
       {
         path: "contact-seller",
         element: <ContactSeller />,
@@ -123,6 +121,7 @@ const router = createBrowserRouter([
     ],
   },
 
+  // seller Dashboard 
   {
     path: "/seller-dashboard",
     element: (
@@ -156,6 +155,13 @@ const router = createBrowserRouter([
         element: <BuyerSettings />,
       },
     ],
+  },
+
+  // individual pages 
+
+  {
+    path: "/ads-view-details/:id",
+    element: <AdsViewDetails />,
   },
   {
     path: "/signup-buyer",

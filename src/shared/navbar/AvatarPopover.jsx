@@ -1,4 +1,5 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { MdOutlineSpaceDashboard } from "react-icons/md";
 import {
   Popover,
   PopoverContent,
@@ -6,7 +7,7 @@ import {
 } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
 import { LogOut, User, Settings } from "lucide-react";
-import { removeItem } from "@/lib/LocalStorage";
+import { getItem, removeItem } from "@/lib/LocalStorage";
 import useAxiosSecure from "@/hooks/useAxiosSecure";
 import toast from "react-hot-toast";
 import { useAuth } from "@/hooks/useAuth";
@@ -16,6 +17,7 @@ export default function AvatarPopover() {
   const { logout, profile } = useAuth();
   const navigate = useNavigate();
 
+  const role = getItem("userRole");
   const axiosSecure = useAxiosSecure();
 
   /*************  ✨ Windsurf Command ⭐  *************/
@@ -71,6 +73,17 @@ export default function AvatarPopover() {
               <User className="mr-2 h-4 w-4" /> Profile
             </Button>
           </Link>
+
+          {["seller", "buyer"].includes(role) && (
+            <Link to={`/${role}-dashboard`}>
+              <Button variant="ghost" className="w-full justify-start text-sm">
+                <MdOutlineSpaceDashboard className="mr-2 h-4 w-4" />
+                {role.charAt(0).toUpperCase() + role.slice(1)} Dashboard
+              </Button>
+            </Link>
+          )}
+          
+
           <Link to={"/change-password"}>
             <Button variant="ghost" className="w-full justify-start text-sm">
               <Settings className="mr-2 h-4 w-4" /> Settings
