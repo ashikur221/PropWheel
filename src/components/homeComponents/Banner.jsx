@@ -34,21 +34,7 @@ const Banner = () => {
     }
     console.log("Submitted Data:", data);
     navigate('/search-result', { state: data });
-    // try {
-    //   const params = {
-    //     page: currentPage,
-    //     limit: 3,
-    //     ...data
-    //   }
-    //   const res = await axiosSecure.get(`/vehicle`, { params });
-    //   if (res) {
-    //     console.log(res?.data?.data);
-    //     navigate('/search-result', { state: res?.data?.data });
-
-    //   }
-    // } catch (error) {
-    //   console.log(error?.data?.response?.message);
-    // }
+    
   };
 
 
