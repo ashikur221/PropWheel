@@ -35,7 +35,7 @@ const SignIn = () => {
     try {
       const res = await axiosPublic.post("/auth/login", data);
       // setItem('token', res.data.token);
-      login(res?.data?.token);
+      login(res?.data);
       setUser(res?.data?.data);
       toast.success(res.data.message, { id: toastId });
       navigate("/");

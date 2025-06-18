@@ -17,7 +17,7 @@ import useAxiosSecure from "@/hooks/useAxiosSecure";
 import toast from "react-hot-toast";
 import Pagination from "../common/Pagination";
 
-const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters }) => {
+const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters, refetchAllVehicles }) => {
   console.log(data)
   const { data: brandData } = useBrandData({});
   const { data: makeData } = useMakeData({});
@@ -170,13 +170,17 @@ const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters }) => {
 
 
 
-  const saveAddsFunction = async (id) => {
+  const saveAddsFunction = async (id, state) => {
     const payload = { vehicleId: id };
-    const toastId = toast.loading("Saving...");
+    const toastId = toast.loading(state ? "Removing..." : "Saving...");
     try {
-      const res = await axiosSecure.post('/save', payload);
+      console.log('State', state)
+      const res = state ? await axiosSecure.delete(`/save`, payload) :
+        await axiosSecure.post('/save', payload);
+      // const res = await axiosSecure.delete(`/save`, payload);
       if (res) {
-        toast.success("Saved", { id: toastId });
+        toast.success(res?.data?.message, { id: toastId });
+        refetchAllVehicles();
       }
     } catch (error) {
       console.log(error)
@@ -263,9 +267,9 @@ const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters }) => {
                       {card?.title}
                     </h2>
                     <div className="flex items-center gap-4 font-light">
-                      <div onClick={() => saveAddsFunction(card?._id)} className="flex items-center gap-0.5 cursor-pointer hover:border hover:border-Primary rounded-lg p-1 transform transition-all duration-300 ease-in-out">
+                      <div onClick={() => saveAddsFunction(card?._id, card?.isSaved)} className="flex items-center gap-0.5 cursor-pointer hover:border hover:border-Primary rounded-lg p-1 transform transition-all duration-300 ease-in-out">
                         <Bookmark size={20} />
-                        <p>Save</p>
+                        <p>{card?.isSaved ? "Remove" : "Save"}</p>
                       </div>
                       <div className="flex items-center gap-1.5">
                         <Camera size={20} />

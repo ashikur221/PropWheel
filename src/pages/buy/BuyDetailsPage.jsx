@@ -25,7 +25,7 @@ const BuyDetailsPage = () => {
     });
     const axiosSecure = useAxiosSecure();
 
-    const { data: categoryData } = useQuery({
+    const { data: categoryData, refetch: refetchAllVehicles } = useQuery({
         queryKey: ["categoryData", id, currentPage, filters],
         queryFn: async () => {
             const params = {
@@ -42,7 +42,7 @@ const BuyDetailsPage = () => {
                 }
             });
 
-            console.log('params in buy details page', params)
+            // console.log('params in buy details page', params)
             const res = await axiosSecure.get(`vehicle`, { params });
             return res?.data?.data;
         }
@@ -69,6 +69,7 @@ const BuyDetailsPage = () => {
                     onPageChange={handlePageChange}
                     onFilterChange={handleFilterChange}
                     currentFilters={filters}
+                    refetchAllVehicles={refetchAllVehicles}
                 />
             </CommonPageWrapper>
         </>
