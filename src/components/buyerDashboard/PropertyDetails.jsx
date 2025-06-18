@@ -12,28 +12,28 @@ const PropertyDetails = ({data}) => {
           </p>
           <div className="grid grid-cols-2 w-1/2 gap-5 my-5">
             <p className="font-bold">Make</p>
-            <p className="">: Lorem ipsum dolor </p>
+            <p className="">: {data?.make}</p>
             <p className="font-bold">Brand</p>
-            <p className="">: Lorem ipsum dolor </p>
+            <p className="">: {data?.brand} </p>
             <p className="font-bold">Year</p>
-            <p className="">: 2025 </p>
+            <p className="">: {data?.year} </p>
             <p className="font-bold">Seller Name</p>
-            <p className="">: Lorem ipsum dolor </p>
+            <p className="">: {data?.dealerName} </p>
             <p className="font-bold">Phone Number</p>
-            <p className="">: XXXXXXXXXXX </p>
+            <p className="">: {data?.dealerPhone} </p>
           </div>
         </div>
         <div className="lg:w-1/2">
-          <p className="font-bold text-2xl">$999,000</p>
+          <p className="font-bold text-2xl">${data?.price}</p>
           <div className="grid grid-cols-2 w-1/2 gap-5 my-5">
             <p className="font-bold">Model</p>
-            <p className="">: Lorem ipsum dolor </p>
+            <p className="">: {data?.model} </p>
             <p className="font-bold">Weight</p>
-            <p className="">: Lorem ipsum dolor </p>
+            <p className="">: {data?.weight} </p>
             <p className="font-bold">Height</p>
-            <p className="">: Lorem ipsum dolor </p>
+            <p className="">: {data?.height} </p>
             <p className="font-bold">Email</p>
-            <p className="">: info@gmail.com </p>
+            <p className="">: {data?.dealerEmail} </p>
           </div>
         </div>
       </div>
@@ -41,27 +41,11 @@ const PropertyDetails = ({data}) => {
       <div className="">
         <p className="font-bold">Description</p>
         <p className="font-opensans">
-          Lorem ipsum dolor sit amet consectetur. Lacus velit lorem risus
-          egestas volutpat ac. Ut at leo quam eget tempor tincidunt feugiat
-          aliquet. Eget egestas elit ut turpis tristique amet eget ut dictumst.
-          Tortor donec etiam egestas sed sit. Tortor a dolor mi risus et lorem
-          hac blandit. Viverra porta purus urna adipiscing porta platea
-          malesuada. Enim vitae vel gravida risus. Pellentesque condimentum
-          pellentesque sed diam. Dignissim feugiat in placerat tempor. Volutpat
-          sapien facilisis nunc eu purus sem neque. Scelerisque viverra
-          pellentesque enim netus. Lorem ipsum dolor sit amet consectetur. Lacus
-          velit lorem risus egestas volutpat ac. Ut at leo quam eget tempor
-          tincidunt feugiat aliquet. Eget egestas elit ut turpis tristique amet
-          eget ut dictumst. Tortor donec etiam egestas sed sit. Tortor a dolor
-          mi risus et lorem hac blandit. Viverra porta purus urna adipiscing
-          porta platea malesuada. Enim vitae vel gravida risus. Pellentesque
-          condimentum pellentesque sed diam. Dignissim feugiat in placerat
-          tempor. Volutpat sapien facilisis nunc eu purus sem neque. Scelerisque
-          viverra pellentesque enim netus.
+          {data?.description}
         </p>
       </div>
 
-      <div className="w-fit mx-auto my-6 pt-4 flex gap-4">
+      {/* <div className="w-fit mx-auto my-6 pt-4 flex gap-4">
         <Link to={"/seller-dashboard/edit-card-details"}>
           <button className="text-[#015289] w-[165px] bg-white px-2 border border-Primary rounded-lg py-1.5 cursor-pointer button-hover">
             Edit
@@ -72,7 +56,7 @@ const PropertyDetails = ({data}) => {
             Delete Listing
           </button>
         </Link>
-      </div>
+      </div> */}
     </div>
   );
 };

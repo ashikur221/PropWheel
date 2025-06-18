@@ -2,8 +2,9 @@
 import { useEffect, useState } from 'react';
 import { FaArrowCircleLeft, FaArrowCircleRight } from 'react-icons/fa';
 import { IoCloseCircleOutline } from "react-icons/io5";
+import { Skeleton } from '../ui/skeleton';
 
-const DetailsImageBanner = ({ data }) => {
+const DetailsImageBanner = ({ data, isLoading }) => {
 
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedImage, setSelectedImage] = useState('');
@@ -47,23 +48,38 @@ const DetailsImageBanner = ({ data }) => {
     return (
         <div className="flex flex-col md:flex-row gap-4">
             {/* Main Image Section */}
+
             <div className="w-full md:w-3/4 p-2">
-                <img
-                    src={data?.imageUrls[0]}
-                    alt="Semi-truck"
-                    className="w-full h-full object-cover rounded-lg shadow-lg"
-                />
+                {
+                    isLoading ?
+                        <Skeleton className="w-full h-full rounded-xl" />
+                        :
+                        <img
+                            src={data?.imageUrls[0]}
+                            alt="Semi-truck"
+                            className="w-full h-full object-cover rounded-lg shadow-lg"
+                        />
+                }
+
             </div>
+
+
 
             {/* Sub Images Section */}
             <div className="relative w-full md:w-1/4 p-2 flex flex-col gap-4">
                 {data?.imageUrls?.slice(0, 3)?.map((image, index) => (
                     <div key={index} className="flex-1">
-                        <img
-                            src={image}
-                            alt={image.alt}
-                            className="w-full h-full object-cover rounded-lg shadow-lg"
-                        />
+                        {
+                            isLoading ?
+                                <Skeleton className="w-full h-[30vh] rounded-lg" />
+                                :
+                                <img
+                                    src={image}
+                                    alt={image.alt}
+                                    className="w-full h-full object-cover rounded-lg shadow-lg"
+                                />
+                        }
+
                     </div>
                 ))}
 
@@ -112,7 +128,7 @@ const DetailsImageBanner = ({ data }) => {
                             onClick={showNextImage}
                             className="absolute right-4  bg-opacity-50 hover:bg-opacity-80 p-3 rounded-full z-40"
                         >
-                           <FaArrowCircleRight className='text-white text-2xl' />
+                            <FaArrowCircleRight className='text-white text-2xl' />
                         </button>
                     </div>
 

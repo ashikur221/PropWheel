@@ -268,9 +268,9 @@ const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters, refetchA
                       {card?.title}
                     </h2>
                     <div className="flex items-center gap-4 font-light">
-                      <div onClick={() => saveAddsFunction(card?._id, card?.isSaved)} className="flex items-center gap-0.5 cursor-pointer hover:border hover:border-Primary rounded-lg p-1 transform transition-all duration-300 ease-in-out">
+                      <div onClick={() => saveAddsFunction(card?._id, card?.isSaved)} className={`flex items-center gap-0.5 cursor-pointer  ${card?.isSaved ? "bg-Primary text-white" : "border-[#5A5C5F]"} hover:border-Primary rounded-lg p-2 transform transition-all duration-300 ease-in-out`}>
                         <Bookmark size={20} />
-                        <p>{card?.isSaved ? "Remove" : "Save"}</p>
+                        <p className="">{card?.isSaved ? "Remove" : "Save"}</p>
                       </div>
                       <div className="flex items-center gap-1.5">
                         <Camera size={20} />

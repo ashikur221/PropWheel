@@ -16,29 +16,13 @@ import { FaPhoneAlt } from 'react-icons/fa';
 import CommonBtn2 from '@/components/common/CommonBtn2';
 
 const AdsViewDetails = () => {
-    const [currentImageIndex, setCurrentImageIndex] = useState(0);
-    const [showFullSpecs, setShowFullSpecs] = useState(false);
+    
     const axiosSecure = useAxiosSecure();
     const navigate = useNavigate();
 
-    const images = [
-        details1,
-        details2,
-        details2,
-        details2
-    ];
-
-    const nextImage = () => {
-        setCurrentImageIndex((prev) => (prev + 1) % images.length);
-    };
-
-    const prevImage = () => {
-        setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
-    };
-
     const { id } = useParams();
 
-    const { data: adsData, refetch } = useQuery({
+    const { data: adsData, refetch, isLoading } = useQuery({
         queryKey: ['adsData', id],
         queryFn: async () => {
             const res = await axiosSecure.get(`/vehicle/${id}`);
@@ -46,7 +30,13 @@ const AdsViewDetails = () => {
         }
     })
 
-    console.log(adsData);
+    const {data: manageView}=useQuery({
+        queryKey: ['manageView', id],
+        queryFn: async () => {
+            const res = await axiosSecure.put(`/vehicle/view/${id}`);
+            return res?.data?.data;
+        }
+    })
 
     return (
         <div>
@@ -73,7 +63,7 @@ const AdsViewDetails = () => {
                                 <button className="py-[10px] px-20 bg-Primary rounded-lg text-[#FFF] text-[14px] font-medium cursor-pointer">
                                     Contact Seller
                                 </button>
-                               
+
 
                                 <CommonBtn2 title={'Email'} value={adsData?.dealerEmail} />
 
@@ -95,7 +85,7 @@ const AdsViewDetails = () => {
 
                                 {/* image gallery section  */}
                                 <div className="">
-                                    <DetailsImageBanner data={adsData} />
+                                    <DetailsImageBanner data={adsData} isLoading={isLoading} />
                                 </div>
 
                                 {/* key points  */}

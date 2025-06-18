@@ -4,6 +4,7 @@ import { FaSearch } from "react-icons/fa";
 import Button from "../common/Button";
 import { motion } from "framer-motion";
 import { useBannerData } from "@/hooks/useBannerdata";
+import DOMPurify from 'dompurify';
 import SkeletonBanner from "../contactComponents/SkeletonBanner";
 const Banner = () => {
   const { data: heroData, isLoading, isError, error } = useBannerData();
@@ -80,7 +81,9 @@ const Banner = () => {
             className="leading-custom mt-4 sm:mt-6 max-w-full sm:max-w-[970px] text-[16px] sm:text-[20px] lg:text-[24px]"
             level="title24"
           >
-            {sectionDescription}
+
+            <p dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(sectionDescription) }} />
+
           </MotionTitle>
 
           <motion.div
