@@ -44,15 +44,30 @@ const AuthProvider = ({ children }) => {
 
 
   // Login function
-  const login = useCallback((newToken) => {
+  const login = useCallback((userData) => {
+
+    console.log(userData);
+    const newToken = userData?.token;
+    const user = userData?.data;
+
+    const role = user?.isAdmin
+      ? "admin"
+      : user?.isSeller
+        ? "seller"
+        : user?.isBuyer
+          ? "buyer"
+          : null;
+
     setToken(newToken);
     setItem("token", newToken);
+    setItem('userRole', role);
   }, []);
 
   // Logout function
   const logout = useCallback(() => {
     setToken(null);
     removeItem("token");
+    removeItem("userRole");
     setProfile(null); // clear profile on logout
   }, []);
 

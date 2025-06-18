@@ -35,6 +35,7 @@ import ResetPassword from "@/pages/auth/ResetPassword";
 import Profile from "@/pages/Profile";
 import ChangePassword from "@/pages/auth/ChangePassword";
 import PageNotFound from "@/pages/PageNotFound";
+import SearchResultPage from "@/pages/searchResultPage/SearchResultPage";
 
 const router = createBrowserRouter([
   {
@@ -61,10 +62,10 @@ const router = createBrowserRouter([
         path: "/create-ads",
         element: <CreateAddPage />,
       },
-      {
-        path: "/buy",
-        element: <BuyPage />,
-      },
+      // {
+      //   path: "/buy",
+      //   element: <BuyPage />,
+      // },
       {
         path: "/buy-details/:id",
         element: <ProtectedRoutes allowedRoles={["buyer", "seller", "admin"]}><BuyDetailsPage /></ProtectedRoutes>,
@@ -81,9 +82,14 @@ const router = createBrowserRouter([
         path: "/manage-profile",
         element: <Profile />,
       },
+      {
+        path: "/search-result",
+        element: <SearchResultPage/>
+      }
     ],
   },
 
+  // buyer Dashboard 
   {
     path: "/buyer-dashboard",
     element: (
@@ -108,10 +114,7 @@ const router = createBrowserRouter([
         path: "buyer-messages",
         element: <BuyerMessages />,
       },
-      {
-        path: "ads-view-details",
-        element: <AdsViewDetails />,
-      },
+
       {
         path: "contact-seller",
         element: <ContactSeller />,
@@ -123,6 +126,7 @@ const router = createBrowserRouter([
     ],
   },
 
+  // seller Dashboard 
   {
     path: "/seller-dashboard",
     element: (
@@ -156,6 +160,13 @@ const router = createBrowserRouter([
         element: <BuyerSettings />,
       },
     ],
+  },
+
+  // individual pages 
+
+  {
+    path: "/ads-view-details/:id",
+    element: <AdsViewDetails />,
   },
   {
     path: "/signup-buyer",

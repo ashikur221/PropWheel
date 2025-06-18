@@ -4,10 +4,33 @@ import Title from "../common/Title";
 import Button from "../common/Button";
 import { FaSearch } from "react-icons/fa";
 import { CommonPageWrapper } from "../common/CommonPageWrapper";
+import useMakeData from "@/hooks/useMakeData";
+import useBrandData from "@/hooks/useBrandData";
+import { useForm } from "react-hook-form";
+import { useAuth } from "@/hooks/useAuth";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 const CategoryDetailsBanner = ({ mainData }) => {
   const { image, name } = mainData;
   const MotionTitle = motion(Title);
+  const { data: allMake } = useMakeData();
+  const { data: allBrand } = useBrandData();
+  const { register, handleSubmit } = useForm();
+  const { token } = useAuth();
+  const navigate = useNavigate();
+
+
+  const onSubmit = async (data) => {
+    if (!token) {
+      toast.error('Please login first');
+      navigate('/signin')
+    }
+    console.log("Submitted Data:", data);
+    navigate('/search-result', { state: data });
+
+  };
+
   return (
     <div
       className="h-[350px] min-h-screen flex justify-start items-center px-4 py-8 mb-22"
@@ -72,27 +95,40 @@ const CategoryDetailsBanner = ({ mainData }) => {
               animate={{ opacity: 1 }}
               className="w-full mt-6 sm:mt-8"
             >
-              <div className="bg-white rounded-12 shadow-sm p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 items-center gap-3 sm:gap-4">
+              <form
+                onSubmit={handleSubmit(onSubmit)}
+                className="bg-white rounded-12 shadow-sm p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 items-center gap-3 sm:gap-4">
+               
+                <select
+                  {...register("make")}
+                  className="flex-1  px-4 py-2 rounded-[8px] border border-gray-300 text-black text-sm md:text-base"
+                >
+                  <option value="">make</option>
+                  {allMake?.map((cat) => (
+                    <option key={cat?._id} value={cat?.name}>
+                      {cat?.name}
+                    </option>
+                  ))}
+                </select>
                 <input
                   type="text"
-                  placeholder="Make"
-                  className="flex-1 w-full sx:w-[175px] px-3 py-2 rounded-[8px] border border-gray-300 text-black"
-                />
-                <input
-                  type="text"
+                    {...register("price")}
                   placeholder="Price"
                   className="flex-1 w-full sx:w-[175px] px-3 py-2 rounded-[8px] border border-gray-300 text-black"
                 />
                 <input
                   type="text"
+                   {...register("location")}
                   placeholder="Location"
                   className="flex-1 w-full sx:w-[175px] px-3 py-2 rounded-[8px] border border-gray-300 text-black"
                 />
-                <Button className="bg-Primary text-white flex items-center justify-center gap-2 w-full sx:w-[125px] px-6 py-2.5 rounded-[8px] hover:bg-primary-dark transition-all whitespace-nowrap">
+                <Button
+                  type="submit"
+                  className="bg-Primary text-white flex items-center justify-center gap-2 w-full sx:w-[125px] px-6 py-2.5 rounded-[8px] hover:bg-primary-dark transition-all whitespace-nowrap">
                   <FaSearch size={14} />
                   Search
                 </Button>
-              </div>
+              </form>
             </motion.div>
           </div>
         </div>

@@ -7,53 +7,94 @@ import DetailsImageBanner from '@/components/buyerDashboard/DetailsImageBanner';
 import { CustomLocationIcon } from '@/lib/CustomIconPackages';
 import PropertyDetails from '@/components/buyerDashboard/PropertyDetails';
 import { Helmet } from 'react-helmet-async';
-import { ScrollRestoration } from 'react-router-dom';
+import { ScrollRestoration, useNavigate, useParams } from 'react-router-dom';
+import { CommonPageWrapper } from '@/components/common/CommonPageWrapper';
+import { useQuery } from '@tanstack/react-query';
+import useAxiosSecure from '@/hooks/useAxiosSecure';
+import { MdEmail } from 'react-icons/md';
+import { FaPhoneAlt } from 'react-icons/fa';
+import CommonBtn2 from '@/components/common/CommonBtn2';
 
 const AdsViewDetails = () => {
-    const [currentImageIndex, setCurrentImageIndex] = useState(0);
-    const [showFullSpecs, setShowFullSpecs] = useState(false);
+    
+    const axiosSecure = useAxiosSecure();
+    const navigate = useNavigate();
 
-    const images = [
-        details1,
-        details2,
-        details2,
-        details2
-    ];
+    const { id } = useParams();
 
-    const nextImage = () => {
-        setCurrentImageIndex((prev) => (prev + 1) % images.length);
-    };
+    const { data: adsData, refetch, isLoading } = useQuery({
+        queryKey: ['adsData', id],
+        queryFn: async () => {
+            const res = await axiosSecure.get(`/vehicle/${id}`);
+            return res?.data?.data;
+        }
+    })
 
-    const prevImage = () => {
-        setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
-    };
+    const {data: manageView}=useQuery({
+        queryKey: ['manageView', id],
+        queryFn: async () => {
+            const res = await axiosSecure.put(`/vehicle/view/${id}`);
+            return res?.data?.data;
+        }
+    })
+
     return (
         <div>
-            <ScrollRestoration/>
+            <ScrollRestoration />
             <Helmet>
                 <title>FusionTech | Ads View Details</title>
             </Helmet>
-            <h2 className="text-[24px] font-medium text-Dark my-2">
-                John's Trailer Deals
-            </h2>
-
-            <div className="bg-white rounded-lg p-6">
-                <Title level="title48">2025 VIKING Drop Deck Widener</Title>
-                <p className="text-Grey my-5">Drop Deck-New</p>
+            <CommonPageWrapper>
 
                 <div className="">
-                    <div className=" gap-6 lg:gap-8">
-
-                        {/* image gallery section  */}
+                    <div className='flex flex-col xmd:flex-row gap-3 justify-between items-center'>
                         <div className="">
-                            <DetailsImageBanner />
+                            <button
+                                onClick={() => navigate(-1)}
+                                className="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded"
+                            >
+                                ⬅️ Go Back
+                            </button>
                         </div>
 
-                        {/* key points  */}
-                        <PropertyDetails />
+                        <div className="">
+                            <p className="text-sm text-center text-gray-600 my-2">Contact with seller</p>
+                            <div className="flex flex-col md:flex-row gap-3">
+                                <button className="py-[10px] px-20 bg-Primary rounded-lg text-[#FFF] text-[14px] font-medium cursor-pointer">
+                                    Contact Seller
+                                </button>
+
+
+                                <CommonBtn2 title={'Email'} value={adsData?.dealerEmail} />
+
+                                <CommonBtn2 title={'Phone'} value={adsData?.dealerPhone} />
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 className="text-[24px] font-medium text-Dark my-2">
+                        {adsData?.dealerName} {adsData?.category?.name} Deals
+                    </h2>
+
+                    <div className="bg-white rounded-lg p-6">
+                        <Title level="title48">{adsData?.title}</Title>
+                        <p className="text-Grey my-5">{adsData?.stockType}</p>
+
+                        <div className="">
+                            <div className=" gap-6 lg:gap-8">
+
+                                {/* image gallery section  */}
+                                <div className="">
+                                    <DetailsImageBanner data={adsData} isLoading={isLoading} />
+                                </div>
+
+                                {/* key points  */}
+                                <PropertyDetails data={adsData} />
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </CommonPageWrapper>
 
 
         </div>
