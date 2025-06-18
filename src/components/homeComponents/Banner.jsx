@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import Title from "../common/Title";
 import { FaSearch } from "react-icons/fa";
 import Button from "../common/Button";
@@ -6,19 +6,53 @@ import { motion } from "framer-motion";
 import { useBannerData } from "@/hooks/useBannerdata";
 import DOMPurify from 'dompurify';
 import SkeletonBanner from "../contactComponents/SkeletonBanner";
+import { useNavigate } from "react-router-dom";
+import { useForm } from "react-hook-form";
+import useCategorydata from "@/hooks/useCategorydata";
+import useSubCategory from "@/hooks/useSubCategory";
+import useMakeData from "@/hooks/useMakeData";
+import useBrandData from "@/hooks/useBrandData";
+import { useAuth } from "@/hooks/useAuth";
+import toast from "react-hot-toast";
+import useAxiosSecure from "@/hooks/useAxiosSecure";
 const Banner = () => {
   const { data: heroData, isLoading, isError, error } = useBannerData();
-  if (isLoading) {
-    return <SkeletonBanner />;
-  }
+  const navigate = useNavigate();
+  const { register, handleSubmit } = useForm();
+  const { data: allCategory } = useCategorydata();
+  const { data: allSubCategory } = useSubCategory();
+  const { data: allMake } = useMakeData();
+  const { data: allBrand } = useBrandData();
+  const axiosSecure = useAxiosSecure();
+  const { token } = useAuth();
+  
 
-  if (isError) {
-    return (
-      <div className="text-center py-10 text-red-500">
-        Error: {error.message}
-      </div>
-    );
-  }
+  const onSubmit = async (data) => {
+    if (!token) {
+      toast.error('Please login first');
+      navigate('/signin')
+    }
+    console.log("Submitted Data:", data);
+    navigate('/search-result', { state: data });
+    // try {
+    //   const params = {
+    //     page: currentPage,
+    //     limit: 3,
+    //     ...data
+    //   }
+    //   const res = await axiosSecure.get(`/vehicle`, { params });
+    //   if (res) {
+    //     console.log(res?.data?.data);
+    //     navigate('/search-result', { state: res?.data?.data });
+
+    //   }
+    // } catch (error) {
+    //   console.log(error?.data?.response?.message);
+    // }
+  };
+
+
+
 
   const {
     sectionTitle,
@@ -32,6 +66,19 @@ const Banner = () => {
   } = heroData || {};
 
   const MotionTitle = motion(Title);
+  if (isLoading) {
+    return <SkeletonBanner />;
+  }
+
+  if (isError) {
+    return (
+      <div className="text-center py-10 text-red-500">
+        Error: {error.message}
+      </div>
+    );
+  }
+
+
   return (
     <section className="relative w-full section-padding-x min-h-screen md:h-screen overflow-hidden">
       {/* Video Background */}
@@ -86,7 +133,8 @@ const Banner = () => {
 
           </MotionTitle>
 
-          <motion.div
+          <motion.form
+            onSubmit={handleSubmit(onSubmit)}
             initial={{ y: 100, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{
@@ -101,32 +149,65 @@ const Banner = () => {
             className="w-full mt-6 sm:mt-8"
           >
             <div className="bg-white rounded-12 shadow-sm p-4 flex flex-col lg:flex-row flex-wrap items-stretch gap-3 sm:gap-4">
-              <input
-                type="text"
-                placeholder={category}
+
+              <select
+                {...register("categoryId")}
                 className="flex-1 min-w-[230px] px-4 py-2 rounded-[8px] border border-gray-300 text-black text-sm md:text-base"
-              />
-              <input
-                type="text"
-                placeholder={subcategory}
+              >
+                <option value="">{category}</option>
+                {allCategory?.categories?.map((cat) => (
+                  <option key={cat?._id} value={cat?._id}>
+                    {cat?.name}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                {...register("subCategory")}
                 className="flex-1 min-w-[230px] px-4 py-2 rounded-[8px] border border-gray-300 text-black text-sm md:text-base"
-              />
-              <input
-                type="text"
-                placeholder={make}
+              >
+                <option value="">{subcategory}</option>
+                {allSubCategory?.map((cat) => (
+                  <option key={cat?._id} value={cat?.name}>
+                    {cat?.name}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                {...register("make")}
                 className="flex-1 min-w-[230px] px-4 py-2 rounded-[8px] border border-gray-300 text-black text-sm md:text-base"
-              />
-              <input
-                type="text"
-                placeholder={keyword}
+              >
+                <option value="">{make}</option>
+                {allMake?.map((cat) => (
+                  <option key={cat?._id} value={cat?.name}>
+                    {cat?.name}
+                  </option>
+                ))}
+              </select>
+
+
+              <select
+                {...register("brand")}
                 className="flex-1 min-w-[230px] px-4 py-2 rounded-[8px] border border-gray-300 text-black text-sm md:text-base"
-              />
-              <Button className="bg-Primary text-white flex items-center justify-center gap-2 px-6 py-2.5 rounded-[8px] hover:bg-primary-dark transition-all whitespace-nowrap w-full sm:w-auto text-sm md:text-base">
+              >
+                <option value="">{keyword}</option>
+                {allBrand?.map((cat) => (
+                  <option key={cat?._id} value={cat?.title}>
+                    {cat?.title}
+                  </option>
+                ))}
+              </select>
+
+              <Button
+                type="submit"
+                className="bg-Primary text-white flex items-center justify-center gap-2 px-6 py-2.5 rounded-[8px] hover:bg-primary-dark transition-all whitespace-nowrap w-full sm:w-auto text-sm md:text-base"
+              >
                 <FaSearch size={14} />
                 {buttonText}
               </Button>
             </div>
-          </motion.div>
+          </motion.form>
         </div>
       </div>
     </section>

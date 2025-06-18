@@ -35,6 +35,7 @@ import ResetPassword from "@/pages/auth/ResetPassword";
 import Profile from "@/pages/Profile";
 import ChangePassword from "@/pages/auth/ChangePassword";
 import PageNotFound from "@/pages/PageNotFound";
+import SearchResultPage from "@/pages/searchResultPage/SearchResultPage";
 
 const router = createBrowserRouter([
   {
@@ -61,10 +62,10 @@ const router = createBrowserRouter([
         path: "/create-ads",
         element: <CreateAddPage />,
       },
-      {
-        path: "/buy",
-        element: <BuyPage />,
-      },
+      // {
+      //   path: "/buy",
+      //   element: <BuyPage />,
+      // },
       {
         path: "/buy-details/:id",
         element: <ProtectedRoutes allowedRoles={["buyer", "seller", "admin"]}><BuyDetailsPage /></ProtectedRoutes>,
@@ -81,6 +82,10 @@ const router = createBrowserRouter([
         path: "/manage-profile",
         element: <Profile />,
       },
+      {
+        path: "/search-result",
+        element: <SearchResultPage/>
+      }
     ],
   },
 
