@@ -6,27 +6,31 @@ import { motion } from "framer-motion";
 import { useAuth } from "@/hooks/useAuth";
 import { CustomBookMarkIcon } from "@/lib/CustomIconPackages";
 import { Link } from "react-router-dom";
+import useAxiosSecure from "@/hooks/useAxiosSecure";
 
-const SingleCard = ({ reusableCards }) => {
+const SingleCard = ({ data, removeAddsFunction }) => {
+
+
+
   return (
     <div className="bg-[#F4F2F2] rounded-lg mb-6 relative overflow-hidden">
       <img
         className="w-full hover:scale-105 transform transition-all duration-300 ease-in-out "
-        src={reusableCards.image}
+        src={data?.imageUrls[0]}
         alt="image"
       />
 
       <div className="px-4 sm:px-6 md:px-8 pt-8 pb-3">
         <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-4 sm:gap-8">
           <h2 className="text-[#191919] text-lg font-medium text-center sm:text-left">
-            {reusableCards.title}
+            {data?.title}
           </h2>
           <div className="flex items-center gap-4 font-light">
-            <p className="font-bold">$99,000*</p>
+            <p className="font-bold">${data?.price}</p>
           </div>
         </div>
         <p className="py-4 text-[#5A5C5F] font-light text-center sm:text-left">
-          {reusableCards.type}
+          {data?.bodyType}
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-between gap-5 my-4">
           <div className="flex gap-5">
@@ -35,15 +39,15 @@ const SingleCard = ({ reusableCards }) => {
                 Contact Seller
               </button>
             </Link>
-            <Link to={"/buyer-dashboard/ads-view-details"}>
+            <Link to={`/ads-view-details/${data?._id}`}>
               <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg border border-Primary [#191919] font-medium cursor-pointer">
                 View Details
               </button>
             </Link>
           </div>
-          <div className="flex items-center gap-1">
+          <div onClick={() => removeAddsFunction(data?._id)} className="flex border py-2 px-2 rounded-lg border-Primary items-center gap-1 cursor-pointer">
             <CustomBookMarkIcon />
-            save
+            Remove
           </div>
         </div>
       </div>
@@ -51,8 +55,9 @@ const SingleCard = ({ reusableCards }) => {
   );
 };
 
-const BuyerAdsCard = () => {
+const BuyerAdsCard = ({ SavedAds, removeAddsFunction }) => {
   const { reusableCards } = useAuth();
+  console.log('BuyerAds Card', SavedAds);
   return (
     <motion.div
       variants={SlideUp(0.2)}
@@ -62,11 +67,9 @@ const BuyerAdsCard = () => {
     >
       <h1 className="text-[24px] text-Dark font-medium my-3 pb-4">My Ads</h1>
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 mt-4">
-        {Array(6)
-          .fill(null)
-          .map((_, index) => (
-            <SingleCard key={index} reusableCards={reusableCards} />
-          ))}
+        {SavedAds?.data?.map((item, index) => (
+          <SingleCard key={index} data={item?.vehicle} removeAddsFunction={removeAddsFunction} />
+        ))}
       </div>
       <div className="flex justify-center items-center gap-5 my-6">
         <div className="bg-Primary p-3.5 rounded-xl cursor-pointer">

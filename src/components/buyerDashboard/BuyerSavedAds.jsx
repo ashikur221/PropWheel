@@ -13,7 +13,7 @@ import useAxiosSecure from "@/hooks/useAxiosSecure";
 
 const SavedAdsCard = ({ data, refetch }) => {
   const axiosSecure = useAxiosSecure();
-  console.log(data)
+  // console.log(data)
  
 
 
