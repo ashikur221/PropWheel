@@ -1,16 +1,30 @@
-import React from "react";
+import React, { use } from "react";
 import Title from "../common/Title";
 import { Bookmark, Camera } from "lucide-react";
 import buycard from "../../assets/images/buycard.png";
+import { useQuery } from "@tanstack/react-query";
+import useAxiosSecure from "@/hooks/useAxiosSecure";
 
-const CategoryFeature = ({ data }) => {
+const CategoryFeature = () => {
+
+
+  const axiosSecure = useAxiosSecure();
+
+  const { data: featuredAds } = useQuery({
+    queryKey: ["featuredAds"],
+    queryFn: async () => {
+      const res = await axiosSecure.get('/vehicle/featured');
+      return res?.data?.data;
+    }
+  })
+  console.log(featuredAds);
   return (
     <div>
       <Title
         level="title48"
         className="text-center text-[#191919] text-[32px] md:text-[48px]"
       >
-        Featured <span>{data.name}</span>
+        Featured Ads
       </Title>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
         {Array(3)
