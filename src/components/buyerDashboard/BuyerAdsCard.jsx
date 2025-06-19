@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { CustomBookMarkIcon } from "@/lib/CustomIconPackages";
 import { Link } from "react-router-dom";
 import useAxiosSecure from "@/hooks/useAxiosSecure";
+import Pagination from "../common/Pagination";
 
 const SingleCard = ({ data, removeAddsFunction }) => {
 
@@ -45,7 +46,7 @@ const SingleCard = ({ data, removeAddsFunction }) => {
               </button>
             </Link>
           </div>
-          <div onClick={() => removeAddsFunction(data?._id)} className="flex border py-2 px-2 rounded-lg border-Primary items-center gap-1 cursor-pointer">
+          <div onClick={() => removeAddsFunction(data?._id)} className="flex  py-2 px-2 rounded-lg  items-center gap-1 cursor-pointer">
             <CustomBookMarkIcon />
             Remove
           </div>
@@ -71,14 +72,10 @@ const BuyerAdsCard = ({ SavedAds, removeAddsFunction }) => {
           <SingleCard key={index} data={item?.vehicle} removeAddsFunction={removeAddsFunction} />
         ))}
       </div>
-      <div className="flex justify-center items-center gap-5 my-6">
-        <div className="bg-Primary p-3.5 rounded-xl cursor-pointer">
-          <ArrowLeft className="text-[#FFF]" />
-        </div>
-        <div className="border border-Primary p-3 rounded-xl cursor-pointer">
-          <ArrowRight className="text-Primary" />
-        </div>
-      </div>
+      <Pagination
+        pagination={SavedAds?.pagination}
+        // onPageChange={onPageChange}
+      />
     </motion.div>
   );
 };
