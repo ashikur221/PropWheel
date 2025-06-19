@@ -1,7 +1,17 @@
 // EditProfileForm.jsx
+import { useAuth } from "@/hooks/useAuth";
+import useAxiosSecure from "@/hooks/useAxiosSecure";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import toast from "react-hot-toast";
 
-export default function EditProfileForm({ setEditMode }) {
+export default function EditProfileForm({ setEditMode, refetch, profile }) {
+    const [avatarFile, setAvatarFile] = useState(null);
+    const [isEditing, setIsEditing] = useState(true);
+    const fileInputRef = useRef(null);
+    const [preview, setPreview] = useState(profile?.avatar || '');
+
+    const axiosSecure = useAxiosSecure();
     const {
         register,
         handleSubmit,
@@ -9,17 +19,53 @@ export default function EditProfileForm({ setEditMode }) {
         formState: { errors },
     } = useForm({
         defaultValues: {
-            name: "John Doe",
-            address: "78582 East Road",
-            email: "john@example.com",
-            phone: "+91XXXXXXXXXX",
+            fullName: profile?.fullName,
+            address: profile?.address,
+            phone: profile?.phone,
         },
     });
 
-    const onSubmit = (data) => {
+    const onSubmit = async (data) => {
+        const toastId = toast.loading("Updating...");
         console.log("Updated profile data:", data);
-        // Handle update logic here
+        const payload = {
+            fullName: data.fullName,
+            address: data.address,
+            phone: data.phone,
+            image: avatarFile
+        }
+
+        console.log(payload);
+        try {
+            const res = await axiosSecure.put('/profile', payload)
+            if (res) {
+                toast.success(res?.data?.message, { id: toastId });
+                refetch();
+            }
+        } catch (error) {
+            console.log(error)
+            toast.error(error?.response?.data?.message, { id: toastId });
+        }
+
         setEditMode(false);
+    };
+
+    const triggerFileSelect = () => {
+        if (isEditing && fileInputRef.current) {
+            fileInputRef.current.click();
+        }
+    };
+
+    const handleAvatarChange = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            setAvatarFile(file);
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setPreview(reader.result);
+            };
+            reader.readAsDataURL(file);
+        }
     };
 
     return (
@@ -27,11 +73,42 @@ export default function EditProfileForm({ setEditMode }) {
             onSubmit={handleSubmit(onSubmit)}
             className="grid grid-cols-1 sm:grid-cols-2 gap-6"
         >
+            <div className="flex items-center gap-4 mb-6">
+                <div
+                    className={`w-20 h-20 rounded-full bg-gray-100 overflow-hidden cursor-pointer border-2 ${isEditing ? "hover:border-blue-500" : ""}`}
+                    onClick={triggerFileSelect}
+                >
+                    {preview ? (
+                        <img
+                            src={preview}
+                            alt="avatar preview"
+                            className="w-full h-full object-cover"
+                        />
+                    ) : (
+                        <div className="flex items-center justify-center w-full h-full text-xl font-semibold text-gray-600">
+                            {profile.fullName?.[0] || 'U'}
+                        </div>
+                    )}
+                    <input
+                        type="file"
+                        ref={fileInputRef}
+                        onChange={handleAvatarChange}
+                        accept="image/*"
+                        className="hidden"
+                        disabled={!isEditing}
+                    />
+                </div>
+
+                <div>
+                    <h2 className="text-xl font-semibold">{profile.fullName || 'User'}</h2>
+                    <p className="text-gray-500">{profile.email || ''}</p>
+                </div>
+            </div>
             <div>
-                <label className="block text-sm font-medium mb-1">Name</label>
+                <label className="block text-sm font-medium mb-1">Full Name</label>
                 <input
                     type="text"
-                    {...register("name", { required: "Name is required" })}
+                    {...register("fullName", { required: "Name is required" })}
                     className="w-full border rounded px-3 py-2"
                 />
                 {errors.name && (
@@ -51,7 +128,7 @@ export default function EditProfileForm({ setEditMode }) {
                 )}
             </div>
 
-            <div>
+            {/* <div>
                 <label className="block text-sm font-medium mb-1">Email</label>
                 <input
                     type="email"
@@ -67,7 +144,7 @@ export default function EditProfileForm({ setEditMode }) {
                 {errors.email && (
                     <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
                 )}
-            </div>
+            </div> */}
 
             <div>
                 <label className="block text-sm font-medium mb-1">Phone Number</label>
@@ -75,7 +152,7 @@ export default function EditProfileForm({ setEditMode }) {
                     type="text"
                     {...register("phone", {
                         required: "Phone number is required",
-                        
+
                     })}
                     className="w-full border rounded px-3 py-2"
                 />

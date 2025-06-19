@@ -17,9 +17,11 @@ const Sidebar = ({ sidebar, setIsSidebarOpen }) => {
         {/* Logo */}
         <div className="flex justify-center">
           {/* <img src={Logo} alt="Safe" className="h-12 object-contain" /> */}
-          <Title className="text-Primary text-[32px] lg:text-[48px] font-semibold">
-            Logo Here
-          </Title>
+          <Link to={'/'}>
+            <Title className="text-Primary text-[32px] lg:text-[48px] font-semibold">
+              Logo Here
+            </Title>
+          </Link>
         </div>
 
         <div className="flex flex-col gap-5">
@@ -43,11 +45,10 @@ const Sidebar = ({ sidebar, setIsSidebarOpen }) => {
                   onClick={() => setIsSidebarOpen(false)}
                   key={item.id}
                   to={item.path}
-                  className={`flex font-opensans items-center gap-3 px-4 py-2 my-2 rounded-md font-medium transition-all ${
-                    active
+                  className={`flex font-opensans items-center gap-3 px-4 py-2 my-2 rounded-md font-medium transition-all ${active
                       ? "bg-[#f2faff] text-black"
                       : "text-gray-700 hover:bg-gray-100"
-                  }`}
+                    }`}
                 >
                   {item.icon(active)}
                   {item.text}

@@ -16,7 +16,7 @@ import { FaPhoneAlt } from 'react-icons/fa';
 import CommonBtn2 from '@/components/common/CommonBtn2';
 
 const AdsViewDetails = () => {
-    
+
     const axiosSecure = useAxiosSecure();
     const navigate = useNavigate();
 
@@ -30,7 +30,7 @@ const AdsViewDetails = () => {
         }
     })
 
-    const {data: manageView}=useQuery({
+    const { data: manageView } = useQuery({
         queryKey: ['manageView', id],
         queryFn: async () => {
             const res = await axiosSecure.put(`/vehicle/view/${id}`);
@@ -64,8 +64,18 @@ const AdsViewDetails = () => {
                                     Contact Seller
                                 </button>
 
+                                {/* <button  className="py-[10px] px-20  rounded-lg border border-Primary text-Primary  font-medium cursor-pointer">
+                                   Email
+                                </button> */}
+                                <a
+                                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${adsData?.dealerEmail}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="py-[10px] px-20 rounded-lg border border-Primary text-Primary font-medium cursor-pointer inline-block text-center"
+                                >
+                                    Email
+                                </a>
 
-                                <CommonBtn2 title={'Email'} value={adsData?.dealerEmail} />
 
                                 <CommonBtn2 title={'Phone'} value={adsData?.dealerPhone} />
                             </div>

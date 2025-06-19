@@ -23,7 +23,7 @@ const CategoryDetails = () => {
       <CommonPageWrapper>
         <PopularCategoryCard data={data} />
         <WhyChooseUs />
-        <CategoryFeature data={data} />
+        <CategoryFeature />
 
         <CategoryWorks />
       </CommonPageWrapper>

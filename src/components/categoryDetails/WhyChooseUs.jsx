@@ -35,8 +35,8 @@ const data = [
 const WhyChooseUs = () => {
   const MotionTitle = motion(Title);
   return (
-    <div className=" flex gap-20 w-full">
-      <div className="w-[40%]">
+    <div className=" flex flex-col xmd:flex-row gap-20 w-full">
+      <div className="xmd:w-[40%]">
         <MotionTitle
           initial={{ x: -100, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
@@ -71,9 +71,9 @@ const WhyChooseUs = () => {
           few easy steps to get started and you're on your way.
         </MotionTitle>
       </div>
-      <div className="w-[60%] grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div className="xmd:w-[60%] grid grid-cols-1 md:grid-cols-2 gap-10">
         {data.map((item, index) => (
-          <div key={index} className="flex gap-5">
+          <div key={index} className="flex flex-col xmd:flex-row gap-5">
             <motion.p
               initial={{ x: -100, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
