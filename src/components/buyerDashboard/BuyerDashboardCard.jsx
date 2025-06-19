@@ -1,28 +1,33 @@
+import { useBuyerCount } from "@/hooks/useBuyerHooks";
 import { imageProvider } from "@/imageProvider/ImageProvider";
 import React from "react";
 
-const cardData = [
-  {
-    img: imageProvider.bookmark,
-    bg: "#F3FFDC",
-    value: 5,
-    label: "Saved Ads",
-  },
-  {
-    img: imageProvider.mail,
-    bg: "#FFEAE8",
-    value: 5,
-    label: "Unread Messages",
-  },
-  {
-    img: imageProvider.view,
-    bg: "#E2F4FF",
-    value: 5,
-    label: "Ads Viewed This Week",
-  },
-];
+
 
 const BuyerDashboardCard = () => {
+  const { data: countData } = useBuyerCount();
+
+  const cardData = [
+    {
+      img: imageProvider.bookmark,
+      bg: "#F3FFDC",
+      value: countData?.savedAds,
+      label: "Saved Ads",
+    },
+    {
+      img: imageProvider.mail,
+      bg: "#FFEAE8",
+      value: countData?.unreadMessages,
+      label: "Unread Messages",
+    },
+    // {
+    //   img: imageProvider.view,
+    //   bg: "#E2F4FF",
+    //   value: 5,
+    //   label: "Ads Viewed This Week",
+    // },
+  ];
+
   return (
     <div className="my-8 grid grid-cols-1 sm:grid-cols-2 xlg:grid-cols-5 gap-4 md:gap-5 justify-center">
       {cardData.map((card, index) => (
