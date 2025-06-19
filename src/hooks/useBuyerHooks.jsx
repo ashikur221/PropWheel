@@ -25,9 +25,25 @@ export const useSaveAds = () => {
             const { data } = await axiosSecure.get("/save");
             if (data) {
                 return data?.data;
-            }else{
+            } else {
                 throw new Error(data?.message || "Failed to fetch save ads");
             }
         },
     });
 };
+
+export const useRecommendationAds = () => {
+    const axiosSecure = useAxiosSecure();
+    return useQuery({
+        queryKey: ["recommendationAds"],
+        queryFn: async () => {
+            const { data } = await axiosSecure.get('/buyer/recommend');
+            if (data) {
+                return data?.data;
+            } else {
+                throw new Error(data?.message || "Failed to fetch recommendation ads");
+            }
+        }
+    })
+}
+

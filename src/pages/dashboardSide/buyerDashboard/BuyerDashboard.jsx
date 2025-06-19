@@ -23,7 +23,7 @@ const BuyerDashboard = () => {
             <BuyerRecomendation />
           </div>
           <div className="xl:w-1/3">
-            <RecentMessage />
+            {/* <RecentMessage /> */}
           </div>
         </div>
       </div>

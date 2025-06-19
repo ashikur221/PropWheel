@@ -10,11 +10,10 @@ import SkeletonCard from "../contactComponents/SkeletonCard";
 import { Skeleton } from "../ui/skeleton";
 import toast from "react-hot-toast";
 import useAxiosSecure from "@/hooks/useAxiosSecure";
+import { confirmToast } from "@/utils/confirmToast";
+import Swal from "sweetalert2";
 
-const SavedAdsCard = ({ data, refetch }) => {
-  const axiosSecure = useAxiosSecure();
-  // console.log(data)
- 
+const SavedAdsCard = ({ data, removeAddsFunction }) => {
 
 
   return (
@@ -50,10 +49,10 @@ const SavedAdsCard = ({ data, refetch }) => {
               </button>
             </Link>
           </div>
-          {/* <div  className="flex items-center gap-1">
+          <div onClick={() => removeAddsFunction(data?._id)} className="flex items-center gap-1 cursor-pointer">
             <CustomBookMarkIcon />
-            {data?.isSaved ? "Remove" : "Save"}
-          </div> */}
+            Remove
+          </div>
         </div>
       </div>
     </div>
@@ -63,6 +62,48 @@ const SavedAdsCard = ({ data, refetch }) => {
 const BuyerSavedAds = () => {
   const { data: savedAds, isLoading, refetch } = useSaveAds();
   // console.log("saved ads", savedAds);
+  const axiosSecure = useAxiosSecure();
+  const removeAddsFunction = async (id) => {
+    // const toastId = toast.loading("Removing...");
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, remove it!"
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        try {
+          const res = await axiosSecure.delete(`/save/${id}`);
+          if (res) {
+            // toast.success(res?.data?.message, { id: toastId });
+            Swal.fire({
+              title: "Removed!",
+              text: res?.data?.message,
+              icon: "success"
+            });
+            refetch();
+          }
+        } catch (error) {
+          console.log(error)
+          // toast.error(error?.response?.data?.message, { id: toastId });
+           Swal.fire({
+              title: "Removed!",
+              text: error?.response?.data?.message,
+              icon: "success"
+            });
+        }
+      }
+    });
+
+  }
+
+
+
+
+
   return (
     <div>
       <div className="w-full  bg-[#FFFFFF] p-5 rounded-lg">
@@ -91,7 +132,7 @@ const BuyerSavedAds = () => {
               <>
                 {
                   savedAds?.data?.slice(0, 3)?.map((cardData, index) => (
-                    <SavedAdsCard refetch={refetch} key={index} data={cardData?.vehicle} />
+                    <SavedAdsCard removeAddsFunction={removeAddsFunction} key={index} data={cardData?.vehicle} />
                   ))
                 }
               </>

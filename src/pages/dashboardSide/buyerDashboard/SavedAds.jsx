@@ -6,6 +6,7 @@ import { SlideRight } from "@/animation/animate";
 import { useSaveAds } from '@/hooks/useBuyerHooks';
 import useAxiosSecure from '@/hooks/useAxiosSecure';
 import toast from 'react-hot-toast';
+import Swal from 'sweetalert2';
 
 const SavedAds = () => {
     const [isAds, setIsAds] = useState(false);
@@ -13,17 +14,38 @@ const SavedAds = () => {
     const axiosSecure = useAxiosSecure();
     // console.log('saved ads', savedAds);
     const removeAddsFunction = async (id) => {
-        const toastId = toast.loading("Removing...");
-        try {
-            const res = await axiosSecure.delete(`/save/${id}`);
-            if (res) {
-                toast.success(res?.data?.message, { id: toastId });
-                refetch();
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, remove it!"
+        }).then(async (result) => {
+            if (result.isConfirmed) {
+                try {
+                    const res = await axiosSecure.delete(`/save/${id}`);
+                    if (res) {
+                        // toast.success(res?.data?.message, { id: toastId });
+                        Swal.fire({
+                            title: "Removed!",
+                            text: res?.data?.message,
+                            icon: "success"
+                        });
+                        refetch();
+                    }
+                } catch (error) {
+                    // console.log(error)
+                    Swal.fire({
+                        title: "Removed!",
+                        text: error?.response?.data?.message,
+                        icon: "success"
+                    });
+                }
             }
-        } catch (error) {
-            console.log(error)
-            toast.error(error?.response?.data?.message, { id: toastId });
-        }
+        });
+
     }
 
     return (
@@ -44,10 +66,10 @@ const SavedAds = () => {
                             🛻 Start browsing to find your next ride. When you see something
                             you like, just tap 'Save Ad'!
                         </p>
-                        <Link to={'/'}>
+                        <Link to={'/buyer-dashboard/browse-listing'}>
                             <button
                                 className="bg-Primary text-[#FFF] px-[16px] py-[10px] rounded-lg button-hover">
-                                Browse Now
+                                Browse Listing
                             </button>
                         </Link>
                     </div>
