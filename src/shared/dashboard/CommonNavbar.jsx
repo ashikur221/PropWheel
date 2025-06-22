@@ -13,7 +13,7 @@ const CommonNavbar = () => {
                 <Title level="title24 ">Dashboard</Title>
             </div>
 
-            <div className=" flex items-center gap-4">
+            {/* <div className=" flex items-center gap-4">
                 <Link
                     to={`#`}
                     className=" p-3 flex cursor-pointer justify-center items-center rounded-[12px] border-[1px] bg-white border-[#E5E5E5]"
@@ -32,7 +32,7 @@ const CommonNavbar = () => {
                         className=" w-fit h-full object-cover rounded-full"
                     />
                 </div>
-            </div>
+            </div> */}
         </div>
     );
 };

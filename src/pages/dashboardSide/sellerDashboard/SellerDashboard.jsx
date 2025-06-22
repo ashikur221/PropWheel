@@ -1,9 +1,14 @@
 import SellerDashboardCard from "@/components/sellerDashboard/SellerDashboardCard";
 import SellerManageAds from "@/components/sellerDashboard/SellerManageAds";
+import { useSellerCount, useSellerVehicles } from "@/hooks/useSellerHooks";
 import React from "react";
-import { ScrollRestoration } from "react-router-dom";
+import { Link, ScrollRestoration } from "react-router-dom";
 
 const SellerDashboard = () => {
+
+  const { data: sellerCount } = useSellerCount();
+  const { data: sellerVehicles } = useSellerVehicles();
+
   return (
     <div className="w-full p-2 lg:p-5">
       <ScrollRestoration />
@@ -16,12 +21,14 @@ const SellerDashboard = () => {
             Manage your listings, check messages, and track your ad performance.
           </p>
         </div>
-        <button className="px-[16px] py-[10px] rounded-lg bg-Primary text-[#FFF] text-[15px] font-medium button-hover">
-          + Post new ads
-        </button>
+        <Link to={'create-ads'}>
+          <button className="px-[16px] py-[10px] rounded-lg bg-Primary text-[#FFF] text-[15px] font-medium button-hover">
+            + Post new ads
+          </button>
+        </Link>
       </div>
-      <SellerDashboardCard />
-      <SellerManageAds />
+      <SellerDashboardCard data={sellerCount} />
+      <SellerManageAds data={sellerVehicles} />
     </div>
   );
 };

@@ -19,17 +19,7 @@ export default function AvatarPopover() {
 
   const role = getItem("userRole");
   const axiosSecure = useAxiosSecure();
-
-  /*************  ✨ Windsurf Command ⭐  *************/
-  /**
-   * Handles the logout process by removing the token from local storage,
-   * creating a loading toast, and attempting to log in again using axios.
-   * If successful, it sets the new token, displays a success message,
-   * and navigates to the home page. If an error occurs, it logs the error
-   * and displays an error message in a toast.
-   */
-
-  /*******  7391f38c-e5fe-4dd8-826b-c7225f3e2b6a  *******/
+  
   const handleLogout = async () => {
     const toastId = toast.loading("Signing out...");
 
@@ -82,7 +72,16 @@ export default function AvatarPopover() {
               </Button>
             </Link>
           )}
-          
+
+          {["admin"].includes(role) && (
+            ["buyer", "seller"]?.map(item => <Link to={`/${item}-dashboard`}>
+              <Button variant="ghost" className="w-full justify-start text-sm">
+                <MdOutlineSpaceDashboard className="mr-2 h-4 w-4" />
+                {item.charAt(0).toUpperCase() + item.slice(1)} Dashboard
+              </Button>
+            </Link>)
+          )}
+
 
           <Link to={`/buyer-dashboard/${role}-settings`}>
             <Button variant="ghost" className="w-full justify-start text-sm">

@@ -27,66 +27,83 @@ const messages = [
   },
 ];
 
-const SellerManageAds = () => {
+const SellerManageAds = ({ data }) => {
   const { reusableCards } = useContext(AuthContext);
+  // console.log('seller ads', data);
   return (
     <div className="flex flex-col xl:flex-row gap-5">
-      <div className="w-full xl:w-2/3 bg-[#FFFFFF] p-5 rounded-lg">
-        <h2 className="text-[20px] font-medium text-Dark my-2">
-          Manage My Ads
-        </h2>
+      <div className="w-full  bg-[#FFFFFF] p-5 rounded-lg">
+        <div className="flex justify-between">
+          <h2 className="text-[20px] font-medium text-Dark my-2">
+            Manage My Ads
+          </h2>
+          <Link to={"/seller-dashboard/my-ads"}>
+            <button className="bg-[#015289] w-fit text-sm text-white px-4 py-3 cursor-pointer rounded-lg">
+              View all Ads
+            </button>
+          </Link>
+        </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
-          {Array(6)
-            .fill(null)
-            .map((_, index) => (
-              <div
-                key={index}
-                className="bg-[#F4F2F2] rounded-lg mb-6 overflow-hidden relative"
-              >
-                <img
-                  className="w-full hover:scale-105 transform transition-all duration-300 ease-in-out "
-                  src={reusableCards.image}
-                  alt="image"
-                />
-                <p className="absolute top-2 left-2 rounded-lg text-xs md:text-base bg-Secondary py-2 px-4 ">
-                  Active ad
-                </p>
+          {data?.vehicles?.slice(0, 4)?.map((item, index) => (
+            <div
+              key={index}
+              className="bg-[#F4F2F2] rounded-lg mb-6 overflow-hidden relative"
+            >
+              <img
+                className="w-full hover:scale-105 transform transition-all duration-300 ease-in-out "
+                src={item?.imageUrls[0]}
+                alt="image"
+              />
+              {
+                item?.isActive ? (
+                  <p className="absolute top-2 left-2 rounded-lg text-xs md:text-base bg-Secondary py-2 px-4 ">
+                    Active ad
+                  </p>
+                ) : (
+                  <p className="absolute top-2 left-2 rounded-lg text-xs md:text-base bg-red-500 py-2 px-4 ">
+                    Inactive ad
+                  </p>
+                )
+              }
+
+              <Link to={`/seller-dashboard/edit-card-details/${item?._id}`}>
                 <p className="bg-white absolute top-2 right-2 rounded-xl p-2">
                   <Edit />
                 </p>
-                <div className="px-4 sm:px-6 md:px-8 pt-8 pb-3">
-                  <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-4 sm:gap-8">
-                    <h2 className="text-[#191919] text-lg font-medium text-center sm:text-left">
-                      {reusableCards.title}
-                    </h2>
-                    <div className="flex items-center gap-4 font-light">
-                      <div className="flex items-center gap-0.5">
-                        <Eye size={20} />
-                        <p>{reusableCards?.views}</p>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <Mail size={20} />
-                        <p>{reusableCards?.mail}</p>
-                      </div>
+              </Link>
+              <div className="px-4 sm:px-6 md:px-8 pt-8 pb-3">
+                <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-4 sm:gap-8">
+                  <h2 className="text-[#191919] text-lg font-medium text-center sm:text-left">
+                    {item?.title}
+                  </h2>
+                  <div className="flex items-center gap-4 font-light">
+                    <div className="flex items-center gap-0.5">
+                      <Eye size={20} />
+                      <p>{item?.view}</p>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <Mail size={20} />
+                      <p>{reusableCards?.mail}</p>
                     </div>
                   </div>
-                  <p className="py-4 text-[#5A5C5F] font-light text-center sm:text-left">
-                    {reusableCards.type}
-                  </p>
-                  <div className="flex flex-col sm:flex-row items-center gap-5 my-4">
-                    <Link to={"/seller-dashboard/card-details"}>
-                      <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg border border-Primary [#191919] font-medium cursor-pointer">
-                        View Details
-                      </button>
-                    </Link>
-                  </div>
+                </div>
+                <p className="py-4 text-[#5A5C5F] font-light text-center sm:text-left">
+                  {item?.bodyType}
+                </p>
+                <div className="flex flex-col sm:flex-row items-center gap-5 my-4">
+                  <Link to={`/ads-view-details/${item?._id}`}>
+                    <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg border border-Primary [#191919] font-medium cursor-pointer">
+                      View Details
+                    </button>
+                  </Link>
                 </div>
               </div>
-            ))}
+            </div>
+          ))}
         </div>
       </div>
 
-      <div className="w-full flex-1 min-h-[578px]  bg-[#FFFFFF] p-8 rounded-lg">
+      {/* <div className="w-full flex-1 min-h-[578px]  bg-[#FFFFFF] p-8 rounded-lg">
         <h3 className="text-[20px] font-medium text-Dark">
           Recent Buyer Messages
         </h3>
@@ -110,7 +127,7 @@ const SellerManageAds = () => {
             </div>
           </div>
         ))}
-      </div>
+      </div> */}
     </div>
   );
 };

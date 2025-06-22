@@ -1,32 +1,55 @@
 import SellerAddCards from "@/components/sellerDashboard/SellerAddCards";
+import useAxiosSecure from "@/hooks/useAxiosSecure";
+import { useSellerVehicles } from "@/hooks/useSellerHooks";
+import { useQuery } from "@tanstack/react-query";
 import React, { useState } from "react";
-import { ScrollRestoration } from "react-router-dom";
+import { Link, ScrollRestoration } from "react-router-dom";
 
 const SellerMyAds = () => {
   const [adds, setAdds] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const axiosSecure = useAxiosSecure();
+  // const { data: allAds } = useSellerVehicles();
+  const { data: allAds, refetch: refetchAllVehicles } = useQuery({
+    queryKey: ["allAds", currentPage],
+    queryFn: async () => {
+      const params = {
+        page: currentPage,
+        limit: 6,
+      };
+      const res = await axiosSecure.get('/seller/ad-list', { params });
+      return res?.data?.data;
+
+    }
+  })
+  // console.log("all ads from Seller my Ads", allAds);
+
+  const handlePageChange = (newPage) => {
+    setCurrentPage(newPage);
+  };
 
   return (
     <div>
       <ScrollRestoration />
 
       <div className="w-full ">
-        {adds === true ? (
-          <SellerAddCards />
+        {allAds?.vehicles?.length > 0 ? (
+          <SellerAddCards data={allAds} onPageChange={handlePageChange} />
         ) : (
           <div className="h-[80vh] flex flex-col justify-center items-center text-center">
             <h2 className="text-[24px] font-medium mb-4">
-              You haven’t saved any ads yet!
+              You haven’t created any ads yet!
             </h2>
-            <p className="text-[16px] my-4 font-medium">
-              🛻 Start browsing to find your next ride. When you see something
-              you like, just tap 'Save Ad'!
-            </p>
-            <button
-              onClick={() => setAdds(true)}
-              className="bg-Primary text-[#FFF] px-[16px] py-[10px] rounded-lg button-hover"
-            >
-              Create New ads
-            </button>
+
+            <Link to={'/seller-dashboard/create-ads'}>
+              <button
+
+                className="bg-Primary text-[#FFF] px-[16px] py-[10px] rounded-lg button-hover"
+              >
+                Create New ads
+              </button>
+            </Link>
           </div>
         )}
       </div>

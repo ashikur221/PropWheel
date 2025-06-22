@@ -60,10 +60,7 @@ const AdsViewDetails = () => {
                         <div className="">
                             <p className="text-sm text-center text-gray-600 my-2">Contact with seller</p>
                             <div className="flex flex-col md:flex-row gap-3">
-                                <button className="py-[10px] px-20 bg-Primary rounded-lg text-[#FFF] text-[14px] font-medium cursor-pointer">
-                                    Contact Seller
-                                </button>
-
+                               
                                 {/* <button  className="py-[10px] px-20  rounded-lg border border-Primary text-Primary  font-medium cursor-pointer">
                                    Email
                                 </button> */}
