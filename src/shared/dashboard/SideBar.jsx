@@ -1,13 +1,33 @@
 import Title from "@/components/common/Title";
+import { useAuth } from "@/hooks/useAuth";
+import useAxiosSecure from "@/hooks/useAxiosSecure";
 import {
   CustomDashboardIcon,
   CustomLogoutIcon,
 } from "@/lib/CustomIconPackages";
 import { SearchIcon } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import toast from "react-hot-toast";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const Sidebar = ({ sidebar, setIsSidebarOpen }) => {
   const location = useLocation();
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+  const axiosSecure = useAxiosSecure();
+  const handleLogout = async () => {
+    const toastId = toast.loading("Signing out...");
+
+    try {
+      const res = await axiosSecure.post("/auth/logout");
+      toast.success(res.data.message, { id: toastId });
+      // removeItem('token');
+      logout();
+      navigate("/");
+    } catch (error) {
+      console.log(error);
+      toast.error(error.response.data.message, { id: toastId });
+    }
+  };
 
   const isActive = (path) => location.pathname === path;
 
@@ -46,8 +66,8 @@ const Sidebar = ({ sidebar, setIsSidebarOpen }) => {
                   key={item.id}
                   to={item.path}
                   className={`flex font-opensans items-center gap-3 px-4 py-2 my-2 rounded-md font-medium transition-all ${active
-                      ? "bg-[#f2faff] text-black"
-                      : "text-gray-700 hover:bg-gray-100"
+                    ? "bg-[#f2faff] text-black"
+                    : "text-gray-700 hover:bg-gray-100"
                     }`}
                 >
                   {item.icon(active)}
@@ -57,7 +77,7 @@ const Sidebar = ({ sidebar, setIsSidebarOpen }) => {
             })}
 
             {/* Logout */}
-            <div className="flex items-center gap-3 px-4 cursor-pointer font-opensans py-5 border-t mt-5 text-gray-700 hover:text-red-600 transition">
+            <div onClick={handleLogout} className="flex cursor-pointer items-center gap-3 px-4 cursor-pointer font-opensans py-5 border-t mt-5 text-gray-700 hover:text-red-600 transition">
               <span>
                 <CustomLogoutIcon />
               </span>

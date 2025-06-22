@@ -35,11 +35,11 @@ const SingleCard = ({ data, removeAddsFunction }) => {
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-between gap-5 my-4">
           <div className="flex gap-5">
-            <Link to={"/buyer-dashboard/contact-seller"}>
+            {/* <Link to={"/buyer-dashboard/contact-seller"}>
               <button className="bg-[#015289] text-sm font-semibold text-white px-2 py-[10px] rounded-lg cursor-pointer">
                 Contact Seller
               </button>
-            </Link>
+            </Link> */}
             <Link to={`/ads-view-details/${data?._id}`}>
               <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg border border-Primary [#191919] font-medium cursor-pointer">
                 View Details

@@ -20,23 +20,37 @@ const EditCardDetails = () => {
   const onSubmit = (data) => {
     console.log(data);
   };
+
+  const handlePublishListing = () => {
+    console.log('Publish listing')
+  }
+
   return (
     <div>
       <ScrollRestoration />
       <Helmet>
         <title>FusionTech | Edit Card Details</title>
       </Helmet>
+
       <h2 className="text-[24px] font-medium text-Dark my-4">Edit Details</h2>
+
 
       <div className="bg-[#FFF] p-5 rounded-lg">
         <div className="w-full  my-4">
+          <div className="flex justify-between">
+            <h2 className="text-xl font-medium mb-4">Basic Information</h2>
+            <button
+              onClick={handlePublishListing}
+              className="bg-Primary py-[4px] px-[8px] rounded-lg text-[#fff] text-sm font-medium"
+            >
+              Publish Listing
+            </button>
+          </div>
           <form
             onSubmit={handleSubmit(onSubmit)}
             className="text-[#191919] p-6 rounded-lg"
           >
             {/* basic information */}
-            <h2 className="text-xl font-medium mb-4">Basic Information</h2>
-
             <div className="flex flex-col md:flex-row gap-5 mb-4">
               <div className="w-full md:w-1/2">
                 <label
@@ -338,21 +352,13 @@ const EditCardDetails = () => {
 
             <div className="flex flex-col xxs:flex-row justify-center items-center gap-5 mt-6">
               <button className="border border-Primary py-[10px] px-[16px] rounded-lg text-sm text-Primary font-medium">
-                Preview Listing
+                Update 
               </button>
-              <Link to={"/seller-dashboard/card-details"}>
-                <button
-                  type="submit"
-                  className="bg-Primary py-[10px] px-[16px] rounded-lg text-[#fff] text-sm font-medium"
-                >
-                  Publish Listing
-                </button>
-              </Link>
             </div>
           </form>
         </div>
-      </div>
-    </div>
+      </div >
+    </div >
   );
 };
 

@@ -36,6 +36,8 @@ import Profile from "@/pages/Profile";
 import ChangePassword from "@/pages/auth/ChangePassword";
 import PageNotFound from "@/pages/PageNotFound";
 import SearchResultPage from "@/pages/searchResultPage/SearchResultPage";
+import CreateAds from "@/components/sellerDashboard/CreateAds";
+import UpdateAds from "@/components/sellerDashboard/UpdateAds";
 
 const router = createBrowserRouter([
   {
@@ -84,7 +86,7 @@ const router = createBrowserRouter([
       },
       {
         path: "/search-result",
-        element: <SearchResultPage/>
+        element: <SearchResultPage />
       }
     ],
   },
@@ -93,7 +95,7 @@ const router = createBrowserRouter([
   {
     path: "/buyer-dashboard",
     element: (
-      <ProtectedRoutes allowedRoles={["buyer", "seller", "admin"]}>
+      <ProtectedRoutes allowedRoles={["buyer", "admin"]}>
         <BuyerLayout />
       </ProtectedRoutes>
     ),
@@ -130,7 +132,7 @@ const router = createBrowserRouter([
   {
     path: "/seller-dashboard",
     element: (
-      <ProtectedRoutes allowedRoles={["seller", "buyer"]}>
+      <ProtectedRoutes allowedRoles={["seller", "admin"]}>
         <SellerLayout />
       </ProtectedRoutes>
     ),
@@ -148,8 +150,12 @@ const router = createBrowserRouter([
         element: <AddCardDetails />,
       },
       {
-        path: "edit-card-details",
-        element: <EditCardDetails />,
+        path: "create-ads",
+        element: <CreateAds />
+      },
+      {
+        path: "edit-card-details/:id",
+        element: <UpdateAds />, // <EditCardDetails />
       },
       {
         path: "seller-messages",

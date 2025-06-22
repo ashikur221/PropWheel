@@ -285,9 +285,9 @@ const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters, refetchA
                   <p className="text-[#5A5C5F] font-light">Brand: {card?.brand}</p>
                   <p className="text-[#5A5C5F] font-light">Make: {card?.make}</p>
                   <div className="flex flex-col sm:flex-row items-center gap-5 my-4">
-                    <button className="py-[10px] px-[16px] bg-Primary rounded-lg text-[#FFF] text-[14px] font-medium cursor-pointer">
+                    {/* <button className="py-[10px] px-[16px] bg-Primary rounded-lg text-[#FFF] text-[14px] font-medium cursor-pointer">
                       Contact Seller
-                    </button>
+                    </button> */}
                     <Link to={`/ads-view-details/${card?._id}`}>
 
                       <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg [#191919] font-medium cursor-pointer">
