@@ -38,6 +38,9 @@ import PageNotFound from "@/pages/PageNotFound";
 import SearchResultPage from "@/pages/searchResultPage/SearchResultPage";
 import CreateAds from "@/components/sellerDashboard/CreateAds";
 import UpdateAds from "@/components/sellerDashboard/UpdateAds";
+import ChatLayout from "@/pages/dashboardSide/chatPages/ChatLayout";
+import ChatList from "@/pages/dashboardSide/chatPages/ChatList";
+import ChatRoom from "@/pages/dashboardSide/chatPages/ChatRoom";
 
 const router = createBrowserRouter([
   {
@@ -91,6 +94,27 @@ const router = createBrowserRouter([
     ],
   },
 
+
+  // Shared Chat Route (accessible to both buyers and sellers)
+  {
+    path: "/messages",
+    element: (
+      <ProtectedRoutes allowedRoles={["buyer", "seller", "admin"]}>
+        <ChatLayout />
+      </ProtectedRoutes>
+    ),
+    children: [
+      {
+        path: "/messages", // List of all chats
+        element: <ChatList />, // Component showing all conversations
+      },
+      {
+        path: "/messages/:chatId", // Individual chat room
+        element: <ChatRoom />,
+      }
+    ]
+  },
+
   // buyer Dashboard 
   {
     path: "/buyer-dashboard",
@@ -112,10 +136,10 @@ const router = createBrowserRouter([
         path: "save-ads",
         element: <SavedAds />,
       },
-      {
-        path: "buyer-messages",
-        element: <BuyerMessages />,
-      },
+      // {
+      //   path: "buyer-messages",
+      //   element: <BuyerMessages />,
+      // },
 
       {
         path: "contact-seller",
@@ -157,10 +181,10 @@ const router = createBrowserRouter([
         path: "edit-card-details/:id",
         element: <UpdateAds />, // <EditCardDetails />
       },
-      {
-        path: "seller-messages",
-        element: <SellerMessages />,
-      },
+      // {
+      //   path: "seller-messages",
+      //   element: <SellerMessages />,
+      // },
       {
         path: "seller-settings",
         element: <BuyerSettings />,
