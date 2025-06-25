@@ -75,6 +75,7 @@ const AdsViewDetails = () => {
 
 
                                 <CommonBtn2 title={'Phone'} value={adsData?.dealerPhone} />
+                                <button className='border px-10 rounded-xl text-white bg-Primary'>Send Message</button>
                             </div>
                         </div>
                     </div>
