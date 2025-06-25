@@ -11,6 +11,8 @@ import "primereact/resources/themes/lara-light-cyan/theme.css";
 import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "react-hot-toast";
 import DataProvider from "./providers/DataProvider";
+import { ChatProvider } from "./context/ChatContext";
+
 const queryClient = new QueryClient();
 
 createRoot(document.getElementById("root")).render(
@@ -18,12 +20,10 @@ createRoot(document.getElementById("root")).render(
     <QueryClientProvider client={queryClient}>
       <HelmetProvider>
         <PrimeReactProvider>
-          <DataProvider>
-            <AuthProvider>
-              <Toaster />
-              <RouterProvider router={router} />
-            </AuthProvider>
-          </DataProvider>
+          <AuthProvider>
+            <Toaster />
+            <RouterProvider router={router} />
+          </AuthProvider>
         </PrimeReactProvider>
       </HelmetProvider>
       {/* <ReactQueryDevtools initialIsOpen={false} /> */}
