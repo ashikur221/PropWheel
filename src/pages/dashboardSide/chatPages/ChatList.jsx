@@ -9,6 +9,8 @@ const ChatList = () => {
   const { pathname } = useLocation();
   const id = pathname.split("/")[2];
   const axiosSecure = useAxiosSecure();
+  const userRole = JSON.parse(localStorage.getItem("userRole"));
+  console.log(userRole);
   console.log(id);
   const { data, isLoading, isError } = useQuery({
     queryKey: ["chats"],
@@ -90,7 +92,10 @@ const ChatList = () => {
                   <div className="flex-1 min-w-0">
                     <div className="flex justify-between items-baseline">
                       <h3 className="font-medium truncate dark:text-white">
-                        {chat.vehicle?.title} {chat.vehicle?.model}
+                        {/* {chat.vehicle?.title} {chat.vehicle?.model} */}
+                        {
+                          (userRole == "admin" || userRole =="seller") ?chat?.buyer?.name :chat?.seller?.name
+                        }
                       </h3>
                       <span className="text-xs text-gray-500 dark:text-gray-400">
                         {new Date(chat.updatedAt).toLocaleTimeString([], {
