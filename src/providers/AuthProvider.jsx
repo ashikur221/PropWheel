@@ -7,7 +7,8 @@ import axios from "axios"; // assuming you're using axios
 const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(null);
   const [profile, setProfile] = useState(null); // <--- profile state
-  const [user, setUser] = useState(null);
+  const [user, setUserState] = useState(null);
+  const [userId,setUserId] =useState(null)
 
   // Load token from localStorage on initial mount
   useEffect(() => {
@@ -41,7 +42,16 @@ const AuthProvider = ({ children }) => {
     }
   }, [token]);
 
+  const setUser = (newUser) => {
 
+    console.log(newUser)
+    if (newUser) {
+      localStorage.setItem("user", JSON.stringify(newUser));
+    } else {
+      localStorage.removeItem("user");
+    }
+    setUserState(newUser);
+  };
 
   // Login function
   const login = useCallback((userData) => {
@@ -80,7 +90,7 @@ const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ token, login, logout, profile, setProfile, reusableCards, user, setUser }}>
+    <AuthContext.Provider value={{ token, login, logout, reusableCards, user, setUser ,userId,setUserId}}>
       {children}
     </AuthContext.Provider>
   );
