@@ -4,14 +4,15 @@ import { LuMessagesSquare } from "react-icons/lu";
 import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "@/hooks/useAxiosSecure";
 import { Link } from "react-router-dom";
-
+import { useEffect, useState } from "react";
+import DummyImage from "@/assets/images/dummy.jpg";
 const ChatList = () => {
   const { pathname } = useLocation();
   const id = pathname.split("/")[2];
   const axiosSecure = useAxiosSecure();
+  const [userData, setUserData] = useState({});
   const userRole = JSON.parse(localStorage.getItem("userRole"));
-  console.log(userRole);
-  console.log(id);
+
   const { data, isLoading, isError } = useQuery({
     queryKey: ["chats"],
     queryFn: async () => {
@@ -19,6 +20,38 @@ const ChatList = () => {
       return res.data;
     },
   });
+
+  useEffect(() => {
+    // Set userName from localStorage when component mounts
+    const storedName = localStorage.getItem("chatUser");
+    if (storedName) {
+      setUserData(JSON.parse(storedName));
+    }
+  }, []);
+
+  useEffect(() => {
+    if (data?.data && id) {
+      const UserFind = data?.data?.find((user) => user?._id == id);
+      const Name =
+        userRole == "admin" || userRole == "seller"
+          ? UserFind?.buyer?.name
+          : UserFind?.seller?.name;
+      const Avatar =
+        userRole == "admin" || userRole == "seller"
+          ? UserFind?.buyer?.avatar
+          : UserFind?.seller?.avatar;
+
+      const payload = {
+        name: Name,
+        avatar: Avatar,
+      };
+
+      if (payload) {
+        setUserData(payload);
+        localStorage.setItem("chatUser", JSON.stringify(payload));
+      }
+    }
+  }, [data, id, userRole]);
 
   // Loading state
   if (isLoading) {
@@ -58,6 +91,25 @@ const ChatList = () => {
     );
   }
 
+  const handleChatClick = (chat) => {
+    const Name =
+      userRole == "admin" || userRole == "seller"
+        ? chat?.buyer?.name
+        : chat?.seller?.name;
+    const Avatar =
+      userRole == "admin" || userRole == "seller"
+        ? chat?.buyer?.avatar
+        : chat?.seller?.avatar;
+
+    const payload = {
+      name: Name,
+      avatar: Avatar,
+    };
+
+    setUserData(payload);
+    localStorage.setItem("chatUser", JSON.stringify(payload));
+  };
+
   return (
     <div className="w-full max-w-md mx-auto bg-white dark:bg-slate-900 border-r dark:border-slate-800 h-screen overflow-y-auto">
       <div className="p-4 border-b dark:border-slate-800">
@@ -76,23 +128,30 @@ const ChatList = () => {
               <Link
                 key={chat._id}
                 to={`/messages/${chat?._id}`}
+                onClick={() => handleChatClick(chat)}
                 className={`block p-4  transition-colors ${
                   chat?._id === id ? "bg-gray-300 dark:bg-slate-700" : ""
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  {/* <img
+                  {/* <div className="w-12 h-12 rounded-full bg-gray-300 flex items-center justify-center text-lg font-semibold text-white">
+                    {userRole == "admin" || userRole == "seller"
+                      ? chat?.buyer?.name?.[0]?.toUpperCase()
+                      : chat?.seller?.name?.[0]?.toUpperCase() || "V"}
+                  </div> */}
+
+                  <img
                     src={
-                      chat.vehicle?.images?.[0] ||
-                      "https://via.placeholder.com/50"
+                      userRole == "admin" || userRole == "seller"
+                        ? chat?.buyer?.avatar
+                        : chat?.seller?.avatar || DummyImage
                     }
                     alt={chat.vehicle?.make}
                     className="w-12 h-12 rounded-md object-cover"
-                  /> */}
+                  />
                   <div className="flex-1 min-w-0">
                     <div className="flex justify-between items-baseline">
                       <h3 className="font-medium truncate dark:text-white">
-                        {/* {chat.vehicle?.title} {chat.vehicle?.model} */}
                         {userRole == "admin" || userRole == "seller"
                           ? `${chat?.buyer?.name}(${chat?.vehicle?.title})`
                           : `${chat?.seller?.name}(${chat?.vehicle?.title})`}
@@ -104,15 +163,7 @@ const ChatList = () => {
                         })}
                       </span>
                     </div>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 truncate">
-                      {chat.lastMessage?.text || "No messages yet"}
-                    </p>
                   </div>
-                  {chat.unreadCount > 0 && (
-                    <span className="bg-blue-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
-                      {chat.unreadCount}
-                    </span>
-                  )}
                 </div>
               </Link>
             );
