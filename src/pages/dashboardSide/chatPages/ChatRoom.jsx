@@ -7,6 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "@/hooks/useAxiosSecure";
 import { io } from "socket.io-client";
 import { useAuth } from "@/hooks/useAuth";
+import DummyImage from "@/assets/images/dummy.jpg"
 
 const socket = io("https://fushiontech-mern-express.onrender.com");
 
@@ -192,7 +193,7 @@ const ChatRoom = () => {
               <div className="relative max-w-md flex items-end gap-2">
                 {message.sender?._id !== currentUserId && (
                   <img
-                    src={activeChat.seller.avatar}
+                    src={message?.sender?.avatar || DummyImage}
                     alt="avatar"
                     className="w-8 h-8 rounded-full"
                   />

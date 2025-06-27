@@ -81,21 +81,21 @@ const ChatList = () => {
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <img
+                  {/* <img
                     src={
                       chat.vehicle?.images?.[0] ||
                       "https://via.placeholder.com/50"
                     }
                     alt={chat.vehicle?.make}
                     className="w-12 h-12 rounded-md object-cover"
-                  />
+                  /> */}
                   <div className="flex-1 min-w-0">
                     <div className="flex justify-between items-baseline">
                       <h3 className="font-medium truncate dark:text-white">
                         {/* {chat.vehicle?.title} {chat.vehicle?.model} */}
-                        {
-                          (userRole == "admin" || userRole =="seller") ?chat?.buyer?.name :chat?.seller?.name
-                        }
+                        {userRole == "admin" || userRole == "seller"
+                          ? `${chat?.buyer?.name}(${chat?.vehicle?.title})`
+                          : `${chat?.seller?.name}(${chat?.vehicle?.title})`}
                       </h3>
                       <span className="text-xs text-gray-500 dark:text-gray-400">
                         {new Date(chat.updatedAt).toLocaleTimeString([], {

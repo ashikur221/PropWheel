@@ -73,7 +73,11 @@ const router = createBrowserRouter([
       // },
       {
         path: "/buy-details/:id",
-        element: <ProtectedRoutes allowedRoles={["buyer", "seller", "admin"]}><BuyDetailsPage /></ProtectedRoutes>,
+        element: (
+          <ProtectedRoutes allowedRoles={["buyer", "seller", "admin"]}>
+            <BuyDetailsPage />
+          </ProtectedRoutes>
+        ),
       },
       {
         path: "/catgory-details/:_id",
@@ -89,11 +93,10 @@ const router = createBrowserRouter([
       },
       {
         path: "/search-result",
-        element: <SearchResultPage />
-      }
+        element: <SearchResultPage />,
+      },
     ],
   },
-
 
   // Shared Chat Route (accessible to both buyers and sellers)
   {
@@ -111,11 +114,11 @@ const router = createBrowserRouter([
       {
         path: "/messages/:chatId", // Individual chat room
         element: <ChatRoom />,
-      }
-    ]
+      },
+    ],
   },
 
-  // buyer Dashboard 
+  // buyer Dashboard
   {
     path: "/buyer-dashboard",
     element: (
@@ -136,10 +139,10 @@ const router = createBrowserRouter([
         path: "save-ads",
         element: <SavedAds />,
       },
-      // {
-      //   path: "buyer-messages",
-      //   element: <BuyerMessages />,
-      // },
+      {
+        path: "buyer-messages",
+        element: <ChatLayout />,
+      },
 
       {
         path: "contact-seller",
@@ -152,7 +155,7 @@ const router = createBrowserRouter([
     ],
   },
 
-  // seller Dashboard 
+  // seller Dashboard
   {
     path: "/seller-dashboard",
     element: (
@@ -175,16 +178,16 @@ const router = createBrowserRouter([
       },
       {
         path: "create-ads",
-        element: <CreateAds />
+        element: <CreateAds />,
       },
       {
         path: "edit-card-details/:id",
         element: <UpdateAds />, // <EditCardDetails />
       },
-      // {
-      //   path: "seller-messages",
-      //   element: <SellerMessages />,
-      // },
+      {
+        path: "seller-messages",
+        element: <ChatLayout />,
+      },
       {
         path: "seller-settings",
         element: <BuyerSettings />,
@@ -192,7 +195,7 @@ const router = createBrowserRouter([
     ],
   },
 
-  // individual pages 
+  // individual pages
 
   {
     path: "/ads-view-details/:id",
@@ -236,8 +239,8 @@ const router = createBrowserRouter([
   },
   {
     path: "*",
-    element: <PageNotFound />
-  }
+    element: <PageNotFound />,
+  },
 ]);
 
 export default router;
