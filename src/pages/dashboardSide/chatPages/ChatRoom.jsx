@@ -18,7 +18,7 @@ const ChatRoom = () => {
   const id = pathname.split("/")[2];
   const axiosSecure = useAxiosSecure();
   const { user } = useAuth();
- const [userData, setUserData] = useState(null);
+  const [userData, setUserData] = useState(null);
 
   useEffect(() => {
     // Get the stored userData from localStorage
@@ -40,6 +40,16 @@ const ChatRoom = () => {
       return res.data;
     },
   });
+
+  const { data: messageRead } = useQuery({
+    queryKey: ["messageRead"],
+    queryFn: async () => {
+      const res = await axiosSecure.put(`/chats/${id}/read`);
+      return res.data;
+    }
+  })
+
+  // console.log(messageRead);
 
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState("");
@@ -151,7 +161,7 @@ const ChatRoom = () => {
     },
     seller: { name: "Jane Doe", avatar: "https://i.pravatar.cc/40?img=5" },
   };
-console.log(userData)
+  console.log(userData)
   return (
     <div className=" bg-white dark:bg-slate-950">
       {/* Header */}
@@ -194,11 +204,10 @@ console.log(userData)
                   animate="visible"
                   exit="exit"
                   layout
-                  className={`mb-4 flex ${
-                    message.sender?._id === currentUserId
-                      ? "justify-end"
-                      : "justify-start"
-                  }`}
+                  className={`mb-4 flex ${message.sender?._id === currentUserId
+                    ? "justify-end"
+                    : "justify-start"
+                    }`}
                 >
                   <div className="relative max-w-md flex items-end gap-2">
                     {message.sender?._id !== currentUserId && (
@@ -210,20 +219,18 @@ console.log(userData)
                     )}
                     <div>
                       <div
-                        className={`px-4 py-2 rounded-high text-sm text-black dark:text-[#d2e5f5] ${
-                          message.sender?._id === currentUserId
-                            ? "bg-blue-50 dark:bg-blue-900/90 rounded-br-none"
-                            : "bg-gray-50 dark:bg-slate-800 rounded-bl-none"
-                        }`}
+                        className={`px-4 py-2 rounded-high text-sm text-black dark:text-[#d2e5f5] ${message.sender?._id === currentUserId
+                          ? "bg-blue-50 dark:bg-blue-900/90 rounded-br-none"
+                          : "bg-gray-50 dark:bg-slate-800 rounded-bl-none"
+                          }`}
                       >
                         {message.content}
                       </div>
                       <div
-                        className={`text-xs mt-1 ${
-                          message.sender?._id === currentUserId
-                            ? "text-right"
-                            : "text-left"
-                        } text-gray-500 dark:text-[#abc2d3]/80`}
+                        className={`text-xs mt-1 ${message.sender?._id === currentUserId
+                          ? "text-right"
+                          : "text-left"
+                          } text-gray-500 dark:text-[#abc2d3]/80`}
                       >
                         {new Date(message.createdAt).toLocaleTimeString([], {
                           hour: "2-digit",
