@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { SlideLeft, Zooming } from "@/animation/animate";
 import { useAboutUsData1 } from "@/hooks/useAboutUsData";
 import SkeletonCard from "../contactComponents/SkeletonCard";
+import DOMPurify from 'dompurify';
+
 
 const AboutSection = () => {
   const { data: aboutUsData1, isLoading, isError, error } = useAboutUsData1();
@@ -79,7 +81,8 @@ const AboutSection = () => {
         >
           {sectionDescription?.split("scelerisque").map((sentence, idx) => (
             <span key={idx}>
-              {sentence}
+             
+              <p dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(sentence) }}/>
               <br />
               <br />
             </span>

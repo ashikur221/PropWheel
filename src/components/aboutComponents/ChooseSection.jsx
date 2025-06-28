@@ -2,6 +2,8 @@ import { Zooming } from "@/animation/animate";
 import { useWhyChooseUsData } from "@/hooks/useAboutUsData";
 import { motion } from "framer-motion";
 import SkeletonCard from "../contactComponents/SkeletonCard";
+import DOMPurify from 'dompurify';
+
 
 const ChooseSection = () => {
   const {
@@ -51,7 +53,8 @@ const ChooseSection = () => {
             {keyPoints?.map(({ title, des, _id }) => (
               <div key={_id}>
                 <p className="font-semibold">{title}</p>
-                <p>{des}</p>
+               
+                <p dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(des) }}/>
               </div>
             ))}
           </div>

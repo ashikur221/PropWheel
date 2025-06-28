@@ -14,9 +14,12 @@ import useAxiosSecure from "@/hooks/useAxiosSecure";
 import { MdEmail } from "react-icons/md";
 import { FaPhoneAlt } from "react-icons/fa";
 import CommonBtn2 from "@/components/common/CommonBtn2";
+import SellerContactPopup from "./SellerContactPopup";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
 
 const AdsViewDetails = () => {
   const axiosSecure = useAxiosSecure();
+  const axiosPublic = useAxiosPublic();
   const navigate = useNavigate();
 
   const { id } = useParams();
@@ -28,7 +31,7 @@ const AdsViewDetails = () => {
   } = useQuery({
     queryKey: ["adsData", id],
     queryFn: async () => {
-      const res = await axiosSecure.get(`/vehicle/${id}`);
+      const res = await axiosPublic.get(`/vehicle/${id}`);
       return res?.data?.data;
     },
   });
@@ -47,7 +50,7 @@ const AdsViewDetails = () => {
       return res.data;
     },
     onSuccess: (data) => {
-        console.log(data?.data?._id)
+      console.log(data?.data?._id)
       console.log("Chat room created:");
       navigate(`/messages/${data?.data?._id}`);
     },
@@ -83,17 +86,16 @@ const AdsViewDetails = () => {
                 Contact with seller
               </p>
               <div className="flex flex-col md:flex-row gap-3">
-                {/* <button  className="py-[10px] px-20  rounded-lg border border-Primary text-Primary  font-medium cursor-pointer">
-                                   Email
-                                </button> */}
-                <a
+
+                {/* <a
                   href={`https://mail.google.com/mail/?view=cm&fs=1&to=${adsData?.dealerEmail}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="py-[10px] px-20 rounded-lg border border-Primary text-Primary font-medium cursor-pointer inline-block text-center"
                 >
                   Email
-                </a>
+                </a> */}
+                <SellerContactPopup />
 
                 <CommonBtn2 title={"Phone"} value={adsData?.dealerPhone} />
                 <button
@@ -102,6 +104,7 @@ const AdsViewDetails = () => {
                 >
                   {createChatRoom.isPending ? "sending..." : "Send Message"}
                 </button>
+
               </div>
             </div>
           </div>
