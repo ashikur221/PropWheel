@@ -55,10 +55,10 @@ const SellerAddCards = ({ data, onPageChange }) => {
                     <Eye size={20} />
                     <p>{item?.view}</p>
                   </div>
-                  <div className="flex items-center gap-1.5">
+                  {/* <div className="flex items-center gap-1.5">
                     <Mail size={20} />
                     <p>{reusableCards?.mail}</p>
-                  </div>
+                  </div> */}
                 </div>
               </div>
               <p className="py-4 text-[#5A5C5F] font-light text-center sm:text-left">

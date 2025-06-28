@@ -13,6 +13,7 @@ import TextAreaInput from "@/components/forms/TextAreaInput";
 import FormSection from "@/components/forms/FormSection";
 import ImageUpload from "@/components/forms/ImageUpload";
 import { useQuery } from "@tanstack/react-query";
+import Swal from "sweetalert2";
 // Constants for your select options
 const WEIGHT_OPTIONS = [
     { value: 'light', label: 'Light' },
@@ -112,8 +113,8 @@ const UpdateAds = () => {
     }, [id, axiosSecure, reset, navigate]);
 
 
-    const { data: adData } = useQuery({
-        queryKey: ["adData", id],
+    const { data: singleData, refetch: singleAdRefetch } = useQuery({
+        queryKey: ["singleData", id],
         queryFn: async () => {
             try {
                 setIsLoading(true);
@@ -265,6 +266,38 @@ const UpdateAds = () => {
     };
 
 
+    console.log('Adds Data', singleData)
+
+
+    const handlePublish = () => {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, do it!"
+        }).then(async (result) => {
+            if (result.isConfirmed) {
+                try {
+                    const res = await axiosSecure.put(`/seller/ad-status/${id}`);
+                    if (res) {
+                        singleAdRefetch();
+                        Swal.fire({
+                            title: "Success!",
+                            text: res?.data?.message,
+                            icon: "success"
+                        });
+                    }
+                } catch (error) {
+                    toast.error(error?.response?.data?.message);
+                }
+
+
+            }
+        });
+    }
 
     return (
         <div className="container mx-auto px-4 py-6">
@@ -274,7 +307,10 @@ const UpdateAds = () => {
 
             <div className="bg-white rounded-lg shadow-sm p-6">
                 <div className="flex justify-between items-center mb-6">
-                    <h1 className="text-2xl font-bold text-gray-800">Update Your Ad</h1>
+                    <div className="flex gap-4 items-center">
+                        <h1 className="text-2xl font-bold text-gray-800">Update Your Ad</h1>
+                        <button onClick={handlePublish} className={`${singleData?.isActive ? "bg-red-500 " : "bg-Primary"} text-white py-2 px-4 rounded`}>{singleData?.isActive ? "Unpublish Now" : "Publish Now"}</button>
+                    </div>
                     <button
                         onClick={() => navigate(-1)}
                         className="text-gray-500 hover:text-gray-700"
