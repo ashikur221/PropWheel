@@ -35,6 +35,8 @@ export default function AvatarPopover() {
     }
   };
 
+  console.log(profile)
+
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -48,7 +50,7 @@ export default function AvatarPopover() {
               }
               alt="@shadcn"
             />
-            <AvatarFallback>CN</AvatarFallback>
+            <AvatarFallback>U</AvatarFallback>
           </Avatar>
         </Button>
       </PopoverTrigger>
