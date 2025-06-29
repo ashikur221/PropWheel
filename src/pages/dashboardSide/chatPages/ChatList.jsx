@@ -6,6 +6,7 @@ import useAxiosSecure from "@/hooks/useAxiosSecure";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import DummyImage from "@/assets/images/dummy.jpg";
+import ActionDropdown from "@/components/chatComponents/ActionDropdown";
 const ChatList = () => {
   const { pathname } = useLocation();
   const id = pathname.split("/")[2];
@@ -13,7 +14,7 @@ const ChatList = () => {
   const [userData, setUserData] = useState({});
   const userRole = JSON.parse(localStorage.getItem("userRole"));
 
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, refetch: refetchChats } = useQuery({
     queryKey: ["chats"],
     queryFn: async () => {
       const res = await axiosSecure.get("/chats");
@@ -164,6 +165,8 @@ const ChatList = () => {
                       </span>
                     </div>
                   </div>
+                  <ActionDropdown refetch={refetchChats} chatId={chat._id}/>
+
                 </div>
               </Link>
             );

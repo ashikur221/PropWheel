@@ -95,7 +95,7 @@ const AdsViewDetails = () => {
                 >
                   Email
                 </a> */}
-                <SellerContactPopup />
+                <SellerContactPopup vehicleData={adsData} />
 
                 <CommonBtn2 title={"Phone"} value={adsData?.dealerPhone} />
                 <button

@@ -5,10 +5,33 @@ import { RxCross1 } from "react-icons/rx";
 import { FaUser } from "react-icons/fa";
 import { FaPlus } from "react-icons/fa6";
 import { useForm } from "react-hook-form";
+import toast from "react-hot-toast";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
 
-const SellerContactPopup = () => {
+const SellerContactPopup = ({ vehicleData }) => {
     const [isDialogOpen, setIsDialogOpen] = useState(false);
-    const { register, handleSubmit } = useForm();
+    const { register, handleSubmit, reset } = useForm();
+    const axiosPublic = useAxiosPublic();
+
+    const onSubmit = async(data) => {
+        const payload = { ...data, emailTo: vehicleData?.dealerEmail }
+        console.log(payload);
+        const toastId = toast.loading("Sending...");
+        try {
+            const res = await axiosPublic.post('/buyer-email', payload);
+            if (res) {
+                toast.success(res.data.message, { id: toastId });
+                reset();
+                setIsDialogOpen(false)
+            }
+        } catch (error) {
+            console.log(error);
+            toast.error(error.response.data.message, { id: toastId });
+        }
+       
+    };
+
+
     return (
         <>
             <button
@@ -16,7 +39,7 @@ const SellerContactPopup = () => {
                 className="py-[5px] px-3 rounded-lg border whitespace-nowrap border-Primary text-Primary font-medium cursor-pointer inline-block text-center">
                 Contact Seller
             </button>
-           
+
             {isDialogOpen && (
                 <div className="bg-[#00000027] z-[100] fixed flex items-center justify-center top-0 left-0 w-full h-screen">
                     <div
@@ -33,22 +56,29 @@ const SellerContactPopup = () => {
                             />
                         </div>
 
-                        <form className="flex flex-col gap-4" action="" onSubmit={handleSubmit((e) => console.log(e))}>
+                        <form className="flex flex-col gap-4 p-4" action="" onSubmit={handleSubmit(onSubmit)}>
                             <div className="">
-                                <input type="text" placeholder="Your Name" className="w-full p-3 border border-[#F0F0F0] bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" />
+                                <input type="text" {...register("fullName")} placeholder="Your Full Name" className="w-full p-3 border border-[#F0F0F0] bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" />
                             </div>
                             <div className="">
-                                <input type="email" placeholder="Your email" className="w-full p-3 border border-[#F0F0F0] bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" />
+                                <input type="email" {...register("emailFrom", { required: true })} placeholder="Your email" className="w-full p-3 border border-[#F0F0F0] bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" />
+                            </div>
+                            <div className="w-full">
+                                <input type="text" {...register("subject", { required: true })} placeholder="Subject" className="w-full p-3 border border-[#F0F0F0] bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" />
                             </div>
                             <div className="flex gap-5">
+
                                 <div className="w-full">
-                                    <input type="text" placeholder="Your Name" className="w-full p-3 border border-[#F0F0F0] bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" />
+                                    <input type="text" {...register("phone")} placeholder="Phone" className="w-full p-3 border border-[#F0F0F0] bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" />
                                 </div>
+
                                 <div className="w-full">
-                                    <input type="text" placeholder="Your Name" className="w-full p-3 border border-[#F0F0F0] bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" />
+                                    <input type="text" {...register("postCode")} placeholder="Post Code" className="w-full p-3 border border-[#F0F0F0] bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" />
                                 </div>
                             </div>
-                            <textarea name="" id="" className="w-full p-3 border border-[#F0F0F0] bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-primary h-32" ></textarea>
+                            <textarea placeholder="Message" {...register("message", { required: true })} className="w-full p-3 border border-[#F0F0F0] bg-white rounded-lg focus:outline-none focus:ring-2 focus:ring-primary h-32" ></textarea>
+
+                            <button className="bg-Primary text-white py-3 rounded-lg">Submit</button>
                         </form>
                     </div>
                 </div>

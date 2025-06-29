@@ -44,7 +44,7 @@ const BuyDetailsPage = () => {
             });
 
             // console.log('params in buy details page', params)
-            const res = await axiosPublic.get(`vehicle`, { params });
+            const res = await axiosSecure.get(`vehicle`, { params });
             return res?.data?.data;
         }
     });
