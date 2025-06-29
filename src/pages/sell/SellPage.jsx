@@ -1,12 +1,17 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { SlideLeft, SlideRight } from "@/animation/animate";
-import { Link, ScrollRestoration } from "react-router-dom";
+import { Link, ScrollRestoration, useNavigate } from "react-router-dom";
 import useSellData from "@/hooks/useSellData";
 import SkeletonCard from "@/components/contactComponents/SkeletonCard";
+import { getItem } from "@/lib/LocalStorage";
+import Swal from "sweetalert2";
+import toast from "react-hot-toast";
 
 const SellPage = () => {
   const { data: sellData, isLoading, isError, error } = useSellData();
+  const userRole = getItem("userRole");
+  const navigate = useNavigate();
 
   if (isLoading) {
     return (
@@ -20,6 +25,17 @@ const SellPage = () => {
     return <div>Error: {error.message}</div>;
   }
   const { backgroundContent, content } = sellData || {};
+
+  const handleRoutes = (path) => {
+    console.log(path);
+    if (userRole !== "seller") {
+      toast.error("You are not a seller");
+      return;
+    } else {
+      navigate(path);
+    }
+  }
+
   return (
     <div
       className="min-h-screen flex justify-center items-center px-4 py-8 mb-8"
@@ -45,13 +61,15 @@ const SellPage = () => {
                 {title}
               </h2>
               <p className="text-[#5A5C5F] text-[16px] mb-2">{des}</p>
-              <Link
-                to={buttonText === "Create Ad" ? "/create-ads" : "/manage-ads"}
-              >
-                <button className="px-4 py-2 bg-Primary rounded-lg text-white mt-6 cursor-pointer hover:scale-95 transform transition-all duration-300 ease-in-out">
-                  {buttonText}
-                </button>
-              </Link>
+              {/* <Link
+                to={buttonText === "Create Ad" ? "/seller-dashboard/create-ads" : "/seller-dashboard/my-ads"}
+              > */}
+              <button
+                onClick={() => handleRoutes(buttonText === "Create Ad" ? "/seller-dashboard/create-ads" : "/seller-dashboard/my-ads")}
+                className="px-4 py-2 bg-Primary rounded-lg text-white mt-6 cursor-pointer hover:scale-95 transform transition-all duration-300 ease-in-out">
+                {buttonText}
+              </button>
+              {/* </Link> */}
             </div>
           </motion.div>
         ))}

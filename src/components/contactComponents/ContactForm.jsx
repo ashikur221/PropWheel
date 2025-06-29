@@ -4,8 +4,14 @@ import { motion } from "framer-motion";
 import { SlideLeft, SlideRight, Zooming } from "@/animation/animate";
 import { useContactContantData } from "@/hooks/useContactData";
 import SkeletonCard from "./SkeletonCard";
+import useAxiosSecure from "@/hooks/useAxiosSecure";
+import { use } from "react";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
+import toast from "react-hot-toast";
 
 const ContactForm = () => {
+  const axiosSecure = useAxiosSecure();
+  const axiosPublic = useAxiosPublic();
   const {
     register,
     handleSubmit,
@@ -13,9 +19,20 @@ const ContactForm = () => {
     reset,
   } = useForm();
 
-  const onSubmit = (data) => {
-    console.log("Form Data: ", data);
-    reset();
+  const onSubmit = async (data) => {
+    // console.log("Form Data: ", data);
+    const toastId = toast.loading("Sending...");
+    try {
+      const res = await axiosPublic.post('/contact-message', data);
+      if (res) {
+        toast.success(res.data.message, { id: toastId });
+        reset();
+      }
+    } catch (error) {
+      // console.log(error);
+      toast.error(error.response.data.message, { id: toastId });
+    }
+
   };
   const {
     data: contactContentData,

@@ -18,7 +18,7 @@ const ProtectedRoutes = ({ allowedRoles, children }) => {
   const role = getItem("userRole");
 
   // Show loading or block if role is still being determined
-  if (!token || !role) return <Navigate to="/" replace />;
+  if (!token || !role) return <Navigate to="/signin" replace />;
 
   // console.log('Role right now',role)
 
@@ -26,7 +26,7 @@ const ProtectedRoutes = ({ allowedRoles, children }) => {
   if (allowedRoles.includes(role)) {
     return <>{children}</>;
   } else {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/signin" replace />;
   }
 };
 

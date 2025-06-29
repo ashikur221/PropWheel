@@ -58,11 +58,11 @@ export default function AvatarPopover() {
           <p className="text-xs text-muted-foreground"></p>
         </div>
         <div className="flex flex-col gap-1">
-          <Link to={"/manage-profile"}>
+          {/* <Link to={"/manage-profile"}>
             <Button variant="ghost" className="w-full justify-start text-sm">
               <User className="mr-2 h-4 w-4" /> Profile
             </Button>
-          </Link>
+          </Link> */}
 
           {["seller", "buyer"].includes(role) && (
             <Link to={`/${role}-dashboard`}>

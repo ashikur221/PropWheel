@@ -16,13 +16,16 @@ import useMakeData from "@/hooks/useMakeData";
 import useAxiosSecure from "@/hooks/useAxiosSecure";
 import toast from "react-hot-toast";
 import Pagination from "../common/Pagination";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import SellerContactPopup from "@/pages/dashboardSide/buyerDashboard/SellerContactPopup";
+import { getItem } from "@/lib/LocalStorage";
 
 const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters, refetchAllVehicles }) => {
   console.log(data)
   const { data: brandData } = useBrandData({});
   const { data: makeData } = useMakeData({});
   const axiosSecure = useAxiosSecure();
+  const navigate = useNavigate();
 
   // console.log(data);
 
@@ -172,6 +175,13 @@ const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters, refetchA
 
 
   const saveAddsFunction = async (id, state) => {
+
+    const token = getItem('token');
+    if (!token) {
+      toast.error('Please login first');
+      navigate('/signin')
+    }
+
     const payload = { vehicleId: id };
     const toastId = toast.loading(state ? "Removing..." : "Saving...");
     try {
@@ -288,6 +298,7 @@ const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters, refetchA
                     {/* <button className="py-[10px] px-[16px] bg-Primary rounded-lg text-[#FFF] text-[14px] font-medium cursor-pointer">
                       Contact Seller
                     </button> */}
+                    <SellerContactPopup vehicleData={card} />
                     <Link to={`/ads-view-details/${card?._id}`}>
 
                       <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg [#191919] font-medium cursor-pointer">

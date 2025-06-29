@@ -24,6 +24,7 @@ const BuyDetailsPage = () => {
         sortBy: ''
     });
     const axiosSecure = useAxiosSecure();
+    const axiosPublic = useAxiosPublic();
 
     const { data: categoryData, refetch: refetchAllVehicles } = useQuery({
         queryKey: ["categoryData", id, currentPage, filters],
