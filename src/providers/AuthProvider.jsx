@@ -90,7 +90,7 @@ const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ token, login, logout, reusableCards, user, setUser ,userId,setUserId}}>
+    <AuthContext.Provider value={{ token, profile, login, logout, reusableCards, user, setUser ,userId,setUserId}}>
       {children}
     </AuthContext.Provider>
   );
