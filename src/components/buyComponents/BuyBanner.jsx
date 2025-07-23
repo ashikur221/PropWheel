@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from "react";
 // import image from "../../assets/images/sellerimage.png";
 import { motion } from "framer-motion";

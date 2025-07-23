@@ -30,8 +30,22 @@ import women from "@/assets/logo/women.png";
 import link from "@/assets/logo/link.png";
 import send from "@/assets/logo/send.png";
 import logo from "@/assets/logo/CreateLogo.png";
+import property from "@/assets/images/property.png";
+import property1 from "@/assets/images/property1.png";
+import apart from "@/assets/images/apart.png";
+import apart1 from "@/assets/images/apart1.png";
+import apart2 from "@/assets/images/apart2.png";
+import apart3 from "@/assets/images/apart3.png";
+import apart4 from "@/assets/images/apart4.png";
 
 export const imageProvider = {
+  apart,
+  apart1,
+  apart2,
+  apart3,
+  apart4,
+  property,
+  property1,
   car1,
   car2,
   car3,
