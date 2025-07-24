@@ -5,8 +5,10 @@ import { motion } from "framer-motion";
 import { slideInLeft } from "@/animation/animate";
 import { MoveUpRight } from "lucide-react";
 import { imageProvider } from "@/imageProvider/ImageProvider";
+import { Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
+import "swiper/css/pagination";
 
 const propertyData = [
   { title: "Houses", count: 7, image: imageProvider.apart },
@@ -14,11 +16,14 @@ const propertyData = [
   { title: "Office", count: 4, image: imageProvider.apart2 },
   { title: "Villa", count: 3, image: imageProvider.apart3 },
   { title: "Townhome", count: 2, image: imageProvider.apart4 },
+  { title: "Houses", count: 7, image: imageProvider.property2 },
+  { title: "Apartments", count: 3, image: imageProvider.property3 },
+  { title: "Office", count: 4, image: imageProvider.property4 },
 ];
 
 const ExplorePropertyTypes = () => {
   return (
-    <div className="section-padding-x py-8 lg:py-16">
+    <div className="section-padding-x section-padding-y">
       <motion.div
         variants={slideInLeft}
         initial="hidden"
@@ -38,19 +43,22 @@ const ExplorePropertyTypes = () => {
       </div>
       <div className="mt-6">
         <Swiper
+          modules={[Pagination]}
+          pagination={{ clickable: true }}
           spaceBetween={16}
           loop
           slidesPerView={1.2}
           breakpoints={{
-            640: { slidesPerView: 2.2 },
-            1024: { slidesPerView: 3.2 },
-            1280: { slidesPerView: 4.2 },
+            640: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 },
+            1280: { slidesPerView: 4 },
           }}
           grabCursor={true}
+          className="custom-swiper-pagination my-6"
         >
           {propertyData.map((item, index) => (
             <SwiperSlide key={index}>
-              <div className="border rounded-xl overflow-hidden">
+              <div className="border rounded-xl overflow-hidden mb-12">
                 <img
                   className="w-full hover:scale-105 transform transition duration-500 ease-in-out"
                   src={item.image}

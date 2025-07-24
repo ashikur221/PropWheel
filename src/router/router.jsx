@@ -43,6 +43,7 @@ import ChatList from "@/pages/dashboardSide/chatPages/ChatList";
 import ChatRoom from "@/pages/dashboardSide/chatPages/ChatRoom";
 import PropertyLayout from "@/layout/PropertyLayout";
 import PropertyHome from "@/pages/propertyhome/PropertyHome";
+import PropertyAbout from "@/pages/propertyabout/PropertyAbout";
 
 const router = createBrowserRouter([
   {
@@ -245,8 +246,12 @@ const router = createBrowserRouter([
     element: <PropertyLayout />,
     children: [
       {
-        path: "/property-layout",
+        index: true,
         element: <PropertyHome />,
+      },
+      {
+        path: "about",
+        element: <PropertyAbout />,
       },
     ],
   },

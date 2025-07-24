@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from "react";
 import truck from "../../assets/images/truck.png";
 import Button from "../common/Button";
@@ -5,9 +6,7 @@ import { motion } from "framer-motion";
 import { Zooming } from "@/animation/animate";
 import { Link } from "react-router-dom";
 
-
 const BuyOrSell = () => {
- 
   return (
     <motion.div
       variants={Zooming(0.4)}
