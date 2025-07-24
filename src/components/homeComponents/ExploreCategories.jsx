@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import useCategorydata from "@/hooks/useCategorydata";
 import SkeletonCard from "../contactComponents/SkeletonCard";
+import { imageProvider } from "@/imageProvider/ImageProvider";
 
 const ExploreCategories = () => {
   const { data: categoryData, isLoading, isError, error } = useCategorydata();
@@ -45,10 +46,21 @@ const ExploreCategories = () => {
       </MotionTitle>
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {categories?.map((item, index) => (
+        {[
+          ...(categories || []),
+          {
+            _id: "default-property-card",
+            name: "Property",
+            image: imageProvider?.property,
+          },
+        ]?.map((item, index) => (
           <Link
-            to={`/catgory-details/${item._id}`}
-            state={{ data: item }}
+            to={
+              item._id === "default-property-card"
+                ? "/property-layout"
+                : `/catgory-details/${item._id}`
+            }
+            state={item._id === "default-property-card" ? null : { data: item }}
             key={index}
           >
             <motion.div
@@ -60,19 +72,17 @@ const ExploreCategories = () => {
                 opacity: { duration: 0.3, ease: "easeOut" },
               }}
               viewport={{ once: true }}
-              key={index}
               className="relative max-w-[365px] hover:border-Secondary duration-300 border-6 rounded-12"
             >
               <img
                 src={item.image}
-                alt=""
+                alt={item.name}
                 className="w-full rounded-t-12 hover:scale-[1.01] cursor-pointer duration-300"
               />
               <div className="absolute left-0 rounded-b-12 bottom-0 w-full h-[76px] bg-custom2">
                 <motion.h3
                   initial={{ y: 80, opacity: 0 }}
                   whileInView={{ y: 0, opacity: 1 }}
-                  // viewport={{ once: true, amount: 0.3 }}
                   transition={{
                     delay: 0.3,
                     y: { type: "tween", stiffness: 60 },

@@ -41,6 +41,9 @@ import UpdateAds from "@/components/sellerDashboard/UpdateAds";
 import ChatLayout from "@/pages/dashboardSide/chatPages/ChatLayout";
 import ChatList from "@/pages/dashboardSide/chatPages/ChatList";
 import ChatRoom from "@/pages/dashboardSide/chatPages/ChatRoom";
+import PropertyLayout from "@/layout/PropertyLayout";
+import PropertyHome from "@/pages/propertyhome/PropertyHome";
+import PropertyAbout from "@/pages/propertyabout/PropertyAbout";
 
 const router = createBrowserRouter([
   {
@@ -73,9 +76,7 @@ const router = createBrowserRouter([
       // },
       {
         path: "/buy-details/:id",
-        element: (
-          <BuyDetailsPage />
-        ),
+        element: <BuyDetailsPage />,
       },
       {
         path: "/catgory-details/:_id",
@@ -238,6 +239,21 @@ const router = createBrowserRouter([
   {
     path: "*",
     element: <PageNotFound />,
+  },
+  // property layout
+  {
+    path: "/property-layout",
+    element: <PropertyLayout />,
+    children: [
+      {
+        index: true,
+        element: <PropertyHome />,
+      },
+      {
+        path: "about",
+        element: <PropertyAbout />,
+      },
+    ],
   },
 ]);
 

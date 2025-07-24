@@ -2,8 +2,7 @@ import { motion } from "framer-motion";
 import Title from "../common/Title";
 import useAboutUsData from "@/hooks/useAboutUsData";
 import SkeletonBanner from "../contactComponents/SkeletonBanner";
-import DOMPurify from 'dompurify';
-
+import DOMPurify from "dompurify";
 
 const AboutBanner = () => {
   const { data: aboutUsData, isLoading, isError, error } = useAboutUsData();
@@ -69,7 +68,12 @@ const AboutBanner = () => {
             viewport={{ once: true }}
             className="leading-custom md:mt-6 max-w-[970px] w-full  text-center mx-auto md:text-2xl font-opensans"
           >
-            <p className="" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(sectionSubtitle) }}/>
+            <p
+              className=""
+              dangerouslySetInnerHTML={{
+                __html: DOMPurify.sanitize(sectionSubtitle),
+              }}
+            />
           </MotionTitle>
         </div>
       </div>
