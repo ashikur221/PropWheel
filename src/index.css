@@ -239,3 +239,14 @@ body {
 .bg-custom2 {
   background: var(--color-bg-custom2);
 }
+
+/* Color of the inactive bullets */
+.custom-swiper-pagination .swiper-pagination-bullet {
+  background-color: #d1d5db;
+  opacity: 1;
+}
+
+/* Color of the active bullet */
+.custom-swiper-pagination .swiper-pagination-bullet-active {
+  background-color: #015289;
+}

@@ -30,8 +30,40 @@ import women from "@/assets/logo/women.png";
 import link from "@/assets/logo/link.png";
 import send from "@/assets/logo/send.png";
 import logo from "@/assets/logo/CreateLogo.png";
+import property from "@/assets/images/property.png";
+import property1 from "@/assets/images/property1.png";
+import property2 from "@/assets/images/property2.png";
+import property3 from "@/assets/images/property3.png";
+import property4 from "@/assets/images/property4.png";
+import property5 from "@/assets/images/property5.png";
+import apart from "@/assets/images/apart.png";
+import apart1 from "@/assets/images/apart1.png";
+import apart2 from "@/assets/images/apart2.png";
+import apart3 from "@/assets/images/apart3.png";
+import apart4 from "@/assets/images/apart4.png";
+import review from "@/assets/images/review.png";
+import city from "@/assets/images/city.png";
+import city1 from "@/assets/images/city1.png";
+import city2 from "@/assets/images/city2.png";
+import city3 from "@/assets/images/city3.png";
 
 export const imageProvider = {
+  city,
+  city1,
+  city2,
+  city3,
+  review,
+  apart,
+  apart1,
+  apart2,
+  apart3,
+  apart4,
+  property,
+  property1,
+  property2,
+  property3,
+  property4,
+  property5,
   car1,
   car2,
   car3,

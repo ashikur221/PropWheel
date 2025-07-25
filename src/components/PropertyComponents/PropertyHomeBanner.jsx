@@ -1,0 +1,123 @@
+/* eslint-disable no-unused-vars */
+import { imageProvider } from "@/imageProvider/ImageProvider";
+import React, { useState } from "react";
+import Title from "../common/Title";
+import { motion } from "framer-motion";
+import { slideInBottom } from "@/animation/animate";
+
+const PropertyHomeBanner = () => {
+  const [activeTab, setActiveTab] = useState("All");
+  const tabs = ["All", "For Sale", "For Rent"];
+  return (
+    <section className="relative w-full section-padding-x h-[350px] md:h-screen overflow-hidden">
+      <img
+        src={imageProvider.property1}
+        alt="Banner"
+        className="absolute top-0 left-0 w-full h-full object-cover"
+      />
+
+      {/* Dark overlay */}
+      <div className="absolute top-0 left-0 w-full h-full bg-black/50 z-10" />
+
+      {/* Text Content */}
+      <div className="relative z-20 h-full flex flex-col justify-center items-center gap-4 text-white">
+        <motion.h1
+          variants={slideInBottom}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="text-xl md:text-2xl font-semibold"
+        >
+          THE BEST WAY TO
+        </motion.h1>
+        <motion.div
+          variants={slideInBottom}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          <Title level="title64" className="text-white my-2">
+            Find Your Dream Home
+          </Title>
+        </motion.div>
+        <motion.h2
+          variants={slideInBottom}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="text-lg md:text-xl font-medium"
+        >
+          We’ve more than 745,000 apartments, place & plot.
+        </motion.h2>
+        {/* Tabs and Search Bar */}
+        <motion.div
+          variants={slideInBottom}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="mt-6 w-full max-w-3xl flex flex-col px-4"
+        >
+          {/* Tabs */}
+          <div className="flex justify-center gap-x-2 bg-white rounded-t-lg p-3 overflow-hidden text-sm md:text-base border-b w-[42%]">
+            {tabs.map((tab, i) => (
+              <button
+                key={i}
+                onClick={() => setActiveTab(tab)}
+                className={`px-4 pb-2 font-medium text-black transition-all duration-300 ease-in-out border-b-2 ${
+                  activeTab === tab
+                    ? "border-black"
+                    : "border-transparent hover:border-gray-300"
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+
+          {/* Search Bar */}
+          <div className="bg-white rounded-b-lg rounded-tr-lg flex items-center px-6 py-4 shadow-md">
+            <span className="text-gray-400 mr-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={1.5}
+                stroke="currentColor"
+                className="w-5 h-5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1012 19.5a7.5 7.5 0 004.65-1.65z"
+                />
+              </svg>
+            </span>
+            <input
+              type="text"
+              placeholder="Enter an address, neighborhood, city, or ZIP code"
+              className="w-full outline-none text-[15px] bg-gray-100 p-3 rounded-lg"
+            />
+            <button className="ml-2 bg-Primary  text-white p-3 rounded-lg transition">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={1.5}
+                stroke="currentColor"
+                className="w-5 h-5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1012 19.5a7.5 7.5 0 004.65-1.65z"
+                />
+              </svg>
+            </button>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+export default PropertyHomeBanner;
