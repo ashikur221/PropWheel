@@ -94,6 +94,7 @@ const ChatRoom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
+
   const handleSendMessage = async () => {
     if (!newMessage.trim()) return;
 
