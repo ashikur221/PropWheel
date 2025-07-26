@@ -57,7 +57,7 @@ const Navbar = () => {
     { name: "Home", link: "/property-layout" },
     {
       name: "Buy",
-      link: "/buy",
+      link: "/property-layout/explore-by-category",
     },
     { name: "Sell", link: "/property-layout/property-sell" },
     { name: "About Us", link: "/property-layout/about" },
