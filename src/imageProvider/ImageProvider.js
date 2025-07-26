@@ -36,6 +36,7 @@ import property2 from "@/assets/images/property2.png";
 import property3 from "@/assets/images/property3.png";
 import property4 from "@/assets/images/property4.png";
 import property5 from "@/assets/images/property5.png";
+import property6 from "@/assets/images/property6.png";
 import apart from "@/assets/images/apart.png";
 import apart1 from "@/assets/images/apart1.png";
 import apart2 from "@/assets/images/apart2.png";
@@ -64,6 +65,7 @@ export const imageProvider = {
   property3,
   property4,
   property5,
+  property6,
   car1,
   car2,
   car3,

@@ -34,6 +34,7 @@ const SellerLayout = () => {
       id: 1,
       text: "Dashboard",
       path: "/seller-dashboard",
+      exact: true,
       icon: (active) => <CustomDashboardIcon active={active} />,
     },
     {
@@ -41,6 +42,16 @@ const SellerLayout = () => {
       text: "My Ads",
       path: "/seller-dashboard/my-ads",
       icon: (active) => <CustomListingIcon active={active} />,
+      submenu: [
+        {
+          text: "My Vehicle",
+          path: "/seller-dashboard/my-ads/my-vehicle",
+        },
+        {
+          text: "My Property",
+          path: "/seller-dashboard/my-ads/my-property",
+        },
+      ],
     },
 
     {

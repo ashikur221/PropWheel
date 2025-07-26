@@ -58,7 +58,6 @@ const Navbar = () => {
     {
       name: "Buy",
       link: "/buy",
-      subcategories: data?.categories,
     },
     { name: "Sell", link: "/property-layout/property-sell" },
     { name: "About Us", link: "/property-layout/about" },
@@ -165,6 +164,7 @@ const Navbar = () => {
                 ) : (
                   <NavLink
                     to={item.link}
+                    end={item.link === "/property-layout"} // 👈 this is the key fix
                     className={({ isActive }) =>
                       `relative transition duration-300 font-medium
              ${scrolled ? "text-black" : "text-white"}

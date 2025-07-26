@@ -5,7 +5,7 @@ import ContactPage from "@/pages/contact/ContactPage";
 import CreateAddPage from "@/pages/createAd/CreateAddPage";
 import Home from "@/pages/home/Home";
 import SellPage from "@/pages/sell/SellPage";
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 import ProtectedRoutes from "./ProtectedRoutes";
 import BuyerLayout from "@/layout/BuyerLayout";
 import BuyerDashboard from "@/pages/dashboardSide/buyerDashboard/BuyerDashboard";
@@ -48,6 +48,8 @@ import PropertyContact from "@/pages/propertyRelated/propertyContact/PropertyCon
 import PropertySell from "@/pages/propertyRelated/propertySell/PropertySell";
 import PropertyExploreCategory from "@/pages/propertyRelated/propertyExploreCategory/PropertyExploreCategory";
 import PropertyCategoryDetails from "@/pages/propertyRelated/propertyExploreCategory/PropertyCategoryDetails";
+import SellerPropertyAds from "@/pages/dashboardSide/sellerDashboard/SellerPropertyAds";
+import PropertyAddDetails from "@/pages/dashboardSide/buyerDashboard/PropertyAddDetails";
 
 const router = createBrowserRouter([
   {
@@ -173,7 +175,14 @@ const router = createBrowserRouter([
       },
       {
         path: "my-ads",
+      },
+      {
+        path: "my-ads/my-vehicle",
         element: <SellerMyAds />,
+      },
+      {
+        path: "my-ads/my-property",
+        element: <SellerPropertyAds />,
       },
       {
         path: "card-details",
@@ -203,6 +212,10 @@ const router = createBrowserRouter([
   {
     path: "/ads-view-details/:id",
     element: <AdsViewDetails />,
+  },
+  {
+    path: "/ads-property-details/:id",
+    element: <PropertyAddDetails />,
   },
   {
     path: "/signup-buyer",
@@ -255,7 +268,7 @@ const router = createBrowserRouter([
       },
       {
         path: "property-sell",
-        element: <PropertySell />
+        element: <PropertySell />,
       },
       {
         path: "about",
@@ -263,16 +276,16 @@ const router = createBrowserRouter([
       },
       {
         path: "contact",
-        element: <PropertyContact />
+        element: <PropertyContact />,
       },
       {
         path: "explore-by-category",
-        element: <PropertyExploreCategory />
+        element: <PropertyExploreCategory />,
       },
       {
         path: "property-category-details/:id",
-        element: <PropertyCategoryDetails />
-      }
+        element: <PropertyCategoryDetails />,
+      },
     ],
   },
 ]);
