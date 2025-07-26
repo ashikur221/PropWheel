@@ -81,7 +81,7 @@ const SellerPropertyAds = () => {
         <h1 className="text-[24px] text-Dark font-medium my-3 pb-4">
           My Properties
         </h1>
-        <Link to={"/seller-dashboard/create-ads"}>
+        <Link to={"/seller-dashboard/property/create-ads"}>
           <button className="px-[16px] py-[10px] rounded-lg bg-Primary text-[#FFF] text-[15px] font-medium button-hover">
             + Post new property
           </button>
@@ -108,7 +108,7 @@ const SellerPropertyAds = () => {
               </p>
             )}
 
-            <Link to={`/seller-dashboard/edit-card-details/${item._id}`}>
+            <Link to={`/seller-dashboard/property/edit-ads`}>
               <p className="bg-white absolute top-2 right-2 rounded-xl p-2">
                 <Edit />
               </p>
