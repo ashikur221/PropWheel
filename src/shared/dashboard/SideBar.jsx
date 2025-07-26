@@ -32,6 +32,12 @@ const Sidebar = ({ sidebar, setIsSidebarOpen }) => {
       });
     }
   };
+  const toggleSubmenu = (id, e) => {
+    // Only toggle if the click is on the main link, not a submenu item
+    if (!e.target.closest(".submenu-link")) {
+      setOpenSubmenuId((prev) => (prev === id ? null : id));
+    }
+  };
 
   const isActive = (path, exact = false) => {
     if (exact) {
@@ -45,10 +51,6 @@ const Sidebar = ({ sidebar, setIsSidebarOpen }) => {
       return location.pathname.startsWith(path);
     }
     return location.pathname === path;
-  };
-
-  const toggleSubmenu = (id) => {
-    setOpenSubmenuId((prev) => (prev === id ? null : id));
   };
 
   return (
@@ -88,7 +90,7 @@ const Sidebar = ({ sidebar, setIsSidebarOpen }) => {
               return (
                 <div key={item.id}>
                   <div
-                    onClick={() => toggleSubmenu(item.id)}
+                    onClick={(e) => toggleSubmenu(item.id, e)}
                     className={`flex font-opensans items-center justify-between gap-3 px-4 py-2 my-2 rounded-md font-medium transition-all cursor-pointer ${
                       isParentActive
                         ? "bg-[#f2faff] text-black"
@@ -108,7 +110,6 @@ const Sidebar = ({ sidebar, setIsSidebarOpen }) => {
 
                   <div
                     onMouseEnter={() => setOpenSubmenuId(item.id)}
-                    onMouseLeave={() => setOpenSubmenuId(null)}
                     className={`ml-6 overflow-hidden transition-all duration-300 ease-in-out ${
                       openSubmenuId === item.id ? "max-h-96" : "max-h-0"
                     }`}
