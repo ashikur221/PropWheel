@@ -81,7 +81,7 @@ const ExploreCategories = () => {
               <img
                 src={item.image}
                 alt={item.name}
-                className="w-full rounded-t-12 hover:scale-[1.01] cursor-pointer duration-300"
+                className="w-full h-[250px] overflow-hidden hover:scale-[1.01] cursor-pointer duration-300"
               />
               <div className="absolute left-0 rounded-b-12 bottom-0 w-full h-[76px] bg-custom2">
                 <motion.h3

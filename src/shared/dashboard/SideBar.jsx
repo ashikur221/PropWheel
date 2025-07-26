@@ -37,7 +37,14 @@ const Sidebar = ({ sidebar, setIsSidebarOpen }) => {
     if (exact) {
       return location.pathname === path;
     }
-    return location.pathname.startsWith(path) && path !== "/seller-dashboard";
+    // For parent items, check if any child path is active
+    if (
+      path === "/buyer-dashboard/browse-listing" ||
+      path === "/buyer-dashboard/save-ads"
+    ) {
+      return location.pathname.startsWith(path);
+    }
+    return location.pathname === path;
   };
 
   const toggleSubmenu = (id) => {

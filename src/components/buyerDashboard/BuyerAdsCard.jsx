@@ -10,9 +10,6 @@ import useAxiosSecure from "@/hooks/useAxiosSecure";
 import Pagination from "../common/Pagination";
 
 const SingleCard = ({ data, removeAddsFunction }) => {
-
-
-
   return (
     <div className="bg-[#F4F2F2] rounded-lg mb-6 relative overflow-hidden">
       <img
@@ -46,7 +43,10 @@ const SingleCard = ({ data, removeAddsFunction }) => {
               </button>
             </Link>
           </div>
-          <div onClick={() => removeAddsFunction(data?._id)} className="flex  py-2 px-2 rounded-lg  items-center gap-1 cursor-pointer">
+          <div
+            onClick={() => removeAddsFunction(data?._id)}
+            className="flex  py-2 px-2 rounded-lg  items-center gap-1 cursor-pointer"
+          >
             <CustomBookMarkIcon />
             Remove
           </div>
@@ -58,7 +58,7 @@ const SingleCard = ({ data, removeAddsFunction }) => {
 
 const BuyerAdsCard = ({ SavedAds, removeAddsFunction }) => {
   const { reusableCards } = useAuth();
-  console.log('BuyerAds Card', SavedAds);
+  console.log("BuyerAds Card", SavedAds);
   return (
     <motion.div
       variants={SlideUp(0.2)}
@@ -66,10 +66,16 @@ const BuyerAdsCard = ({ SavedAds, removeAddsFunction }) => {
       whileInView="animate"
       className="p-6"
     >
-      <h1 className="text-[24px] text-Dark font-medium my-3 pb-4">My Ads</h1>
+      <h1 className="text-[24px] text-Dark font-medium my-3 pb-4">
+        My Vehicle Ads
+      </h1>
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 mt-4">
         {SavedAds?.data?.map((item, index) => (
-          <SingleCard key={index} data={item?.vehicle} removeAddsFunction={removeAddsFunction} />
+          <SingleCard
+            key={index}
+            data={item?.vehicle}
+            removeAddsFunction={removeAddsFunction}
+          />
         ))}
       </div>
       <Pagination

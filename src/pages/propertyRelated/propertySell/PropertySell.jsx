@@ -38,6 +38,16 @@ const PropertySell = () => {
     const userRole = getItem("userRole");
     const navigate = useNavigate();
 
+    const handleRoutes = (path) => {
+        console.log(path);
+        if (userRole !== "seller") {
+            toast.error("You are not a seller");
+            return;
+        } else {
+            navigate(path);
+        }
+    }
+
     if (false) {
         return (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 section-padding-x  section-padding-y">
@@ -76,7 +86,7 @@ const PropertySell = () => {
                         to={buttonText === "Create Ad" ? "/seller-dashboard/create-ads" : "/seller-dashboard/my-ads"}
                       > */}
                             <button
-                                // onClick={() => handleRoutes(buttonText === "Create Ad" ? "/seller-dashboard/create-ads" : "/seller-dashboard/my-ads")}
+                                onClick={() => handleRoutes(buttonText === "Create Ad" ? "/seller-dashboard/property/create-ads" : "/seller-dashboard/my-ads/my-property")}
                                 className="px-4 py-2 bg-Primary rounded-lg text-white mt-6 cursor-pointer hover:scale-95 transform transition-all duration-300 ease-in-out">
                                 {buttonText}
                             </button>
