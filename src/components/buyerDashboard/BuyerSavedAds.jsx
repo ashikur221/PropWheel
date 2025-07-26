@@ -47,7 +47,10 @@ const SavedAdsCard = ({ data, removeAddsFunction }) => {
               </button>
             </Link>
           </div>
-          <div onClick={() => removeAddsFunction(data?._id)} className="flex items-center gap-1 cursor-pointer">
+          <div
+            onClick={() => removeAddsFunction(data?._id)}
+            className="flex items-center gap-1 cursor-pointer"
+          >
             <CustomBookMarkIcon />
             Remove
           </div>
@@ -70,7 +73,7 @@ const BuyerSavedAds = () => {
       showCancelButton: true,
       confirmButtonColor: "#3085d6",
       cancelButtonColor: "#d33",
-      confirmButtonText: "Yes, remove it!"
+      confirmButtonText: "Yes, remove it!",
     }).then(async (result) => {
       if (result.isConfirmed) {
         try {
@@ -80,27 +83,22 @@ const BuyerSavedAds = () => {
             Swal.fire({
               title: "Removed!",
               text: res?.data?.message,
-              icon: "success"
+              icon: "success",
             });
             refetch();
           }
         } catch (error) {
-          console.log(error)
+          console.log(error);
           // toast.error(error?.response?.data?.message, { id: toastId });
-           Swal.fire({
-              title: "Removed!",
-              text: error?.response?.data?.message,
-              icon: "success"
-            });
+          Swal.fire({
+            title: "Removed!",
+            text: error?.response?.data?.message,
+            icon: "success",
+          });
         }
       }
     });
-
-  }
-
-
-
-
+  };
 
   return (
     <div>
@@ -108,7 +106,7 @@ const BuyerSavedAds = () => {
         {/* header section  */}
         <div className="flex flex-col md:flex-row justify-center md:justify-between items-center">
           <h2 className="text-[20px] font-medium text-Dark my-2">
-            Your Saved Ads
+            Your Saved Vehicle
           </h2>
           <Link to={"/buyer-dashboard/save-ads"}>
             <button className="bg-[#015289] w-fit text-sm text-white px-4 py-3 cursor-pointer rounded-lg">
@@ -119,24 +117,23 @@ const BuyerSavedAds = () => {
 
         {/* card section  */}
         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 mt-4">
-          {
-            isLoading ? (
-              <>
-                <SkeletonCard />
-                <SkeletonCard />
-                <SkeletonCard />
-              </>
-            ) : (
-              <>
-                {
-                  savedAds?.data?.slice(0, 3)?.map((cardData, index) => (
-                    <SavedAdsCard removeAddsFunction={removeAddsFunction} key={index} data={cardData?.vehicle} />
-                  ))
-                }
-              </>
-            )
-          }
-
+          {isLoading ? (
+            <>
+              <SkeletonCard />
+              <SkeletonCard />
+              <SkeletonCard />
+            </>
+          ) : (
+            <>
+              {savedAds?.data?.slice(0, 3)?.map((cardData, index) => (
+                <SavedAdsCard
+                  removeAddsFunction={removeAddsFunction}
+                  key={index}
+                  data={cardData?.vehicle}
+                />
+              ))}
+            </>
+          )}
         </div>
       </div>
     </div>

@@ -35,7 +35,7 @@ const SellerManageAds = ({ data }) => {
       <div className="w-full  bg-[#FFFFFF] p-5 rounded-lg">
         <div className="flex justify-between">
           <h2 className="text-[20px] font-medium text-Dark my-2">
-            Manage My Ads
+            Manage Vehicle Ads
           </h2>
           <Link to={"/seller-dashboard/my-ads"}>
             <button className="bg-[#015289] w-fit text-sm text-white px-4 py-3 cursor-pointer rounded-lg">
@@ -54,17 +54,15 @@ const SellerManageAds = ({ data }) => {
                 src={item?.imageUrls[0]}
                 alt="image"
               />
-              {
-                item?.isActive ? (
-                  <p className="absolute top-2 left-2 rounded-lg text-xs md:text-base bg-Secondary py-2 px-4 ">
-                    Active ad
-                  </p>
-                ) : (
-                  <p className="absolute top-2 left-2 rounded-lg text-xs md:text-base bg-red-500 py-2 px-4 ">
-                    Inactive ad
-                  </p>
-                )
-              }
+              {item?.isActive ? (
+                <p className="absolute top-2 left-2 rounded-lg text-xs md:text-base bg-Secondary py-2 px-4 ">
+                  Active ad
+                </p>
+              ) : (
+                <p className="absolute top-2 left-2 rounded-lg text-xs md:text-base bg-red-500 py-2 px-4 ">
+                  Inactive ad
+                </p>
+              )}
 
               <Link to={`/seller-dashboard/edit-card-details/${item?._id}`}>
                 <p className="bg-white absolute top-2 right-2 rounded-xl p-2">
