@@ -5,7 +5,7 @@ import ContactPage from "@/pages/contact/ContactPage";
 import CreateAddPage from "@/pages/createAd/CreateAddPage";
 import Home from "@/pages/home/Home";
 import SellPage from "@/pages/sell/SellPage";
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 import ProtectedRoutes from "./ProtectedRoutes";
 import BuyerLayout from "@/layout/BuyerLayout";
 import BuyerDashboard from "@/pages/dashboardSide/buyerDashboard/BuyerDashboard";
@@ -44,6 +44,8 @@ import ChatRoom from "@/pages/dashboardSide/chatPages/ChatRoom";
 import PropertyLayout from "@/layout/PropertyLayout";
 import PropertyHome from "@/pages/propertyhome/PropertyHome";
 import PropertyAbout from "@/pages/propertyabout/PropertyAbout";
+import SellerPropertyAds from "@/pages/dashboardSide/sellerDashboard/SellerPropertyAds";
+import PropertyAddDetails from "@/pages/dashboardSide/buyerDashboard/PropertyAddDetails";
 
 const router = createBrowserRouter([
   {
@@ -169,7 +171,14 @@ const router = createBrowserRouter([
       },
       {
         path: "my-ads",
+      },
+      {
+        path: "my-ads/my-vehicle",
         element: <SellerMyAds />,
+      },
+      {
+        path: "my-ads/my-property",
+        element: <SellerPropertyAds />,
       },
       {
         path: "card-details",
@@ -199,6 +208,10 @@ const router = createBrowserRouter([
   {
     path: "/ads-view-details/:id",
     element: <AdsViewDetails />,
+  },
+  {
+    path: "/ads-property-details/:id",
+    element: <PropertyAddDetails />,
   },
   {
     path: "/signup-buyer",

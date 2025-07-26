@@ -28,17 +28,15 @@ const SellerAddCards = ({ data, onPageChange }) => {
               src={item?.imageUrls[0]}
               alt="image"
             />
-            {
-              item?.isActive ? (
-                <p className="absolute top-2 left-2 rounded-lg text-xs md:text-base bg-Secondary py-2 px-4 ">
-                  Active ad
-                </p>
-              ) : (
-                <p className="absolute top-2 left-2 rounded-lg text-xs md:text-base bg-red-500 py-2 px-4 ">
-                  Inactive ad
-                </p>
-              )
-            }
+            {item?.isActive ? (
+              <p className="absolute top-2 left-2 rounded-lg text-xs md:text-base bg-Secondary py-2 px-4 ">
+                Active ad
+              </p>
+            ) : (
+              <p className="absolute top-2 left-2 rounded-lg text-xs md:text-base bg-red-500 py-2 px-4 ">
+                Inactive ad
+              </p>
+            )}
 
             <Link to={`/seller-dashboard/edit-card-details/${item._id}`}>
               <p className="bg-white absolute top-2 right-2 rounded-xl p-2">
@@ -75,10 +73,7 @@ const SellerAddCards = ({ data, onPageChange }) => {
           </div>
         ))}
       </div>
-      <Pagination
-        pagination={data?.pagination}
-        onPageChange={onPageChange}
-      />
+      <Pagination pagination={data?.pagination} onPageChange={onPageChange} />
     </div>
   );
 };
