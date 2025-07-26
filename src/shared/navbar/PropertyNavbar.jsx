@@ -59,9 +59,9 @@ const Navbar = () => {
       name: "Buy",
       link: "/buy",
     },
-    { name: "Sell", link: "/sell" },
+    { name: "Sell", link: "/property-layout/property-sell" },
     { name: "About Us", link: "/property-layout/about" },
-    { name: "Contact Us", link: "/contact" },
+    { name: "Contact Us", link: "/property-layout/contact" },
   ];
 
   // Function to close mobile menu when a link is clicked
@@ -84,26 +84,23 @@ const Navbar = () => {
           opacity: { duration: 0.2 },
           ease: "easeOut",
         }}
-        className={`section-padding-x py-4 fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${
-          scrolled
+        className={`section-padding-x py-4 fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${scrolled
             ? "bg-white/80 backdrop-blur-sm shadow-md "
             : "bg-transparent"
-        }`}
+          }`}
       >
         <div
-          className={`flex items-center justify-between  rounded-12 ${
-            scrolled
+          className={`flex items-center justify-between  rounded-12 ${scrolled
               ? "border-transparent p-2"
               : "backdrop-blur-md border border-[#8E969C] p-4"
-          }`}
+            }`}
         >
           {/* Logo */}
           <div>
             <Link
               to="/"
-              className={`text-2xl font-bold ${
-                scrolled ? "text-black" : "text-white"
-              }`}
+              className={`text-2xl font-bold ${scrolled ? "text-black" : "text-white"
+                }`}
               onClick={handleNavLinkClick}
             >
               Logo Here
@@ -132,9 +129,8 @@ const Navbar = () => {
                       {item.name}
                       <ChevronDown
                         size={16}
-                        className={`transition-transform duration-200 ${
-                          buyDropdownOpen ? "rotate-180" : ""
-                        }`}
+                        className={`transition-transform duration-200 ${buyDropdownOpen ? "rotate-180" : ""
+                          }`}
                       />
                     </button>
 
@@ -153,11 +149,10 @@ const Navbar = () => {
                           <NavLink
                             key={subIndex}
                             to={`/buy-details/${subItem._id}`}
-                            className={`block px-4 py-2 text-sm ${
-                              scrolled
+                            className={`block px-4 py-2 text-sm ${scrolled
                                 ? "text-gray-700 hover:bg-gray-100"
                                 : "text-white hover:bg-gray-700"
-                            }`}
+                              }`}
                             onClick={() => setBuyDropdownOpen(false)}
                           >
                             {subItem.name}
@@ -198,9 +193,8 @@ const Navbar = () => {
           <div className="lg:hidden">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`p-2 rounded-md ${
-                scrolled ? "bg-white shadow-md text-gray-800" : "text-white"
-              }`}
+              className={`p-2 rounded-md ${scrolled ? "bg-white shadow-md text-gray-800" : "text-white"
+                }`}
             >
               {isMobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
             </button>
