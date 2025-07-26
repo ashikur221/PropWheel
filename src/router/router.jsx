@@ -53,6 +53,7 @@ import PropertyAddDetails from "@/pages/dashboardSide/buyerDashboard/PropertyAdd
 import PropertyCreateAds from "@/components/sellerDashboard/PropertyCreateAds";
 import PropertyEditAds from "@/components/sellerDashboard/PropertyEditAds";
 import PropertyBrowseListing from "@/pages/dashboardSide/buyerDashboard/PropertyBrowseListing";
+import BuyerSavedProperty from "@/components/buyerDashboard/BuyerSavedProperty ";
 
 const router = createBrowserRouter([
   {
@@ -141,15 +142,29 @@ const router = createBrowserRouter([
       },
       {
         path: "browse-listing",
-        element: <BrowseListing />,
-      },
-      {
-        path: "property/browse-listing",
-        element: <PropertyBrowseListing />
+        children: [
+          {
+            path: "my-vehicle",
+            element: <BrowseListing />,
+          },
+          {
+            path: "my-property",
+            element: <PropertyBrowseListing />,
+          },
+        ],
       },
       {
         path: "save-ads",
-        element: <SavedAds />,
+        children: [
+          {
+            path: "my-vehicle",
+            element: <SavedAds />,
+          },
+          {
+            path: "my-property",
+            element: <BuyerSavedProperty />,
+          },
+        ],
       },
       {
         path: "buyer-messages",
@@ -198,11 +213,11 @@ const router = createBrowserRouter([
       },
       {
         path: "property/create-ads",
-        element: <PropertyCreateAds />
+        element: <PropertyCreateAds />,
       },
       {
         path: "property/edit-ads",
-        element: <PropertyEditAds />
+        element: <PropertyEditAds />,
       },
       {
         path: "edit-card-details/:id",

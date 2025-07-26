@@ -23,9 +23,9 @@ const PropertyAddDetails = () => {
     dealerEmail: "contact@primeproperties.com",
     dealerPhone: "+1 (555) 123-4567",
     imageUrls: [
-      imageProvider.property6,
-      imageProvider.property6,
-      imageProvider.property6,
+      imageProvider.property7,
+      imageProvider.property7,
+      imageProvider.property7,
     ],
     features: {
       bedrooms: 4,

@@ -6,7 +6,7 @@ import {
   CustomLogoutIcon,
   CustomListingIcon,
 } from "@/lib/CustomIconPackages";
-import { SearchIcon } from "lucide-react";
+import { SearchIcon, ChevronDown, ChevronUp } from "lucide-react";
 import toast from "react-hot-toast";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
@@ -37,7 +37,18 @@ const Sidebar = ({ sidebar, setIsSidebarOpen }) => {
     if (exact) {
       return location.pathname === path;
     }
-    return location.pathname.startsWith(path) && path !== "/seller-dashboard";
+    // For parent items, check if any child path is active
+    if (
+      path === "/buyer-dashboard/browse-listing" ||
+      path === "/buyer-dashboard/save-ads"
+    ) {
+      return location.pathname.startsWith(path);
+    }
+    return location.pathname === path;
+  };
+
+  const toggleSubmenu = (id) => {
+    setOpenSubmenuId((prev) => (prev === id ? null : id));
   };
 
   return (
@@ -69,36 +80,52 @@ const Sidebar = ({ sidebar, setIsSidebarOpen }) => {
 
           {sidebar.map((item) => {
             const active = isActive(item.path, item.exact);
+            const isParentActive = item.submenu?.some((sub) =>
+              isActive(sub.path)
+            );
 
             if (item.submenu) {
-              const isParentActive = item.submenu.some((sub) =>
-                isActive(sub.path)
-              );
               return (
-                <div
-                  key={item.id}
-                  onMouseEnter={() => setOpenSubmenuId(item.id)}
-                  onMouseLeave={() => setOpenSubmenuId(null)}
-                >
+                <div key={item.id}>
                   <div
-                    className={`flex font-opensans items-center gap-3 px-4 py-2 my-2 rounded-md font-medium transition-all cursor-pointer ${
+                    onClick={() => toggleSubmenu(item.id)}
+                    className={`flex font-opensans items-center justify-between gap-3 px-4 py-2 my-2 rounded-md font-medium transition-all cursor-pointer ${
                       isParentActive
                         ? "bg-[#f2faff] text-black"
                         : "text-gray-700 hover:bg-gray-100"
                     }`}
                   >
-                    {item.icon(isParentActive)}
-                    {item.text}
+                    <div className="flex items-center gap-3">
+                      {item.icon(isParentActive)}
+                      {item.text}
+                    </div>
+                    {openSubmenuId === item.id ? (
+                      <ChevronUp className="w-4 h-4" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4" />
+                    )}
                   </div>
 
-                  {openSubmenuId === item.id && (
-                    <div className="ml-6 mt-1 space-y-1">
+                  <div
+                    onMouseEnter={() => setOpenSubmenuId(item.id)}
+                    onMouseLeave={() => setOpenSubmenuId(null)}
+                    className={`ml-6 overflow-hidden transition-all duration-300 ease-in-out ${
+                      openSubmenuId === item.id ? "max-h-96" : "max-h-0"
+                    }`}
+                  >
+                    <div
+                      className={`space-y-1 transition-opacity duration-200 ${
+                        openSubmenuId === item.id
+                          ? "opacity-100 delay-100"
+                          : "opacity-0"
+                      }`}
+                    >
                       {item.submenu.map((sub, index) => (
                         <Link
                           key={index}
                           to={sub.path}
                           onClick={() => setIsSidebarOpen(false)}
-                          className={`block px-3 py-2.5 rounded-md text-sm font-medium transition duration-200 ease-in-out ${
+                          className={`block px-3 py-2.5 rounded-md text-sm font-medium ${
                             isActive(sub.path)
                               ? "bg-orange-100 text-black"
                               : "text-gray-700 hover:bg-gray-100"
@@ -108,7 +135,7 @@ const Sidebar = ({ sidebar, setIsSidebarOpen }) => {
                         </Link>
                       ))}
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             }

@@ -35,6 +35,7 @@ const BuyerLayout = () => {
       id: 1,
       text: "Dashboard",
       path: "/buyer-dashboard",
+      exact: true,
       icon: (active) => <CustomDashboardIcon active={active} />,
     },
     {
@@ -42,12 +43,32 @@ const BuyerLayout = () => {
       text: "Browse Listings",
       path: "/buyer-dashboard/browse-listing",
       icon: (active) => <CustomListingIcon active={active} />,
+      submenu: [
+        {
+          text: "My Vehicles",
+          path: "/buyer-dashboard/browse-listing/my-vehicle",
+        },
+        {
+          text: "My Properties",
+          path: "/buyer-dashboard/browse-listing/my-property",
+        },
+      ],
     },
     {
       id: 3,
       text: "Saved Ads",
       path: "/buyer-dashboard/save-ads",
       icon: (active) => <CustomAdsIcon active={active} />,
+      submenu: [
+        {
+          text: "Vehicles Ads",
+          path: "/buyer-dashboard/save-ads/my-vehicle",
+        },
+        {
+          text: "Properties Ads",
+          path: "/buyer-dashboard/save-ads/my-property",
+        },
+      ],
     },
     {
       id: 4,

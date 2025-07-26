@@ -1,6 +1,7 @@
 import BuyerDashboardCard from "@/components/buyerDashboard/BuyerDashboardCard";
 import BuyerRecomendation from "@/components/buyerDashboard/BuyerRecomendation";
 import BuyerSavedAds from "@/components/buyerDashboard/BuyerSavedAds";
+import BuyerSavedPropertyAds from "@/components/buyerDashboard/BuyerSavedPropertyAds ";
 import RecentMessage from "@/components/buyerDashboard/RecentMessage";
 
 const BuyerDashboard = () => {
@@ -18,13 +19,12 @@ const BuyerDashboard = () => {
         </div>
         <BuyerDashboardCard />
         <BuyerSavedAds />
+        <BuyerSavedPropertyAds />
         <div className="flex flex-col xl:flex-row my-5 gap-5">
           <div className="xl:w-2/3">
             <BuyerRecomendation />
           </div>
-          <div className="xl:w-1/3">
-            {/* <RecentMessage /> */}
-          </div>
+          <div className="xl:w-1/3">{/* <RecentMessage /> */}</div>
         </div>
       </div>
     </div>
