@@ -45,6 +45,9 @@ import PropertyLayout from "@/layout/PropertyLayout";
 import PropertyHome from "@/pages/propertyhome/PropertyHome";
 import PropertyAbout from "@/pages/propertyabout/PropertyAbout";
 import PropertyContact from "@/pages/propertyRelated/propertyContact/PropertyContact";
+import PropertySell from "@/pages/propertyRelated/propertySell/PropertySell";
+import PropertyExploreCategory from "@/pages/propertyRelated/propertyExploreCategory/PropertyExploreCategory";
+import PropertyCategoryDetails from "@/pages/propertyRelated/propertyExploreCategory/PropertyCategoryDetails";
 
 const router = createBrowserRouter([
   {
@@ -251,12 +254,24 @@ const router = createBrowserRouter([
         element: <PropertyHome />,
       },
       {
+        path: "property-sell",
+        element: <PropertySell />
+      },
+      {
         path: "about",
         element: <PropertyAbout />,
       },
       {
         path: "contact",
         element: <PropertyContact />
+      },
+      {
+        path: "explore-by-category",
+        element: <PropertyExploreCategory />
+      },
+      {
+        path: "property-category-details/:id",
+        element: <PropertyCategoryDetails />
       }
     ],
   },

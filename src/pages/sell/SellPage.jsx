@@ -24,6 +24,8 @@ const SellPage = () => {
   if (isError) {
     return <div>Error: {error.message}</div>;
   }
+
+  
   const { backgroundContent, content } = sellData || {};
 
   const handleRoutes = (path) => {
