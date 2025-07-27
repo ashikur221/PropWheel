@@ -141,19 +141,14 @@ const PropertyExploreCat = () => {
                                  hover:scale-[1.01] cursor-pointer duration-300"
                             />
                             <div className="absolute left-0 rounded-b-12 bottom-0 w-full h-[76px] bg-custom2">
-                                <motion.h3
-                                    initial={{ y: 80, opacity: 0 }}
-                                    whileInView={{ y: 0, opacity: 1 }}
-                                    transition={{
-                                        delay: 0.3,
-                                        y: { type: "tween", stiffness: 60 },
-                                        opacity: { duration: 0.3, ease: "easeOut" },
-                                    }}
+                                <h3
+                                    
                                     viewport={{ once: true }}
                                     className="absolute flex items-center justify-center w-full h-full text-white"
                                 >
                                     {item.name}
-                                </motion.h3>
+                                </h3>
+                                
                             </div>
                         </motion.div>
                     </Link>
