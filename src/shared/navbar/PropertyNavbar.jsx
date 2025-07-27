@@ -58,6 +58,12 @@ const Navbar = () => {
     {
       name: "Buy",
       link: "/property-layout/explore-by-category",
+      subcategories: [
+        { name: "Hotel", _id: "685104ea34b1a113918e73cf" },
+        { name: "Villa", _id: "685104b534b1a113918e73cc" },
+        { name: "Motel", _id: "685104ea34b1a113918e73cf" },
+        { name: "Villa", _id: "685104b534b1a113918e73cc" },
+      ]
     },
     { name: "Sell", link: "/property-layout/property-sell" },
     { name: "About Us", link: "/property-layout/about" },
@@ -85,14 +91,14 @@ const Navbar = () => {
           ease: "easeOut",
         }}
         className={`section-padding-x py-4 fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${scrolled
-            ? "bg-white/80 backdrop-blur-sm shadow-md "
-            : "bg-transparent"
+          ? "bg-white/80 backdrop-blur-sm shadow-md "
+          : "bg-transparent"
           }`}
       >
         <div
           className={`flex items-center justify-between  rounded-12 ${scrolled
-              ? "border-transparent p-2"
-              : "backdrop-blur-md border border-[#8E969C] p-4"
+            ? "border-transparent p-2"
+            : "backdrop-blur-md border border-[#8E969C] p-4"
             }`}
         >
           {/* Logo */}
@@ -148,10 +154,10 @@ const Navbar = () => {
                         {item.subcategories.map((subItem, subIndex) => (
                           <NavLink
                             key={subIndex}
-                            to={`/buy-details/${subItem._id}`}
+                            to={`/property-layout/property-category-details/${subItem._id}`}
                             className={`block px-4 py-2 text-sm ${scrolled
-                                ? "text-gray-700 hover:bg-gray-100"
-                                : "text-white hover:bg-gray-700"
+                              ? "text-gray-700 hover:bg-gray-100"
+                              : "text-white hover:bg-gray-700"
                               }`}
                             onClick={() => setBuyDropdownOpen(false)}
                           >

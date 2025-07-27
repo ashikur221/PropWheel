@@ -91,7 +91,7 @@ const PropertyHomeBanner = () => {
             </span>
             <input
               type="text"
-              placeholder="Enter an address, neighborhood, city, or ZIP code"
+              placeholder="Enter an address, neighborhood or ZIP code"
               className="w-full outline-none text-[15px] bg-gray-100 p-3 rounded-lg"
             />
             <button className="ml-2 bg-Primary  text-white p-3 rounded-lg transition">
