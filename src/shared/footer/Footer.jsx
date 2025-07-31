@@ -2,10 +2,26 @@ import Title from "@/components/common/Title";
 import SkeletonBanner from "@/components/contactComponents/SkeletonBanner";
 import useFooterData, { useContactInfoData } from "@/hooks/useFooterData";
 import { Mail, MapPinCheckInside, Phone } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   const { data: footerData, isLoading, isError, error } = useFooterData();
   const { data: contactData } = useContactInfoData();
+
+  const QuickLinks = [
+    {
+      name: "Home",
+      link: "/"
+    },
+    {
+      name: "About Us",
+      link: "/about"
+    },
+    {
+      name: "Contact",
+      link: "/contact"
+    }
+  ]
 
   if (isLoading) {
     return (
@@ -54,14 +70,17 @@ const Footer = () => {
               Quick Links
             </h2>
             <ul className="mt-3 md:mt-4 space-y-3 md:space-y-4 text-sm md:text-base text-Dark">
-              {["Home", "Buy ", "Sell ", "About Us", "Contact"].map(
+              {QuickLinks.map(
                 (item, index) => (
-                  <li
-                    key={index}
-                    className="cursor-pointer transition hover:text-Grey "
-                  >
-                    {item}
-                  </li>
+                  <Link to={item?.link}>
+                    <li
+                      key={index}
+                      className="cursor-pointer transition hover:text-Grey my-3 "
+                    >
+                      {item?.name}
+                    </li>
+                  </Link>
+
                 )
               )}
             </ul>
@@ -77,14 +96,14 @@ const Footer = () => {
                 <Mail className="text-Primary size-4 md:size-5" />
                 <span>{email}</span>
               </li>
-              <li className="flex items-center gap-2 cursor-pointer ">
+              {/* <li className="flex items-center gap-2 cursor-pointer ">
                 <Phone className="text-Primary size-4 md:size-5" />
                 <span>{phone}</span>
               </li>
               <li className="flex items-center gap-2 cursor-pointer ">
                 <MapPinCheckInside className="text-Primary size-4 md:size-5" />
                 <span>{address}</span>
-              </li>
+              </li> */}
             </ul>
           </div>
         </div>
