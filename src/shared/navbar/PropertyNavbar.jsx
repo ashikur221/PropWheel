@@ -65,9 +65,9 @@ const Navbar = () => {
         { name: "Villa", _id: "685104b534b1a113918e73cc" },
       ]
     },
+    { name: "Rent", link: "/property-layout/property-sell" },
     { name: "Sell", link: "/property-layout/property-sell" },
-    { name: "About Us", link: "/property-layout/about" },
-    { name: "Contact Us", link: "/property-layout/contact" },
+    { name: "List a Rental", link: "/property-layout/about" },
   ];
 
   // Function to close mobile menu when a link is clicked
