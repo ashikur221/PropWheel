@@ -57,17 +57,13 @@ const Navbar = () => {
     { name: "Home", link: "/property-layout" },
     {
       name: "Buy",
-      link: "/property-layout/explore-by-category",
-      subcategories: [
-        { name: "Hotel", _id: "685104ea34b1a113918e73cf" },
-        { name: "Villa", _id: "685104b534b1a113918e73cc" },
-        { name: "Motel", _id: "685104ea34b1a113918e73cf" },
-        { name: "Villa", _id: "685104b534b1a113918e73cc" },
-      ]
+      link: "/property-layout/buy-property/explore-by-category",
     },
-    { name: "Rent", link: "/property-layout/property-sell" },
+    { name: "Rent", link: "/property-layout/rent-property/explore-by-category" },
     { name: "Sell", link: "/property-layout/property-sell" },
-    { name: "List a Rental", link: "/property-layout/about" },
+    { name: "List a Rental", link: "/seller-dashboard/property/create-ads" },
+    { name: "About Us", link: "/about" },
+    { name: "Contact Us", link: "/contact" },
   ];
 
   // Function to close mobile menu when a link is clicked

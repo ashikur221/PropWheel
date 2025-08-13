@@ -6,7 +6,7 @@ import React from 'react';
 const PropertyExploreCategory = () => {
     return (
         <div>
-            <PropertyExploreBanner />
+            <PropertyExploreBanner title={"All Property for Sale"}/>
             <CommonPageWrapper>
                 <PropertyExploreCat />
             </CommonPageWrapper>

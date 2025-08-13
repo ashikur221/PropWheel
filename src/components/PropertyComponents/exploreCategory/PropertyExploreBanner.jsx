@@ -4,7 +4,7 @@ import React from "react";
 import { imageProvider } from "@/imageProvider/ImageProvider";
 import Title from "@/components/common/Title";
 
-const PropertyExploreBanner = () => {
+const PropertyExploreBanner = ({ title }) => {
     return (
         <section className="relative w-full section-padding-x h-[350px] md:h-screen overflow-hidden">
             <img
@@ -25,7 +25,7 @@ const PropertyExploreBanner = () => {
                     viewport={{ once: true, amount: 0.2 }}
                 >
                     <Title level="title64" className="text-white my-2">
-                        All Property for Sell
+                        {title}
                     </Title>
                 </motion.div>
             </div>
