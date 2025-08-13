@@ -38,7 +38,7 @@ const PropertyBuyOrSell = () => {
                 Submit Property
               </button>
             </Link>
-            <Link to={"/"}>
+            <Link to={"/property-layout/buy-property/explore-by-category"}>
               <button className="mt-6 px-6 text-[15px] py-3 bg-white text-black hover:bg-Primary hover:text-white rounded-lg cursor-pointer">
                 Browse Propersties
               </button>
