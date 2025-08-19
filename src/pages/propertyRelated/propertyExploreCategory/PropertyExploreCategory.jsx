@@ -10,7 +10,7 @@ import { motion } from "framer-motion";
 
 
 
-const PropertyCategoryBanner = ({ title, backgroundImage }) => {
+const PropertyBuyCategoryBanner = ({ title, backgroundImage }) => {
     return (
         <section className="relative w-full section-padding-x h-[350px] md:h-screen overflow-hidden">
             <img
@@ -43,11 +43,10 @@ const PropertyCategoryBanner = ({ title, backgroundImage }) => {
 const PropertyExploreCategory = () => {
 
     const { data } = useBuyHeroPropertyData();
-    console.log(data);
 
     return (
         <div>
-            <PropertyCategoryBanner title={data?.title} backgroundImage={data?.backgroundContent} />
+            <PropertyBuyCategoryBanner title={data?.title} backgroundImage={data?.backgroundContent} />
             <CommonPageWrapper>
                 <PropertyExploreCat />
             </CommonPageWrapper>

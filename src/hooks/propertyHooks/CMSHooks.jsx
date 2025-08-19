@@ -18,3 +18,53 @@ export const useBuyHeroPropertyData = () => {
         },
     });
 };
+
+
+export const useRentHeroPropertyData = () => {
+    const axiosPublic = useAxiosPublic();
+
+    return useQuery({
+        queryKey: ["RentHeroPropertyData"],
+        queryFn: async () => {
+            const { data } = await axiosPublic.get("/property/rent/hero");
+            if (data.success) {
+                return data.data;
+            } else {
+                throw new Error(data.message || "Failed to fetch hero property data");
+            }
+        },
+    });
+};
+
+export const useAboutHeroPropertyData = () => {
+    const axiosPublic = useAxiosPublic();
+
+    return useQuery({
+        queryKey: ["AboutHeroPropertyData"],
+        queryFn: async () => {
+            const { data } = await axiosPublic.get("/property/about/hero");
+            if (data.success) {
+                return data.data;
+            } else {
+                throw new Error(data.message || "Failed to fetch hero property data");
+            }
+        },
+    });
+};
+
+
+export const usePropertyWhyChooseUs = () => {
+    const axiosPublic = useAxiosPublic();
+
+    return useQuery({
+        queryKey: ["PropertyWhyChooseUs"],
+        queryFn: async () => {
+            const { data } = await axiosPublic.get("/property/why-choose");
+            if (data.success) {
+                return data.data;
+            } else {
+                throw new Error(data.message || "Failed to fetch hero property data");
+            }
+        },
+    });
+};
