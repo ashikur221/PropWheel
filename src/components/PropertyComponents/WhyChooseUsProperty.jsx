@@ -14,7 +14,7 @@ const WhyChooseUsProperty = () => {
   console.log(data);
 
   return (
-    <div className="px-16 lg:px-[200px] section-padding-y flex flex-col lg:flex-row justify-between items-center">
+    <div className="section-padding-x lg:px-[200px] section-padding-y flex flex-col lg:flex-row justify-between items-center">
       <motion.div
         variants={slideInLeft}
         initial="hidden"
@@ -33,7 +33,7 @@ const WhyChooseUsProperty = () => {
           </div>
           <div>
             <p className="text-sm text-gray-500 mb-1">Top Rent</p>
-            <h2 className="text-lg font-bold">{data.section?.totalRent}</h2>
+            <h2 className="text-lg font-bold">{data?.section?.totalRent}</h2>
           </div>
         </div>
       </motion.div>
@@ -65,10 +65,10 @@ const WhyChooseUsProperty = () => {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.2 }}
-                className="flex items-center gap-4 my-4"
+                className="flex flex-col lg:flex-row items-center gap-4 my-4"
               >
-                <div className="w-16 h-16 flex justify-center items-center bg-gray-200 rounded-full">
-                  <img src={step?.iconUrl} className="w-8" alt="" />
+                <div className="w-16 h-16 flex justify-center items-center   bg-gray-200 rounded-full">
+                  <img src={step?.iconUrl} className="w-8 mx-auto" alt="" />
                 </div>
                 <div>
                   <h2 className="text-lg font-semibold mb-2">
