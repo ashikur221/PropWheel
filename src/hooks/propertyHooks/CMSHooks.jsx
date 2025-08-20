@@ -68,3 +68,37 @@ export const usePropertyWhyChooseUs = () => {
         },
     });
 };
+
+
+export const useBuySellSection = () => {
+    const axiosPublic = useAxiosPublic();
+
+    return useQuery({
+        queryKey: ["BuySellSection"],
+        queryFn: async () => {
+            const { data } = await axiosPublic.get("/property/buy-sell");
+            if (data.success) {
+                return data.data;
+            } else {
+                throw new Error(data.message || "Failed to fetch hero property data");
+            }
+        },
+    });
+};
+
+
+export const useWhoWeAreSection = () => {
+    const axiosPublic = useAxiosPublic();
+
+    return useQuery({
+        queryKey: ["WhoWeAreSection"],
+        queryFn: async () => {
+            const { data } = await axiosPublic.get("/property/who-we_are");
+            if (data.success) {
+                return data.data;
+            } else {
+                throw new Error(data.message || "Failed to fetch hero property data");
+            }
+        },
+    });
+};

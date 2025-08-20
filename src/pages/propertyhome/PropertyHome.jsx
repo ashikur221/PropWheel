@@ -17,7 +17,7 @@ const PropertyHome = () => {
       <ExplorePropertyTypes />
       <PropertyFeatureListing />
       <WhyChooseUsProperty />
-      <PropertyExperience />
+      {/* <PropertyExperience /> */}
       {/* <PropertiesCity /> */}
       <div className="my-10 lg:my-20">
         <OurClientSay />

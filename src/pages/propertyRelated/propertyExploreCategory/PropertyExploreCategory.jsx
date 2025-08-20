@@ -7,6 +7,7 @@ import { useBuyHeroPropertyData } from '@/hooks/propertyHooks/CMSHooks';
 import { imageProvider } from '@/imageProvider/ImageProvider';
 import React from 'react';
 import { motion } from "framer-motion";
+import { ScrollRestoration } from 'react-router-dom';
 
 
 
@@ -46,6 +47,7 @@ const PropertyExploreCategory = () => {
 
     return (
         <div>
+            <ScrollRestoration />
             <PropertyBuyCategoryBanner title={data?.title} backgroundImage={data?.backgroundContent} />
             <CommonPageWrapper>
                 <PropertyExploreCat />

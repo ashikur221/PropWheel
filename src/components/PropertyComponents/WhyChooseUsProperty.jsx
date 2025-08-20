@@ -11,10 +11,9 @@ const WhyChooseUsProperty = () => {
 
   const { data } = usePropertyWhyChooseUs();
 
-  console.log(data);
 
   return (
-    <div className="section-padding-x lg:px-[200px] section-padding-y flex flex-col lg:flex-row justify-between items-center">
+    <div className="section-padding-x lg:px-[200px] section-padding-y flex gap-4 flex-col lg:flex-row justify-between items-center">
       <motion.div
         variants={slideInLeft}
         initial="hidden"

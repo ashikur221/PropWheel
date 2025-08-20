@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from "react";
 import { motion } from "framer-motion";
 import { SlideLeft, SlideRight } from "@/animation/animate";
@@ -25,7 +26,6 @@ const SellPage = () => {
     return <div>Error: {error.message}</div>;
   }
 
-  
   const { backgroundContent, content } = sellData || {};
 
   const handleRoutes = (path) => {
@@ -36,7 +36,7 @@ const SellPage = () => {
     } else {
       navigate(path);
     }
-  }
+  };
 
   return (
     <div
@@ -67,8 +67,15 @@ const SellPage = () => {
                 to={buttonText === "Create Ad" ? "/seller-dashboard/create-ads" : "/seller-dashboard/my-ads"}
               > */}
               <button
-                onClick={() => handleRoutes(buttonText === "Create Ad" ? "/seller-dashboard/create-ads" : "/seller-dashboard/my-ads")}
-                className="px-4 py-2 bg-Primary rounded-lg text-white mt-6 cursor-pointer hover:scale-95 transform transition-all duration-300 ease-in-out">
+                onClick={() =>
+                  handleRoutes(
+                    buttonText === "Create Ad"
+                      ? "/seller-dashboard/create-ads"
+                      : "/seller-dashboard/my-ads"
+                  )
+                }
+                className="px-4 py-2 bg-Primary rounded-lg text-white mt-6 cursor-pointer hover:scale-95 transform transition-all duration-300 ease-in-out"
+              >
                 {buttonText}
               </button>
               {/* </Link> */}
