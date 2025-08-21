@@ -5,11 +5,11 @@ import React from "react";
 import Title from "../common/Title";
 import { imageProvider } from "@/imageProvider/ImageProvider";
 
-const PropertyAboutBanner = () => {
+const PropertyAboutBanner = ({ data }) => {
   return (
     <section className="relative w-full section-padding-x h-[350px] md:h-screen overflow-hidden">
       <img
-        src={imageProvider.property1}
+        src={data?.backgroundContent}
         alt="Banner"
         className="absolute top-0 left-0 w-full h-full object-cover"
       />
@@ -26,7 +26,7 @@ const PropertyAboutBanner = () => {
           viewport={{ once: true, amount: 0.2 }}
         >
           <Title level="title64" className="text-white my-2">
-            About Us
+            {data?.title}
           </Title>
         </motion.div>
       </div>

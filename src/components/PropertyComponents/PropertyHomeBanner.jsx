@@ -4,48 +4,58 @@ import React, { useState } from "react";
 import Title from "../common/Title";
 import { motion } from "framer-motion";
 import { slideInBottom } from "@/animation/animate";
+import { useHomeHero } from "@/hooks/propertyHooks/CMSHooks";
 
 const PropertyHomeBanner = () => {
   const [activeTab, setActiveTab] = useState("All");
   const tabs = ["All", "For Sale", "For Rent"];
+
+  const { data, isLoading } = useHomeHero();
+
+  console.log(data);
+
   return (
     <section className="relative w-full section-padding-x h-[350px] md:h-screen overflow-hidden">
       <img
-        src={imageProvider.property1}
+        src={data?.backgroundContent}
         alt="Banner"
         className="absolute top-0 left-0 w-full h-full object-cover"
       />
 
       {/* Text Content */}
       <div className="relative z-20 h-full flex flex-col justify-center items-center gap-4 text-white">
-        <motion.h1
-          variants={slideInBottom}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          className="text-xl md:text-2xl font-semibold"
-        >
-          THE BEST WAY TO
-        </motion.h1>
-        <motion.div
-          variants={slideInBottom}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-        >
-          <Title level="title64" className="text-white my-2">
-            Find Your Dream Home
-          </Title>
-        </motion.div>
-        <motion.h2
-          variants={slideInBottom}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          className="text-lg md:text-xl font-medium"
-        >
-          We’ve more than 745,000 apartments, place & plot.
-        </motion.h2>
+        <div className="text-center hidden md:block">
+          <motion.h1
+            variants={slideInBottom}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            className="text-xl md:text-2xl font-semibold"
+          >
+            {data?.subtitle}
+          </motion.h1>
+          <motion.div
+            variants={slideInBottom}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+          >
+            <p className="text-white my-2 text-2xl md:text-6xl font-bold">
+              {data?.title}
+            </p>
+          </motion.div>
+          <motion.h2
+            variants={slideInBottom}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            className="text-lg md:text-xl font-medium"
+          >
+            {data?.description}
+          </motion.h2>
+        </div>
+
+
         {/* Tabs and Search Bar */}
         <motion.div
           variants={slideInBottom}
@@ -55,16 +65,15 @@ const PropertyHomeBanner = () => {
           className="mt-6 w-full max-w-3xl flex flex-col px-4"
         >
           {/* Tabs */}
-          <div className="flex justify-center gap-x-2 bg-white rounded-t-lg p-3 overflow-hidden text-sm md:text-base border-b w-[42%]">
+          <div className="flex justify-center gap-x-2 bg-white rounded-t-lg p-3 overflow-hidden text-sm md:text-base border-b w-[80%] lg:w-[42%]">
             {tabs.map((tab, i) => (
               <button
                 key={i}
                 onClick={() => setActiveTab(tab)}
-                className={`px-4 pb-2 font-medium text-black transition-all duration-300 ease-in-out border-b-2 ${
-                  activeTab === tab
-                    ? "border-black"
-                    : "border-transparent hover:border-gray-300"
-                }`}
+                className={`px-4 pb-2 font-medium text-black transition-all duration-300 ease-in-out border-b-2 ${activeTab === tab
+                  ? "border-black"
+                  : "border-transparent hover:border-gray-300"
+                  }`}
               >
                 {tab}
               </button>

@@ -44,7 +44,7 @@ const AuthProvider = ({ children }) => {
 
   const setUser = (newUser) => {
 
-    console.log(newUser)
+    // console.log(newUser)
     if (newUser) {
       localStorage.setItem("user", JSON.stringify(newUser));
     } else {

@@ -285,6 +285,8 @@ const router = createBrowserRouter([
     path: "*",
     element: <PageNotFound />,
   },
+
+  
   // property layout
   {
     path: "/property-layout",

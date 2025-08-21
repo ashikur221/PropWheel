@@ -8,6 +8,8 @@ import { SlideUp, Zooming } from "@/animation/animate";
 import { useWhoWeAreData } from "@/hooks/useAboutUsData";
 import SkeletonCard from "../contactComponents/SkeletonCard";
 import { ImageProvider2 } from "@/imageProvider/ImageProvider2";
+import { useWhoWeAreSection } from "@/hooks/propertyHooks/CMSHooks";
+import { Link } from "react-router-dom";
 
 const data = {
     "page": "aboutPage",
@@ -27,7 +29,7 @@ const data = {
             "value": "150+",
             "_id": "685a61a94972be36ce551b69"
         },
-         {
+        {
             "title": "Years of experience",
             "value": "5+",
             "_id": "685a61a94972be36ce551b69"
@@ -44,10 +46,14 @@ const PropertyWhoSection = () => {
         if (inView) setStartCount(true);
     }, [inView]);
 
-   const { sectionTitle, sectionSubTitle, imageUrl, buttonText, stats } =
-    data || {};
+    const { sectionTitle, sectionSubTitle, imageUrl, buttonText, stats } =
+        data || {};
 
-    if (false) {
+    const { data: whoWeAreData, isLoading } = useWhoWeAreSection();
+
+
+
+    if (isLoading) {
         return (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <SkeletonCard /> <SkeletonCard /> <SkeletonCard />
@@ -66,7 +72,7 @@ const PropertyWhoSection = () => {
                         initial="initial"
                         whileInView={"animate"}
                         viewport={{ once: true }}
-                        src={imageUrl}
+                        src={whoWeAreData?.section?.backgroundContent}
                         alt="Who Section"
                         className="w-full h-full md:h-[60vh] object-cover rounded-2xl"
                     />
@@ -82,19 +88,21 @@ const PropertyWhoSection = () => {
                         className="text-right space-y-6"
                     >
                         <h2 className="text-2xl md:text-3xl font-bold text-black">
-                            {sectionTitle}
+                            {whoWeAreData?.section?.title}
                         </h2>
                         <p className="text-grayText font-opensans text-sm md:text-base">
-                            {sectionSubTitle}
+                            {whoWeAreData?.section?.subtitle}
                         </p>
-                        <Button className="bg-orange-400 text-white rounded !py-4">
-                            {buttonText}
-                        </Button>
+                        <Link to={"/property-layout/contact"}>
+                            <Button className="bg-orange-400 text-white rounded !py-4">
+                                Know more about us
+                            </Button>
+                        </Link>
                     </motion.div>
 
                     {/* Counters */}
                     <div ref={ref} className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
-                        {stats?.map(({ value, title }, idx) => (
+                        {whoWeAreData?.steps?.map(({ value, key }, idx) => (
                             <motion.div
                                 variants={Zooming(0.4)}
                                 initial="initial"
@@ -112,7 +120,7 @@ const PropertyWhoSection = () => {
                                         suffix="+"
                                     />
                                 )}
-                                <p className="text-sm md:text-base font-opensans">{title}</p>
+                                <p className="text-sm md:text-base font-opensans">{key}</p>
                             </motion.div>
                         ))}
                     </div>
