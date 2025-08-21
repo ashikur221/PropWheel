@@ -4,14 +4,20 @@ import React, { useState } from "react";
 import Title from "../common/Title";
 import { motion } from "framer-motion";
 import { slideInBottom } from "@/animation/animate";
+import { useHomeHero } from "@/hooks/propertyHooks/CMSHooks";
 
 const PropertyHomeBanner = () => {
   const [activeTab, setActiveTab] = useState("All");
   const tabs = ["All", "For Sale", "For Rent"];
+
+  const { data, isLoading } = useHomeHero();
+
+  console.log(data);
+
   return (
     <section className="relative w-full section-padding-x h-[350px] md:h-screen overflow-hidden">
       <img
-        src={imageProvider.property1}
+        src={data?.backgroundContent}
         alt="Banner"
         className="absolute top-0 left-0 w-full h-full object-cover"
       />
@@ -26,7 +32,7 @@ const PropertyHomeBanner = () => {
             viewport={{ once: true, amount: 0.2 }}
             className="text-xl md:text-2xl font-semibold"
           >
-            THE BEST WAY TO
+            {data?.subtitle}
           </motion.h1>
           <motion.div
             variants={slideInBottom}
@@ -35,7 +41,7 @@ const PropertyHomeBanner = () => {
             viewport={{ once: true, amount: 0.2 }}
           >
             <p className="text-white my-2 text-2xl md:text-6xl font-bold">
-              Find Your Dream Home
+              {data?.title}
             </p>
           </motion.div>
           <motion.h2
@@ -45,7 +51,7 @@ const PropertyHomeBanner = () => {
             viewport={{ once: true, amount: 0.2 }}
             className="text-lg md:text-xl font-medium"
           >
-            We’ve more than 745,000 apartments, place & plot.
+            {data?.description}
           </motion.h2>
         </div>
 

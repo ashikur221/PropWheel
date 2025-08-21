@@ -35,7 +35,7 @@ export default function AvatarPopover() {
     }
   };
 
-  console.log(profile)
+  // console.log(profile)
 
   return (
     <Popover>

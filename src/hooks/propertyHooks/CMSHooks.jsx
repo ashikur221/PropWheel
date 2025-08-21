@@ -102,3 +102,36 @@ export const useWhoWeAreSection = () => {
         },
     });
 };
+
+
+export const useAboutUsSection = () => {
+    const axiosPublic = useAxiosPublic();
+
+    return useQuery({
+        queryKey: ["AboutUsSection"],
+        queryFn: async () => {
+            const { data } = await axiosPublic.get("/property/about-us");
+            if (data.success) {
+                return data.data;
+            } else {
+                throw new Error(data.message || "Failed to fetch hero property data");
+            }
+        },
+    });
+};
+
+export const useHomeHero = () => {
+    const axiosPublic = useAxiosPublic();
+
+    return useQuery({
+        queryKey: ["HomeHero"],
+        queryFn: async () => {
+            const { data } = await axiosPublic.get("/property/home/hero");
+            if (data.success) {
+                return data.data;
+            } else {
+                throw new Error(data.message || "Failed to fetch hero property data");
+            }
+        },
+    });
+};

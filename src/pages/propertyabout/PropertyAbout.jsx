@@ -13,7 +13,6 @@ import { ScrollRestoration } from "react-router-dom";
 const PropertyAbout = () => {
 
   const { data } = useAboutHeroPropertyData();
-  console.log(data);
 
   return (
     <>
