@@ -9,6 +9,8 @@ import { Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
+import { usePropertyTypes } from "@/hooks/propertyHooks/PropertyHooks";
+import { Link } from "react-router-dom";
 
 const propertyData = [
   { title: "Houses", count: 7, image: imageProvider.apart },
@@ -22,6 +24,10 @@ const propertyData = [
 ];
 
 const ExplorePropertyTypes = () => {
+
+  const { data } = usePropertyTypes();
+  console.log(data);
+
   return (
     <div className="section-padding-x section-padding-y">
       <motion.div
@@ -34,10 +40,10 @@ const ExplorePropertyTypes = () => {
           Explore <span className="!text-Primary">Apartment</span> Types
         </Title>
       </motion.div>
-      <div className="flex justify-between items-center my-4">
-        <p className="text-gray-500">Lorem ipsum dolor sit amet,</p>
+      <div className="flex justify-end items-center my-4">
+        {/* <p className="text-gray-500">Lorem ipsum dolor sit amet,</p> */}
         <div className="flex items-center gap-1 cursor-pointer">
-          <p>All Types</p>
+          <Link to="/property-layout/buy-property/explore-by-category">All Types</Link>
           <MoveUpRight size={18} />
         </div>
       </div>
@@ -56,17 +62,17 @@ const ExplorePropertyTypes = () => {
           grabCursor={true}
           className="custom-swiper-pagination my-6"
         >
-          {propertyData.map((item, index) => (
+          {data?.map((item, index) => (
             <SwiperSlide key={index}>
               <div className="border rounded-xl overflow-hidden mb-12">
                 <img
                   className="w-full hover:scale-105 transform transition duration-500 ease-in-out"
-                  src={item.image}
-                  alt={item.title}
+                  src={item?.imageUrl}
+                  alt={item?.title}
                 />
                 <div className="p-4">
-                  <h2 className="text-lg font-semibold mb-1">{item.title}</h2>
-                  <p>{item.count} Properties</p>
+                  <h2 className="text-lg font-semibold mb-1">{item?.title}</h2>
+                  <p>{item?.propertyCount} Properties</p>
                 </div>
               </div>
             </SwiperSlide>

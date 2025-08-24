@@ -4,91 +4,93 @@ import { Link } from "react-router-dom";
 import { imageProvider } from "@/imageProvider/ImageProvider";
 import Title from "@/components/common/Title";
 import { ImageProvider2 } from "@/imageProvider/ImageProvider2";
+import { usePropertyCategory } from "@/hooks/propertyHooks/PropertyHooks";
 
-const data = {
-    "title": "Explore by categories",
-    "categories": [
-        {
-            "_id": "685104ea34b1a113918e73cf",
-            "name": "Villa",
-            "image": ImageProvider2.category1,
-            "title": "Browse the Best Trailers on the Market",
-            "subTitle": "From heavy-duty haulers to light utility trailers — find it all here.",
-            "createdAt": "2025-06-17T06:02:18.210Z",
-            "updatedAt": "2025-06-22T05:15:18.472Z"
-        },
-        {
-            "_id": "685104b534b1a113918e73cc",
-            "name": "Hotel",
-            "image": ImageProvider2.category2,
-            "title": "Discover Your Perfect Car",
-            "subTitle": "Sedans, hatchbacks, coupes and more for every lifestyle.",
-            "createdAt": "2025-06-17T06:01:25.696Z",
-            "updatedAt": "2025-06-17T06:01:25.696Z"
-        },
+// const data = {
+//     "title": "Explore by categories",
+//     "categories": [
+//         {
+//             "_id": "685104ea34b1a113918e73cf",
+//             "name": "Villa",
+//             "image": ImageProvider2.category1,
+//             "title": "Browse the Best Trailers on the Market",
+//             "subTitle": "From heavy-duty haulers to light utility trailers — find it all here.",
+//             "createdAt": "2025-06-17T06:02:18.210Z",
+//             "updatedAt": "2025-06-22T05:15:18.472Z"
+//         },
+//         {
+//             "_id": "685104b534b1a113918e73cc",
+//             "name": "Hotel",
+//             "image": ImageProvider2.category2,
+//             "title": "Discover Your Perfect Car",
+//             "subTitle": "Sedans, hatchbacks, coupes and more for every lifestyle.",
+//             "createdAt": "2025-06-17T06:01:25.696Z",
+//             "updatedAt": "2025-06-17T06:01:25.696Z"
+//         },
 
-        {
-            "_id": "685104ea34b1a113918e73cf",
-            "name": "Villa",
-            "image": ImageProvider2.category1,
-            "title": "Browse the Best Trailers on the Market",
-            "subTitle": "From heavy-duty haulers to light utility trailers — find it all here.",
-            "createdAt": "2025-06-17T06:02:18.210Z",
-            "updatedAt": "2025-06-22T05:15:18.472Z"
-        },
-        {
-            "_id": "685104b534b1a113918e73cc",
-            "name": "Hotel",
-            "image": ImageProvider2.category2,
-            "title": "Discover Your Perfect Car",
-            "subTitle": "Sedans, hatchbacks, coupes and more for every lifestyle.",
-            "createdAt": "2025-06-17T06:01:25.696Z",
-            "updatedAt": "2025-06-17T06:01:25.696Z"
-        },
+//         {
+//             "_id": "685104ea34b1a113918e73cf",
+//             "name": "Villa",
+//             "image": ImageProvider2.category1,
+//             "title": "Browse the Best Trailers on the Market",
+//             "subTitle": "From heavy-duty haulers to light utility trailers — find it all here.",
+//             "createdAt": "2025-06-17T06:02:18.210Z",
+//             "updatedAt": "2025-06-22T05:15:18.472Z"
+//         },
+//         {
+//             "_id": "685104b534b1a113918e73cc",
+//             "name": "Hotel",
+//             "image": ImageProvider2.category2,
+//             "title": "Discover Your Perfect Car",
+//             "subTitle": "Sedans, hatchbacks, coupes and more for every lifestyle.",
+//             "createdAt": "2025-06-17T06:01:25.696Z",
+//             "updatedAt": "2025-06-17T06:01:25.696Z"
+//         },
 
-        {
-            "_id": "685104ea34b1a113918e73cf",
-            "name": "Villa",
-            "image": ImageProvider2.category1,
-            "title": "Browse the Best Trailers on the Market",
-            "subTitle": "From heavy-duty haulers to light utility trailers — find it all here.",
-            "createdAt": "2025-06-17T06:02:18.210Z",
-            "updatedAt": "2025-06-22T05:15:18.472Z"
-        },
-        {
-            "_id": "685104b534b1a113918e73cc",
-            "name": "Hotel",
-            "image": ImageProvider2.category2,
-            "title": "Discover Your Perfect Car",
-            "subTitle": "Sedans, hatchbacks, coupes and more for every lifestyle.",
-            "createdAt": "2025-06-17T06:01:25.696Z",
-            "updatedAt": "2025-06-17T06:01:25.696Z"
-        },
-        {
-            "_id": "685104ea34b1a113918e73cf",
-            "name": "Villa",
-            "image": ImageProvider2.category1,
-            "title": "Browse the Best Trailers on the Market",
-            "subTitle": "From heavy-duty haulers to light utility trailers — find it all here.",
-            "createdAt": "2025-06-17T06:02:18.210Z",
-            "updatedAt": "2025-06-22T05:15:18.472Z"
-        },
-        {
-            "_id": "685104b534b1a113918e73cc",
-            "name": "Hotel",
-            "image": ImageProvider2.category2,
-            "title": "Discover Your Perfect Car",
-            "subTitle": "Sedans, hatchbacks, coupes and more for every lifestyle.",
-            "createdAt": "2025-06-17T06:01:25.696Z",
-            "updatedAt": "2025-06-17T06:01:25.696Z"
-        }
-    ]
-}
+//         {
+//             "_id": "685104ea34b1a113918e73cf",
+//             "name": "Villa",
+//             "image": ImageProvider2.category1,
+//             "title": "Browse the Best Trailers on the Market",
+//             "subTitle": "From heavy-duty haulers to light utility trailers — find it all here.",
+//             "createdAt": "2025-06-17T06:02:18.210Z",
+//             "updatedAt": "2025-06-22T05:15:18.472Z"
+//         },
+//         {
+//             "_id": "685104b534b1a113918e73cc",
+//             "name": "Hotel",
+//             "image": ImageProvider2.category2,
+//             "title": "Discover Your Perfect Car",
+//             "subTitle": "Sedans, hatchbacks, coupes and more for every lifestyle.",
+//             "createdAt": "2025-06-17T06:01:25.696Z",
+//             "updatedAt": "2025-06-17T06:01:25.696Z"
+//         },
+//         {
+//             "_id": "685104ea34b1a113918e73cf",
+//             "name": "Villa",
+//             "image": ImageProvider2.category1,
+//             "title": "Browse the Best Trailers on the Market",
+//             "subTitle": "From heavy-duty haulers to light utility trailers — find it all here.",
+//             "createdAt": "2025-06-17T06:02:18.210Z",
+//             "updatedAt": "2025-06-22T05:15:18.472Z"
+//         },
+//         {
+//             "_id": "685104b534b1a113918e73cc",
+//             "name": "Hotel",
+//             "image": ImageProvider2.category2,
+//             "title": "Discover Your Perfect Car",
+//             "subTitle": "Sedans, hatchbacks, coupes and more for every lifestyle.",
+//             "createdAt": "2025-06-17T06:01:25.696Z",
+//             "updatedAt": "2025-06-17T06:01:25.696Z"
+//         }
+//     ]
+// }
 
 const PropertyExploreCat = () => {
+    const { data } = usePropertyCategory();
+    console.log(data);
 
-    const { title, categories } = data;
-    const words = title?.split(" ");
+    const words = "Explore by categories"?.split(" ");
     const lastWord = words?.pop();
     const rest = words?.join(" ");
     const MotionTitle = motion(Title);
@@ -110,10 +112,7 @@ const PropertyExploreCat = () => {
             </MotionTitle>
 
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-                {[
-                    ...(categories || []),
-                   
-                ]?.map((item, index) => (
+                {data?.map((item, index) => (
                     <Link
                         to={
                             item._id === "default-property-card"
@@ -135,20 +134,20 @@ const PropertyExploreCat = () => {
                             className="relative max-w-[365px] overflow-hidden hover:border-Secondary duration-300 border-6 rounded-12"
                         >
                             <img
-                                src={item.image}
-                                alt={item.name}
+                                src={item?.imageUrl}
+                                alt={item?.name}
                                 className="w-full h-[250px] 
                                  hover:scale-[1.01] cursor-pointer duration-300"
                             />
                             <div className="absolute left-0 rounded-b-12 bottom-0 w-full h-[76px] bg-custom2">
                                 <h3
-                                    
+
                                     viewport={{ once: true }}
                                     className="absolute flex items-center justify-center w-full h-full text-white"
                                 >
-                                    {item.name}
+                                    {item?.name}
                                 </h3>
-                                
+
                             </div>
                         </motion.div>
                     </Link>

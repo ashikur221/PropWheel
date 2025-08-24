@@ -286,7 +286,7 @@ const router = createBrowserRouter([
     element: <PageNotFound />,
   },
 
-  
+
   // property layout
   {
     path: "/property-layout",
@@ -295,6 +295,10 @@ const router = createBrowserRouter([
       {
         index: true,
         element: <PropertyHome />,
+      },
+      {
+        path: "buy-property/explore-by-category",
+        element: <PropertyExploreCategory />,
       },
       {
         path: "property-sell",
@@ -312,10 +316,7 @@ const router = createBrowserRouter([
         path: "rent-property/explore-by-category",
         element: <PropertyExploreCategoryRent />,
       },
-      {
-        path: "buy-property/explore-by-category",
-        element: <PropertyExploreCategory />,
-      },
+
       {
         path: "property-category-details/:id",
         element: <PropertyCategoryDetails />,
