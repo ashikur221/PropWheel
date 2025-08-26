@@ -43,7 +43,7 @@ const ExplorePropertyTypes = () => {
       <div className="flex justify-end items-center my-4">
         {/* <p className="text-gray-500">Lorem ipsum dolor sit amet,</p> */}
         <div className="flex items-center gap-1 cursor-pointer">
-          <Link to="/property-layout/buy-property/explore-by-category">All Types</Link>
+          <Link to="/property-layout/all-properties">See All Properties</Link>
           <MoveUpRight size={18} />
         </div>
       </div>

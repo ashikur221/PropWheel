@@ -55,6 +55,7 @@ import PropertyEditAds from "@/components/sellerDashboard/PropertyEditAds";
 import PropertyBrowseListing from "@/pages/dashboardSide/buyerDashboard/PropertyBrowseListing";
 import BuyerSavedProperty from "@/components/buyerDashboard/BuyerSavedProperty ";
 import PropertyExploreCategoryRent from "@/pages/propertyRelated/propertyExploreCategory/PropertyExploreCategoryRent";
+import AllPropertyPage from "@/pages/allPropertiesPage/AllPropertyPage";
 
 const router = createBrowserRouter([
   {
@@ -245,6 +246,7 @@ const router = createBrowserRouter([
     path: "/ads-property-details/:id",
     element: <PropertyAddDetails />,
   },
+
   {
     path: "/signup-buyer",
     element: <Signup />,
@@ -295,6 +297,10 @@ const router = createBrowserRouter([
       {
         index: true,
         element: <PropertyHome />,
+      },
+      {
+        path: "all-properties",
+        element: <AllPropertyPage />
       },
       {
         path: "buy-property/explore-by-category",
