@@ -203,7 +203,7 @@ const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters, refetchA
   return (
     <div>
       <Title level="title48" className="mb-8">
-        3,330 <span className="text-Primary">{data?.category}</span> for sale in
+        {data?.vehicles?.length} <span className="text-Primary"></span> for sale in
         Australia
       </Title>
 
@@ -267,11 +267,15 @@ const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters, refetchA
                 key={index}
                 className="bg-[#F4F2F2] rounded-lg mb-6 overflow-hidden"
               >
-                <img
-                  className="w-full  hover:scale-105 transform transition-all duration-300 ease-in-out"
-                  src={card?.imageUrls[0]}
-                  alt="image"
-                />
+                {
+                  card?.imageUrls?.length > 0 &&
+                  <img
+                    className="w-full  hover:scale-105 transform transition-all duration-300 ease-in-out"
+                    src={card?.imageUrls[0]}
+                    alt="image"
+                  />
+                }
+
                 <div className="px-4 sm:px-6 md:px-8 pt-8 pb-3">
                   <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-4 sm:gap-8">
                     <h2 className="text-[#191919] text-lg font-medium text-center sm:text-left">

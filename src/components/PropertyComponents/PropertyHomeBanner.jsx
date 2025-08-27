@@ -12,7 +12,7 @@ const PropertyHomeBanner = () => {
 
   const { data, isLoading } = useHomeHero();
 
-  console.log(data);
+  // console.log(data);
 
   return (
     <section className="relative w-full section-padding-x h-[350px] md:h-screen overflow-hidden">
@@ -31,8 +31,9 @@ const PropertyHomeBanner = () => {
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
             className="text-xl md:text-2xl font-semibold"
+            dangerouslySetInnerHTML={{ __html: data?.subtitle }}
           >
-            {data?.subtitle}
+
           </motion.h1>
           <motion.div
             variants={slideInBottom}
@@ -40,8 +41,8 @@ const PropertyHomeBanner = () => {
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
           >
-            <p className="text-white my-2 text-2xl md:text-6xl font-bold">
-              {data?.title}
+            <p className="text-white my-2 text-2xl md:text-6xl font-bold" dangerouslySetInnerHTML={{ __html: data?.title }}>
+
             </p>
           </motion.div>
           <motion.h2
@@ -50,8 +51,9 @@ const PropertyHomeBanner = () => {
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
             className="text-lg md:text-xl font-medium"
+            dangerouslySetInnerHTML={{ __html: data?.description }}
           >
-            {data?.description}
+
           </motion.h2>
         </div>
 

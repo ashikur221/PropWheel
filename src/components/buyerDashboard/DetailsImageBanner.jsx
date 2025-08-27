@@ -13,8 +13,8 @@ const DetailsImageBanner = ({ data, isLoading }) => {
     const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
     useEffect(() => {
-        if (data?.imageUrls?.length) {
-            setSelectedImage(data?.imageUrls[selectedImageIndex]);
+        if (data?.image_urls?.length) {
+            setSelectedImage(data?.image_urls[selectedImageIndex]);
         }
     }, [selectedImageIndex]);
 

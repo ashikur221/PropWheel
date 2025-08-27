@@ -55,6 +55,7 @@ import PropertyEditAds from "@/components/sellerDashboard/PropertyEditAds";
 import PropertyBrowseListing from "@/pages/dashboardSide/buyerDashboard/PropertyBrowseListing";
 import BuyerSavedProperty from "@/components/buyerDashboard/BuyerSavedProperty ";
 import PropertyExploreCategoryRent from "@/pages/propertyRelated/propertyExploreCategory/PropertyExploreCategoryRent";
+import AllPropertyPage from "@/pages/allPropertiesPage/AllPropertyPage";
 
 const router = createBrowserRouter([
   {
@@ -237,6 +238,7 @@ const router = createBrowserRouter([
 
   // individual pages
 
+  // Details page of property and vehicle ads
   {
     path: "/ads-view-details/:id",
     element: <AdsViewDetails />,
@@ -245,6 +247,7 @@ const router = createBrowserRouter([
     path: "/ads-property-details/:id",
     element: <PropertyAddDetails />,
   },
+
   {
     path: "/signup-buyer",
     element: <Signup />,
@@ -286,7 +289,7 @@ const router = createBrowserRouter([
     element: <PageNotFound />,
   },
 
-  
+
   // property layout
   {
     path: "/property-layout",
@@ -295,6 +298,14 @@ const router = createBrowserRouter([
       {
         index: true,
         element: <PropertyHome />,
+      },
+      {
+        path: "all-properties",
+        element: <AllPropertyPage />
+      },
+      {
+        path: "buy-property/explore-by-category",
+        element: <PropertyExploreCategory />,
       },
       {
         path: "property-sell",
@@ -312,10 +323,7 @@ const router = createBrowserRouter([
         path: "rent-property/explore-by-category",
         element: <PropertyExploreCategoryRent />,
       },
-      {
-        path: "buy-property/explore-by-category",
-        element: <PropertyExploreCategory />,
-      },
+
       {
         path: "property-category-details/:id",
         element: <PropertyCategoryDetails />,

@@ -50,23 +50,23 @@ const PropertyCreateAds = () => {
 
         console.log(data);
 
-        try {
-            const formData = new FormData();
-            Object.keys(data).forEach(key => {
-                if (key !== 'images') formData.append(key, data[key]);
-            });
-            if (data.images?.length > 0) {
-                data.images.forEach(file => formData.append('images', file));
-            }
+        // try {
+        //     const formData = new FormData();
+        //     Object.keys(data).forEach(key => {
+        //         if (key !== 'images') formData.append(key, data[key]);
+        //     });
+        //     if (data.images?.length > 0) {
+        //         data.images.forEach(file => formData.append('images', file));
+        //     }
 
-            const res = await axiosSecure.post('/vehicle', formData, {
-                headers: { 'Content-Type': 'multipart/form-data' }
-            });
-            if (res) toast.success(res?.data?.message);
-        } catch (error) {
-            console.log(error);
-            toast.error(error?.response?.data?.message);
-        }
+        //     const res = await axiosSecure.post('/vehicle', formData, {
+        //         headers: { 'Content-Type': 'multipart/form-data' }
+        //     });
+        //     if (res) toast.success(res?.data?.message);
+        // } catch (error) {
+        //     console.log(error);
+        //     toast.error(error?.response?.data?.message);
+        // }
     };
     return (
         <div>
@@ -87,10 +87,10 @@ const PropertyCreateAds = () => {
                         {/* Basic Information */}
                         <FormSection title="Basic Information">
                             <TextInput
-                                label="Listing Title"
-                                name="title"
+                                label="Listing Headline"
+                                name="headline"
                                 register={register}
-                                placeholder="Title"
+                                placeholder="Headline"
                             />
                             <SelectInput
                                 label="Category"
@@ -101,6 +101,17 @@ const PropertyCreateAds = () => {
                                     label: cat.name
                                 }))}
                                 placeholder="Category"
+                            />
+
+                            <SelectInput
+                                label="Listing Type"
+                                name="listing_type"
+                                register={register}
+                                options={[{ value: 'rent', label: 'Rent' }, { value: 'sale', label: 'Sale' }].map(cat => ({
+                                    value: cat.value,
+                                    label: cat.label
+                                }))}
+                                placeholder="Listing Type"
                             />
                         </FormSection>
 
@@ -119,45 +130,43 @@ const PropertyCreateAds = () => {
                             <h1 className="text-xl font-medium mb-4">House Details</h1>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <TextInput
-                                    label="Bed"
-                                    name="bed"
+                                    label="Bed Rooms"
+                                    name="bedrooms"
                                     register={register}
                                     placeholder="Bed"
                                 />
 
-                                <TextInput
-                                    label="Kitchen"
-                                    name="kitchen"
-                                    register={register}
-                                    placeholder="Kitchen"
-                                />
 
                                 <TextInput
-                                    label="Bath"
-                                    name="bath"
+                                    label="Bath Rooms"
+                                    name="bathrooms"
                                     register={register}
                                     placeholder="Bath"
                                 />
 
                                 <TextInput
-                                    label="Drawing"
-                                    name="drawing"
+                                    label="Garages"
+                                    name="garages"
                                     register={register}
-                                    placeholder="Drawing"
+                                    placeholder="Garages"
+                                />
+
+
+
+
+
+                                <TextInput
+                                    label="Land Area"
+                                    name="land_area"
+                                    register={register}
+                                    placeholder="Land Area"
                                 />
 
                                 <TextInput
-                                    label="Dining"
-                                    name="dining"
+                                    label="Land Unit"
+                                    name="land_unit"
                                     register={register}
-                                    placeholder="Dining"
-                                />
-
-                                <TextInput
-                                    label="Sqft"
-                                    name="sqft"
-                                    register={register}
-                                    placeholder="Sqft"
+                                    placeholder="Land Unit"
                                 />
                             </div>
                         </div>
@@ -180,12 +189,23 @@ const PropertyCreateAds = () => {
                         <div className="my-10">
                             <h1 className="text-xl font-medium mb-4">Location</h1>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+
                                 <TextInput
-                                    label="City"
-                                    name="city"
+                                    label="Street"
+                                    name="street"
                                     register={register}
-                                    placeholder="City"
+                                    placeholder="Street"
                                 />
+
+
+                                <TextInput
+                                    label="Suburb"
+                                    name="suburb"
+                                    register={register}
+                                    placeholder="Suburb"
+                                />
+
+
 
                                 <TextInput
                                     label="State"
@@ -196,10 +216,17 @@ const PropertyCreateAds = () => {
 
 
                                 <TextInput
-                                    label="Zip Code"
-                                    name="zipCode"
+                                    label="Post Code"
+                                    name="postcode"
                                     register={register}
-                                    placeholder="Zip Code"
+                                    placeholder="Post Code"
+                                />
+
+                                <TextInput
+                                    label="Country"
+                                    name="country"
+                                    register={register}
+                                    placeholder="Country"
                                 />
 
 
@@ -220,23 +247,42 @@ const PropertyCreateAds = () => {
                         {/* Seller Information */}
                         <FormSection title="Seller Information">
                             <TextInput
-                                label="Name"
-                                name="dealerName"
+                                label="Agent Name"
+                                name="agent_name"
                                 register={register}
-                                placeholder="Name"
+                                placeholder="Agent Name"
                             />
                             <TextInput
-                                label="Phone Number"
-                                name="dealerPhone"
+                                label="Agent Email"
+                                name="agent_email"
                                 register={register}
-                                placeholder="Phone Number"
+                                placeholder="Agent Email"
                             />
                             <TextInput
-                                label="Email Address"
-                                name="dealerEmail"
+                                label="Agent Phone"
+                                name="agent_phone"
                                 register={register}
-                                placeholder="Email Address"
+                                placeholder="Agent Phone"
                             />
+
+                            <TextInput
+                                label="Agency Name"
+                                name="agency_name"
+                                register={register}
+                                placeholder="Agent Name"
+                            />
+
+                            <SelectInput
+                                label="Furnished"
+                                name="furnished"
+                                register={register}
+                                options={[{ value: 'true', label: 'True' }, { value: 'false', label: 'False' }].map(cat => ({
+                                    value: cat.value,
+                                    label: cat.label
+                                }))}
+                                placeholder="Listing Type"
+                            />
+
                         </FormSection>
 
 
@@ -254,9 +300,9 @@ const PropertyCreateAds = () => {
 
 
 
-                    
 
-                       
+
+
 
                         <div className="flex flex-col xxs:flex-row justify-center items-center gap-5 mt-6">
                             <button
