@@ -238,6 +238,7 @@ const router = createBrowserRouter([
 
   // individual pages
 
+  // Details page of property and vehicle ads
   {
     path: "/ads-view-details/:id",
     element: <AdsViewDetails />,

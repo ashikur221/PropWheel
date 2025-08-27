@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import DetailsImageBanner from "@/components/buyerDashboard/DetailsImageBanner";
 import { CustomLocationIcon } from "@/lib/CustomIconPackages";
 import { Helmet } from "react-helmet-async";
-import { ScrollRestoration, useNavigate } from "react-router-dom";
+import { ScrollRestoration, useNavigate, useParams } from "react-router-dom";
 import { CommonPageWrapper } from "@/components/common/CommonPageWrapper";
 import { MdEmail } from "react-icons/md";
 import { FaPhoneAlt } from "react-icons/fa";
@@ -12,6 +12,10 @@ import CommonBtn2 from "@/components/common/CommonBtn2";
 import SellerContactPopup from "./SellerContactPopup";
 import { imageProvider } from "@/imageProvider/ImageProvider";
 import PropertyTextDetails from "./PropertyTextDetails";
+import { useQuery } from "@tanstack/react-query";
+import useAxiosPublic from "@/hooks/useAxiosPublic";
+import useAxiosSecure from "@/hooks/useAxiosSecure";
+import PropertySellerContactPopUp from "@/pages/propertyRelated/propertyContact/PropertySellerContactPopUp";
 
 const PropertyAddDetails = () => {
   const navigate = useNavigate();
@@ -39,6 +43,20 @@ const PropertyAddDetails = () => {
       "Stunning modern villa with panoramic ocean views, located in the most prestigious neighborhood. Features floor-to-ceiling windows, smart home technology, and a infinity pool.",
     location: "Malibu, California",
   };
+  const { id } = useParams();
+
+  const axiosSecure = useAxiosSecure();
+  const axiosPublic = useAxiosPublic();
+
+  const { data: propertyData } = useQuery({
+    queryKey: ['single-property', id],
+    queryFn: async () => {
+      const res = await axiosSecure.get(`/property/listing/details/${id}`);
+      return res?.data?.data;
+    }
+  });
+
+  console.log('propertyData', propertyData);
 
   const handleClick = () => {
     console.log("Message button clicked");
@@ -67,10 +85,10 @@ const PropertyAddDetails = () => {
                 Contact with seller
               </p>
               <div className="flex flex-col md:flex-row gap-3">
-                <SellerContactPopup vehicleData={staticAdsData} />
+                <PropertySellerContactPopUp propertyData={propertyData} />
                 <CommonBtn2
                   title={"Phone"}
-                  value={staticAdsData?.dealerPhone}
+                  value={propertyData?.agent_phone}
                 />
                 <button
                   onClick={handleClick}
@@ -83,18 +101,18 @@ const PropertyAddDetails = () => {
           </div>
 
           <h2 className="text-[24px] font-medium text-Dark my-2">
-            {staticAdsData?.dealerName} {staticAdsData?.category?.name} Deals
+            {propertyData?.agent_name} {propertyData?.property_type?.title} Deals
           </h2>
 
           <div className="bg-white rounded-lg p-6">
-            <Title level="title48">{staticAdsData?.title}</Title>
-            <p className="text-Grey my-5">{staticAdsData?.stockType}</p>
+            <Title level="title48">{propertyData?.headline}</Title>
+            <p className="text-Grey my-5">{propertyData?.listing_type} Listing</p>
 
             <div className="">
               <div className="gap-6 lg:gap-8">
                 {/* image gallery section */}
                 <div className="">
-                  <DetailsImageBanner data={staticAdsData} isLoading={false} />
+                  {/* <DetailsImageBanner data={propertyData} isLoading={false} /> */}
                 </div>
 
                 {/* key points */}

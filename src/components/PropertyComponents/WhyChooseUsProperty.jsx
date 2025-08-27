@@ -43,8 +43,9 @@ const WhyChooseUsProperty = () => {
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           className="text-lg lg:text-3xl font-bold mb-4"
+          dangerouslySetInnerHTML={{ __html: data?.section?.title }}
         >
-          {data?.section?.title}
+
         </motion.h2>
         <motion.p
           variants={slideInRight}
@@ -52,8 +53,8 @@ const WhyChooseUsProperty = () => {
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           className="w-ful lg:w-[60%] text-[#181A20]"
+          dangerouslySetInnerHTML={{ __html: data?.section?.subtitle }}
         >
-          {data?.section?.subtitle}
         </motion.p>
         <div>
           {
@@ -70,11 +71,13 @@ const WhyChooseUsProperty = () => {
                   <img src={step?.iconUrl} className="w-8 mx-auto" alt="" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-semibold mb-2">
-                    {step?.title}
+                  <h2 className="text-lg font-semibold mb-2"
+                    dangerouslySetInnerHTML={{ __html: step?.title }} 
+                  >
                   </h2>
-                  <p className="text-sm text-gray-500 w-ful lg:w-[70%]">
-                   {step?.subtitle}
+                  <p className="text-sm text-gray-500 w-ful lg:w-[70%]"
+                  dangerouslySetInnerHTML={{ __html: step?.subtitle }}
+                  >
                   </p>
                 </div>
               </motion.div>

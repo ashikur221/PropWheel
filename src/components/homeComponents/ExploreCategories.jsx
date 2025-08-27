@@ -16,6 +16,8 @@ const ExploreCategories = () => {
     );
   }
 
+
+
   if (isError) {
     return (
       <div className="text-center py-10 text-red-500">
@@ -24,8 +26,9 @@ const ExploreCategories = () => {
     );
   }
 
-  
+
   const { title, categories } = categoryData || {};
+
   const words = title?.split(" ");
   const lastWord = words?.pop();
   const rest = words?.join(" ");
@@ -76,12 +79,12 @@ const ExploreCategories = () => {
                 opacity: { duration: 0.3, ease: "easeOut" },
               }}
               viewport={{ once: true }}
-              className="relative max-w-[365px] hover:border-Secondary duration-300 border-6 rounded-12"
+              className="relative max-w-[365px] hover:border-Secondary duration-300 border-6 rounded-lg"
             >
               <img
                 src={item.image}
                 alt={item.name}
-                className="w-full h-[250px] overflow-hidden hover:scale-[1.01] cursor-pointer duration-300"
+                className="w-full h-[250px] overflow-hidden hover:scale-[1.01] cursor-pointer duration-300 rounded-lg"
               />
               <div className="absolute left-0 rounded-b-12 bottom-0 w-full h-[76px] bg-custom2">
                 <motion.h3

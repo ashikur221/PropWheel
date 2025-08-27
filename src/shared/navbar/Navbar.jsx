@@ -153,7 +153,8 @@ const Navbar = () => {
                         {item.subcategories.map((subItem, subIndex) => (
                           <NavLink
                             key={subIndex}
-                            to={`/buy-details/${subItem._id}`}
+                            to={`/catgory-details/${subItem._id}`}
+                            state={subItem._id === "default-property-card" ? null : { data: subItem }}
                             className={`block px-4 py-2 text-sm ${
                               scrolled
                                 ? "text-gray-700 hover:bg-gray-100"

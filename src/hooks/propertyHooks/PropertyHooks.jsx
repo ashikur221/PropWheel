@@ -68,3 +68,7 @@ export const useGetAllProperties = () => {
         }
     })
 }
+
+
+
+

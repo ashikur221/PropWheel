@@ -34,8 +34,8 @@ const PropertyBuyOrSell = () => {
         {/* Centered Content */}
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
           <p className="text-white text-xl">{data?.remark}</p>
-          <h1 className="text-white lg:text-4xl font-semibold w-full lg:w-[60%] mx-auto my-4 leading-normal">
-            {data?.title}
+          <h1 className="text-white lg:text-4xl font-semibold w-full lg:w-[60%] mx-auto my-4 leading-normal"
+            dangerouslySetInnerHTML={{ __html: data?.title }}>
           </h1>
           <div className="flex gap-4">
             <Link to={"/seller-dashboard/property/create-ads"}>

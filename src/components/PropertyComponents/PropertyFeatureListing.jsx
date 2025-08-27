@@ -11,6 +11,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 import { Bath, Bed, SQT } from "@/lib/CustomIconPackages";
 import { useFeaturedProperties } from "@/hooks/propertyHooks/PropertyHooks";
+import { Link } from "react-router-dom";
 
 const propertyData = [
   {
@@ -125,12 +126,15 @@ const PropertyFeatureListing = () => {
           {/* <p className="text-gray-500">
             Aliquam lacinia diam quis lacus euismod
           </p> */}
-          <div className="flex items-center gap-1 cursor-pointer">
-            <p>See All Properties</p>
-            <MoveUpRight size={18} />
-          </div>
+
+          {/* <Link to={"/property-layout/all-properties"}>
+            <div className="flex items-center gap-1 cursor-pointer">
+              <p>See All Properties</p>
+              <MoveUpRight size={18} />
+            </div>
+          </Link> */}
         </div>
-        
+
 
         <div className="mt-6">
           <Swiper
@@ -148,46 +152,50 @@ const PropertyFeatureListing = () => {
             className="my-4 custom-swiper-pagination"
           >
             {data?.map((item, index) => (
-              <SwiperSlide key={index}>
-                <div className="border rounded-xl mb-12">
-                  <div className="overflow-hidden relative rounded-t-xl">
-                    <img
-                      className="w-full hover:scale-105 transform transition duration-500 ease-in-out"
-                      src={item?.image_urls?.[0]}
-                      alt={item?.headline}
-                    />
-                    {item.status && (
-                      <button className="absolute top-4 left-4 bg-[#EB6753] text-white px-2.5 py-1.5 rounded-lg">
-                        {item?.listing_type}
-                      </button>
-                    )}
-                    {item?.price && (
-                      <button className="absolute bottom-4 left-4 bg-[#FFF] text-Primary px-2.5 py-1.5 rounded-lg">
-                        ${item?.price}
-                      </button>
-                    )}
-                  </div>
 
-                  <div className="p-4">
-                    <h2 className="text-lg font-semibold mb-1">{item?.headline}</h2>
-                    <p>{item?.street}</p>
-                    <div className="mt-2 flex items-center gap-4">
-                      <div className="flex items-center gap-1 text-sm text-gray-500">
-                        <Bed />
-                        <p>{item?.bedrooms ?? 0} Beds</p>
-                      </div>
-                      <div className="flex items-center gap-1 text-sm text-gray-500">
-                        <Bath />
-                        <p>{item?.bathrooms ?? 0} Baths</p>
-                      </div>
-                      <div className="flex items-center gap-1 text-sm text-gray-500">
-                        <SQT />
-                        <p>{item?.land_area ?? 0} {item?.land_unit}</p>
+              <SwiperSlide key={index} >
+                <Link key={index} to={`/ads-property-details/${item?._id}`}>
+                  <div className="border rounded-xl mb-12">
+                    <div className="overflow-hidden relative rounded-t-xl">
+                      <img
+                        className="w-full hover:scale-105 transform transition duration-500 ease-in-out"
+                        src={item?.image_urls?.[0]}
+                        alt={item?.headline}
+                      />
+                      {item.status && (
+                        <button className="absolute top-4 left-4 bg-[#EB6753] text-white px-2.5 py-1.5 rounded-lg">
+                          {item?.listing_type}
+                        </button>
+                      )}
+                      {item?.price && (
+                        <button className="absolute bottom-4 left-4 bg-[#FFF] text-Primary px-2.5 py-1.5 rounded-lg">
+                          ${item?.price}
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="p-4">
+                      <h2 className="text-lg font-semibold mb-1">{item?.headline}</h2>
+                      <p>{item?.street}</p>
+                      <div className="mt-2 flex items-center gap-4">
+                        <div className="flex items-center gap-1 text-sm text-gray-500">
+                          <Bed />
+                          <p>{item?.bedrooms ?? 0} Beds</p>
+                        </div>
+                        <div className="flex items-center gap-1 text-sm text-gray-500">
+                          <Bath />
+                          <p>{item?.bathrooms ?? 0} Baths</p>
+                        </div>
+                        <div className="flex items-center gap-1 text-sm text-gray-500">
+                          <SQT />
+                          <p>{item?.land_area ?? 0} {item?.land_unit}</p>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
+                </Link>
               </SwiperSlide>
+
             ))}
           </Swiper>
         </div>

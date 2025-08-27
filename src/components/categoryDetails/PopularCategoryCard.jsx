@@ -3,6 +3,8 @@ import Title from "../common/Title";
 import { motion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "@/hooks/useAxiosSecure";
+import { Link } from "react-router-dom";
+import { MoveUpRight } from "lucide-react";
 
 const PopularCategoryCard = ({ data }) => {
   const { name, _id } = data;
@@ -17,7 +19,7 @@ const PopularCategoryCard = ({ data }) => {
       return res?.data?.data;
     },
   });
-  // console.log(categoryDetailsData);
+  console.log(categoryDetailsData);
   return (
     <motion.div
       initial={{ y: 100, opacity: 0 }}
@@ -40,12 +42,15 @@ const PopularCategoryCard = ({ data }) => {
         to make the process simple, fast, and hassle-free. Just follow a few
         easy steps to get started and you're on your way.
       </p>
+
+
+
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mt-6">
         {categoryDetailsData?.length > 0 ? (
           categoryDetailsData?.map((item) => (
             <div className="relative w-full overflow-hidden rounded-lg">
               <img
-                className="w-full h-auto object-cover hover:scale-105 transform transition-all duration-300 ease-in-out"
+                className="w-full h-full hover:scale-105 transform transition-all duration-300 ease-in-out"
                 src={item?.image}
                 alt="image"
               />
@@ -54,9 +59,7 @@ const PopularCategoryCard = ({ data }) => {
                 <h2 className="text-white font-medium text-[18px]">
                   {item?.name}
                 </h2>
-                <button className="py-[10px] px-[16px] bg-white rounded-lg text-Dark hover:scale-95 transform transition-all duration-300 ease-in-out">
-                  View Listing
-                </button>
+
               </div>
             </div>
           ))
@@ -65,6 +68,13 @@ const PopularCategoryCard = ({ data }) => {
             {serverMessage}
           </p>
         )}
+      </div>
+      <div className="flex justify-center mt-8">
+        <Link to={`/buy-details/${_id}`}>
+          <button className="py-[10px] px-[16px] cursor-pointer bg-gray-300 rounded-lg text-Dark hover:scale-95 transform transition-all duration-300 ease-in-out">
+            View Listing
+          </button>
+        </Link>
       </div>
     </motion.div>
   );
