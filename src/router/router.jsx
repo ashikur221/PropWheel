@@ -56,6 +56,7 @@ import PropertyBrowseListing from "@/pages/dashboardSide/buyerDashboard/Property
 import BuyerSavedProperty from "@/components/buyerDashboard/BuyerSavedProperty ";
 import PropertyExploreCategoryRent from "@/pages/propertyRelated/propertyExploreCategory/PropertyExploreCategoryRent";
 import AllPropertyPage from "@/pages/allPropertiesPage/AllPropertyPage";
+import BuyPropertiesListingByCategory from "@/pages/propertyRelated/propertyExploreCategory/buyProperties/BuyPropertiesListingByCategory";
 
 const router = createBrowserRouter([
   {
@@ -324,10 +325,11 @@ const router = createBrowserRouter([
         element: <PropertyExploreCategoryRent />,
       },
 
+     
       {
-        path: "property-category-details/:id",
-        element: <PropertyCategoryDetails />,
-      },
+        path: "buy-category-listing/:id",
+        element: <BuyPropertiesListingByCategory />
+      }
     ],
   },
 ]);

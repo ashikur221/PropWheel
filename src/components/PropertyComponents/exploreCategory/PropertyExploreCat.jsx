@@ -117,7 +117,7 @@ const PropertyExploreCat = () => {
                         to={
                             item._id === "default-property-card"
                                 ? "/property-layout"
-                                : `/property-layout/property-category-details/${item._id}`
+                                : `/property-layout/buy-category-listing/${item._id}`
                         }
                         state={item._id === "default-property-card" ? null : { data: item }}
                         key={index}
