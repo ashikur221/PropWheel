@@ -13,96 +13,7 @@ import { Bath, Bed, SQT } from "@/lib/CustomIconPackages";
 import { useFeaturedProperties } from "@/hooks/propertyHooks/PropertyHooks";
 import { Link } from "react-router-dom";
 
-const propertyData = [
-  {
-    title: "House on the Hollywood",
-    subtitle: "374 Johnson Ave",
-    count: 7,
-    image: imageProvider.property2,
-    status: "For Sale",
-    price: "$4,600",
-    beds: 6,
-    baths: 2,
-    sqft: 3,
-  },
-  {
-    title: "Modern Apartment",
-    subtitle: "22 Rock St, NY",
-    count: 3,
-    image: imageProvider.property3,
-    status: "For Rent",
-    price: "$2,800",
-    beds: 3,
-    baths: 1,
-    sqft: 2,
-  },
-  {
-    title: "Open Office Space",
-    subtitle: "98 Main Rd, TX",
-    count: 4,
-    image: imageProvider.property4,
-    status: "For Lease",
-    price: "$6,200",
-    beds: 0,
-    baths: 1,
-    sqft: 5,
-  },
-  {
-    title: "Luxury Villa",
-    subtitle: "Palm Beach, FL",
-    count: 3,
-    image: imageProvider.apart3,
-    status: "For Sale",
-    price: "$10,000",
-    beds: 8,
-    baths: 4,
-    sqft: 10,
-  },
-  {
-    title: "Townhome Retreat",
-    subtitle: "123 Lake View",
-    count: 2,
-    image: imageProvider.apart4,
-    status: "For Rent",
-    price: "$3,200",
-    beds: 4,
-    baths: 2,
-    sqft: 4,
-  },
-  {
-    title: "Classic Family Home",
-    subtitle: "45 Sunset Blvd",
-    count: 7,
-    image: imageProvider.apart,
-    status: "For Sale",
-    price: "$5,400",
-    beds: 5,
-    baths: 3,
-    sqft: 6,
-  },
-  {
-    title: "Downtown Studio",
-    subtitle: "Central Ave, LA",
-    count: 3,
-    image: imageProvider.property3,
-    status: "For Rent",
-    price: "$1,900",
-    beds: 1,
-    baths: 1,
-    sqft: 1,
-  },
-  {
-    title: "Corporate Office",
-    subtitle: "Business Bay",
-    count: 4,
-    image: imageProvider.apart1,
-    status: "For Lease",
-    price: "$8,000",
-    beds: 0,
-    baths: 2,
-    sqft: 12,
-  },
-];
+
 
 const PropertyFeatureListing = () => {
 
@@ -158,7 +69,7 @@ const PropertyFeatureListing = () => {
                   <div className="border rounded-xl mb-12">
                     <div className="overflow-hidden relative rounded-t-xl">
                       <img
-                        className="w-full hover:scale-105 transform transition duration-500 ease-in-out"
+                        className="w-full hover:scale-105 h-52 transform transition duration-500 ease-in-out"
                         src={item?.image_urls?.[0]}
                         alt={item?.headline}
                       />

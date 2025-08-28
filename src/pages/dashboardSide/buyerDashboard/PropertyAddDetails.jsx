@@ -10,7 +10,7 @@ import { MdEmail } from "react-icons/md";
 import { FaPhoneAlt } from "react-icons/fa";
 import CommonBtn2 from "@/components/common/CommonBtn2";
 import SellerContactPopup from "./SellerContactPopup";
-import { imageProvider } from "@/imageProvider/ImageProvider";
+
 import PropertyTextDetails from "./PropertyTextDetails";
 import { useQuery } from "@tanstack/react-query";
 import useAxiosPublic from "@/hooks/useAxiosPublic";
@@ -19,37 +19,13 @@ import PropertySellerContactPopUp from "@/pages/propertyRelated/propertyContact/
 
 const PropertyAddDetails = () => {
   const navigate = useNavigate();
-  const staticAdsData = {
-    dealerName: "Prime Properties",
-    category: { name: "Luxury" },
-    title: "Modern Luxury Villa with Ocean View",
-    stockType: "Premium Listing",
-    dealerEmail: "contact@primeproperties.com",
-    dealerPhone: "+1 (555) 123-4567",
-    imageUrls: [
-      imageProvider.property7,
-      imageProvider.property7,
-      imageProvider.property7,
-    ],
-    features: {
-      bedrooms: 4,
-      bathrooms: 3,
-      squareFeet: 3200,
-      yearBuilt: 2020,
-      garage: 2,
-    },
-    price: "$1,250,000",
-    description:
-      "Stunning modern villa with panoramic ocean views, located in the most prestigious neighborhood. Features floor-to-ceiling windows, smart home technology, and a infinity pool.",
-    location: "Malibu, California",
-  };
   const { id } = useParams();
 
   const axiosSecure = useAxiosSecure();
   const axiosPublic = useAxiosPublic();
 
-  const { data: propertyData } = useQuery({
-    queryKey: ['single-property', id],
+  const { data: propertyData, isLoading } = useQuery({
+    queryKey: ['propertyData', id],
     queryFn: async () => {
       const res = await axiosSecure.get(`/property/listing/details/${id}`);
       return res?.data?.data;
@@ -58,15 +34,81 @@ const PropertyAddDetails = () => {
 
   console.log('propertyData', propertyData);
 
+  // Transform API data to match component expectations
+  const transformedData = propertyData ? {
+    dealerName: propertyData.agent_name,
+    agencyName: propertyData.agency_name,
+    category: { name: propertyData.property_type?.title },
+    title: propertyData.headline,
+    stockType: propertyData.listing_type === 'sale' ? 'For Sale' : 'For Rent',
+    dealerEmail: propertyData.agent_email,
+    dealerPhone: propertyData.agent_phone,
+    imageUrls: propertyData.image_urls || [],
+    features: {
+      bedrooms: propertyData.bedrooms,
+      bathrooms: propertyData.bathrooms,
+      squareFeet: propertyData.land_area,
+      yearBuilt: propertyData.yearBuilt,
+      garage: propertyData.garages,
+    },
+    price: `$${propertyData.price?.toLocaleString()}`,
+    description: propertyData.description,
+    location: `${propertyData.street}, ${propertyData.suburb}`,
+    locationState: propertyData.state,
+    locationSuburb: propertyData.suburb,
+    propertyType: propertyData.property_type?.title,
+    bedrooms: propertyData.bedrooms,
+    bathrooms: propertyData.bathrooms,
+    squareFeet: propertyData.land_area,
+    yearBuilt: propertyData.yearBuilt,
+    garage: propertyData.garages,
+    landArea: propertyData.land_area,
+    landUnit: propertyData.land_unit,
+    furnished: propertyData.furnished,
+    view: propertyData.view,
+    status: propertyData.status,
+    createdAt: propertyData.createdAt,
+    updatedAt: propertyData.updatedAt,
+    isActive: propertyData.isActive,
+    isSaved: propertyData.isSaved,
+    videoUrl: propertyData.video_url,
+  } : null;
+
   const handleClick = () => {
     console.log("Message button clicked");
   };
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center items-center min-h-screen">
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-primary"></div>
+      </div>
+    );
+  }
+
+  if (!propertyData) {
+    return (
+      <div className="flex justify-center items-center min-h-screen">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold text-gray-800 mb-4">Property Not Found</h2>
+          <p className="text-gray-600 mb-4">The property you're looking for doesn't exist or has been removed.</p>
+          <button
+            onClick={() => navigate(-1)}
+            className="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90"
+          >
+            Go Back
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div>
       <ScrollRestoration />
       <Helmet>
-        <title>FusionTech | Property Details</title>
+        <title>FusionTech | {propertyData.headline}</title>
+        <meta name="description" content={propertyData.description} />
       </Helmet>
       <CommonPageWrapper>
         <div className="">
@@ -106,17 +148,27 @@ const PropertyAddDetails = () => {
 
           <div className="bg-white rounded-lg p-6">
             <Title level="title48">{propertyData?.headline}</Title>
-            <p className="text-Grey my-5">{propertyData?.listing_type} Listing</p>
+            <p className="text-Grey my-5">{propertyData?.listing_type === 'sale' ? 'For Sale' : 'For Rent'} Listing</p>
+
+            {/* Price Display */}
+            <div className="mb-6">
+              <h3 className="text-3xl font-bold text-primary">
+                ${propertyData?.price?.toLocaleString()}
+              </h3>
+              <p className="text-gray-600 text-sm">
+                {propertyData?.furnished ? 'Furnished' : 'Unfurnished'} • {propertyData?.status} • {propertyData?.view} views
+              </p>
+            </div>
 
             <div className="">
               <div className="gap-6 lg:gap-8">
                 {/* image gallery section */}
-                <div className="">
-                  {/* <DetailsImageBanner data={propertyData} isLoading={false} /> */}
+                <div className="mb-8">
+                  <DetailsImageBanner data={transformedData} isLoading={isLoading} />
                 </div>
 
                 {/* key points */}
-                <PropertyTextDetails data={staticAdsData} />
+                <PropertyTextDetails data={transformedData} />
               </div>
             </div>
           </div>

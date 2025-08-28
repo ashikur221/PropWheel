@@ -57,6 +57,8 @@ import BuyerSavedProperty from "@/components/buyerDashboard/BuyerSavedProperty "
 import PropertyExploreCategoryRent from "@/pages/propertyRelated/propertyExploreCategory/PropertyExploreCategoryRent";
 import AllPropertyPage from "@/pages/allPropertiesPage/AllPropertyPage";
 import BuyPropertiesListingByCategory from "@/pages/propertyRelated/propertyExploreCategory/buyProperties/BuyPropertiesListingByCategory";
+import RentPropertiesListingByCategory from "@/pages/propertyRelated/propertyExploreCategory/rentllProperties/RentPropertiesListingByCategory";
+
 
 const router = createBrowserRouter([
   {
@@ -309,6 +311,18 @@ const router = createBrowserRouter([
         element: <PropertyExploreCategory />,
       },
       {
+        path: "rent-property/explore-by-category",
+        element: <PropertyExploreCategoryRent />,
+      },
+      {
+        path: "buy-category-listing/:id",
+        element: <BuyPropertiesListingByCategory />
+      },
+      {
+        path: "rent-category-listing/:id",
+        element: <RentPropertiesListingByCategory />
+      },
+      {
         path: "property-sell",
         element: <PropertySell />,
       },
@@ -320,16 +334,7 @@ const router = createBrowserRouter([
         path: "contact",
         element: <PropertyContact />,
       },
-      {
-        path: "rent-property/explore-by-category",
-        element: <PropertyExploreCategoryRent />,
-      },
 
-     
-      {
-        path: "buy-category-listing/:id",
-        element: <BuyPropertiesListingByCategory />
-      }
     ],
   },
 ]);

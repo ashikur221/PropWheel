@@ -1,90 +1,11 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { imageProvider } from "@/imageProvider/ImageProvider";
 import Title from "@/components/common/Title";
 import { ImageProvider2 } from "@/imageProvider/ImageProvider2";
 import { usePropertyCategory } from "@/hooks/propertyHooks/PropertyHooks";
 
-// const data = {
-//     "title": "Explore by categories",
-//     "categories": [
-//         {
-//             "_id": "685104ea34b1a113918e73cf",
-//             "name": "Villa",
-//             "image": ImageProvider2.category1,
-//             "title": "Browse the Best Trailers on the Market",
-//             "subTitle": "From heavy-duty haulers to light utility trailers — find it all here.",
-//             "createdAt": "2025-06-17T06:02:18.210Z",
-//             "updatedAt": "2025-06-22T05:15:18.472Z"
-//         },
-//         {
-//             "_id": "685104b534b1a113918e73cc",
-//             "name": "Hotel",
-//             "image": ImageProvider2.category2,
-//             "title": "Discover Your Perfect Car",
-//             "subTitle": "Sedans, hatchbacks, coupes and more for every lifestyle.",
-//             "createdAt": "2025-06-17T06:01:25.696Z",
-//             "updatedAt": "2025-06-17T06:01:25.696Z"
-//         },
-
-//         {
-//             "_id": "685104ea34b1a113918e73cf",
-//             "name": "Villa",
-//             "image": ImageProvider2.category1,
-//             "title": "Browse the Best Trailers on the Market",
-//             "subTitle": "From heavy-duty haulers to light utility trailers — find it all here.",
-//             "createdAt": "2025-06-17T06:02:18.210Z",
-//             "updatedAt": "2025-06-22T05:15:18.472Z"
-//         },
-//         {
-//             "_id": "685104b534b1a113918e73cc",
-//             "name": "Hotel",
-//             "image": ImageProvider2.category2,
-//             "title": "Discover Your Perfect Car",
-//             "subTitle": "Sedans, hatchbacks, coupes and more for every lifestyle.",
-//             "createdAt": "2025-06-17T06:01:25.696Z",
-//             "updatedAt": "2025-06-17T06:01:25.696Z"
-//         },
-
-//         {
-//             "_id": "685104ea34b1a113918e73cf",
-//             "name": "Villa",
-//             "image": ImageProvider2.category1,
-//             "title": "Browse the Best Trailers on the Market",
-//             "subTitle": "From heavy-duty haulers to light utility trailers — find it all here.",
-//             "createdAt": "2025-06-17T06:02:18.210Z",
-//             "updatedAt": "2025-06-22T05:15:18.472Z"
-//         },
-//         {
-//             "_id": "685104b534b1a113918e73cc",
-//             "name": "Hotel",
-//             "image": ImageProvider2.category2,
-//             "title": "Discover Your Perfect Car",
-//             "subTitle": "Sedans, hatchbacks, coupes and more for every lifestyle.",
-//             "createdAt": "2025-06-17T06:01:25.696Z",
-//             "updatedAt": "2025-06-17T06:01:25.696Z"
-//         },
-//         {
-//             "_id": "685104ea34b1a113918e73cf",
-//             "name": "Villa",
-//             "image": ImageProvider2.category1,
-//             "title": "Browse the Best Trailers on the Market",
-//             "subTitle": "From heavy-duty haulers to light utility trailers — find it all here.",
-//             "createdAt": "2025-06-17T06:02:18.210Z",
-//             "updatedAt": "2025-06-22T05:15:18.472Z"
-//         },
-//         {
-//             "_id": "685104b534b1a113918e73cc",
-//             "name": "Hotel",
-//             "image": ImageProvider2.category2,
-//             "title": "Discover Your Perfect Car",
-//             "subTitle": "Sedans, hatchbacks, coupes and more for every lifestyle.",
-//             "createdAt": "2025-06-17T06:01:25.696Z",
-//             "updatedAt": "2025-06-17T06:01:25.696Z"
-//         }
-//     ]
-// }
 
 const PropertyExploreCat = () => {
     const { data } = usePropertyCategory();
@@ -94,6 +15,9 @@ const PropertyExploreCat = () => {
     const lastWord = words?.pop();
     const rest = words?.join(" ");
     const MotionTitle = motion(Title);
+    const { pathname } = useLocation();
+    console.log(pathname);
+
     return (
         <div className="">
             <MotionTitle
@@ -117,7 +41,7 @@ const PropertyExploreCat = () => {
                         to={
                             item._id === "default-property-card"
                                 ? "/property-layout"
-                                : `/property-layout/buy-category-listing/${item._id}`
+                                : `/property-layout/${pathname.includes("buy") ? "buy" : "rent"}-category-listing/${item._id}`
                         }
                         state={item._id === "default-property-card" ? null : { data: item }}
                         key={index}

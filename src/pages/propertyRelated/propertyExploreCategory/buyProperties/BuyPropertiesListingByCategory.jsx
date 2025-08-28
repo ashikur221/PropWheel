@@ -10,8 +10,9 @@ import { ImageProvider2 } from '@/imageProvider/ImageProvider2';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from "framer-motion";
 import React, { useState } from 'react';
+import { ScrollRestoration, useParams } from 'react-router-dom';
 
-const CategoryWisePropertyBanner = ({ title = "Category Wise Properties", backgroundImage = ImageProvider2.sellBanner }) => {
+const CategoryWisePropertyBanner = ({ title = "Category Wise Buy Properties", backgroundImage = ImageProvider2.sellBanner }) => {
     return (
         <section className="relative w-full section-padding-x h-[350px] md:h-screen overflow-hidden">
             <img
@@ -43,6 +44,7 @@ const CategoryWisePropertyBanner = ({ title = "Category Wise Properties", backgr
 
 const BuyPropertiesListingByCategory = () => {
 
+    const { id } = useParams();
     const axiosPublic = useAxiosPublic();
 
 
@@ -75,7 +77,7 @@ const BuyPropertiesListingByCategory = () => {
             });
 
 
-            const res = await axiosPublic.get(`/property/listing/all`, { params });
+            const res = await axiosPublic.get(`/property/listing/category/${id}?listing_type=buy`, { params });
             return res?.data?.data;
         }
     })
@@ -92,6 +94,7 @@ const BuyPropertiesListingByCategory = () => {
     }
     return (
         <div>
+            <ScrollRestoration />
             <CategoryWisePropertyBanner />
             <CommonPageWrapper>
                 <PropertyBuyCards
