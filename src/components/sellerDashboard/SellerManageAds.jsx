@@ -37,7 +37,7 @@ const SellerManageAds = ({ data }) => {
           <h2 className="text-[20px] font-medium text-Dark my-2">
             Manage Vehicle Ads
           </h2>
-          <Link to={"/seller-dashboard/my-ads"}>
+          <Link to={"/seller-dashboard/my-ads/my-vehicle"}>
             <button className="bg-[#015289] w-fit text-sm text-white px-4 py-3 cursor-pointer rounded-lg">
               View all Ads
             </button>

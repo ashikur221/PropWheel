@@ -2,28 +2,28 @@ import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
-import { ScrollRestoration } from "react-router-dom";
+import { ScrollRestoration, useParams } from "react-router-dom";
 import useAxiosSecure from "@/hooks/useAxiosSecure";
-import useBrandData from "@/hooks/useBrandData";
 import useCategorydata from "@/hooks/useCategorydata";
-import useMakeData from "@/hooks/useMakeData";
-import { imageProvider } from "@/imageProvider/ImageProvider";
 import TextInput from "@/components/forms/TextInput";
 import SelectInput from "@/components/forms/SelectInput";
 import TextAreaInput from "@/components/forms/TextAreaInput";
 import FormSection from "@/components/forms/FormSection";
 import ImageUpload from "@/components/forms/ImageUpload";
+import { useSellerProperty } from "@/hooks/propertyHooks/SellerDashboardPropertyHooks";
 
 
 const PropertyEditAds = () => {
 
     const fileInputRef = useRef(null);
     const { data: allCategory } = useCategorydata();
-    const { data: allMake } = useMakeData();
-    const { data: allBrand } = useBrandData();
     const [previewImages, setPreviewImages] = useState([]);
     const { register, handleSubmit, setValue, reset, getValues } = useForm();
     const axiosSecure = useAxiosSecure();
+    const { id } = useParams();
+    const { data: propertyData } = useSellerProperty(id);
+
+    console.log(propertyData);
 
 
 
@@ -51,46 +51,74 @@ const PropertyEditAds = () => {
     };
 
     const onSubmit = async (data) => {
-
         console.log(data);
 
         try {
             const formData = new FormData();
+            
+            // Add all form fields except images
             Object.keys(data).forEach(key => {
-                if (key !== 'images') formData.append(key, data[key]);
+                if (key !== 'images') {
+                    if (typeof data[key] === 'boolean') {
+                        formData.append(key, data[key].toString());
+                    } else {
+                        formData.append(key, data[key]);
+                    }
+                }
             });
+            
+            // Add new images if any
             if (data.images?.length > 0) {
                 data.images.forEach(file => formData.append('images', file));
             }
 
-            const res = await axiosSecure.post('/vehicle', formData, {
+            console.log(formData)
+
+            const res = await axiosSecure.put(`/property/listing/update/${id}`, formData, {
                 headers: { 'Content-Type': 'multipart/form-data' }
             });
-            if (res) toast.success(res?.data?.message);
+            
+            if (res.data.success) {
+                toast.success('Property updated successfully!');
+            }
         } catch (error) {
             console.log(error);
-            toast.error(error?.response?.data?.message);
+            toast.error(error?.response?.data?.message || 'Failed to update property');
         }
     };
 
     useEffect(() => {
-        reset({
-            title: "Luxury Apartment in Downtown",
-            categoryId: "Sample Category",
-            condition: "Sample Condition",
-            price: "Sample Price",
-            location: "Sample Location",
-            description: "Sample Description",
-            bed: 3,
-            kitchen: 2,
-            bath:4,
-            drawing: 6,
-            dining:4,
-            sqft: 1000,
-            price: 1394,
-            images: []
-        })
-    }, [])
+        if (propertyData) {
+            reset({
+                headline: propertyData.headline || "",
+                property_category_id: propertyData.property_category_id || "",
+                listing_type: propertyData.listing_type || "sale",
+                price: propertyData.price || "",
+                description: propertyData.description || "",
+                bedrooms: propertyData.bedrooms || "",
+                bathrooms: propertyData.bathrooms || "",
+                garages: propertyData.garages || "",
+                land_area: propertyData.land_area || "",
+                land_unit: propertyData.land_unit || "sqm",
+                street: propertyData.street || "",
+                suburb: propertyData.suburb || "",
+                state: propertyData.state || "",
+                postcode: propertyData.postcode || "",
+                country: propertyData.country || "",
+                agent_name: propertyData.agent_name || "",
+                agent_email: propertyData.agent_email || "",
+                agent_phone: propertyData.agent_phone || "",
+                agency_name: propertyData.agency_name || "",
+                furnished: propertyData.furnished || false,
+                images: []
+            });
+            
+            // Set existing images as preview
+            if (propertyData.image_urls && propertyData.image_urls.length > 0) {
+                setPreviewImages(propertyData.image_urls);
+            }
+        }
+    }, [propertyData, reset])
 
     return (
         <div>
@@ -112,103 +140,123 @@ const PropertyEditAds = () => {
                         <FormSection title="Basic Information">
                             <TextInput
                                 label="Listing Title"
-                                name="title"
+                                name="headline"
                                 register={register}
-                                placeholder="Title"
+                                placeholder="Enter property headline"
                             />
                             <SelectInput
-                                label="Category"
-                                name="categoryId"
+                                label="Property Category"
+                                name="property_category_id"
                                 register={register}
                                 options={allCategory?.categories?.map(cat => ({
                                     value: cat._id,
                                     label: cat.name
                                 }))}
-                                placeholder="Category"
+                                placeholder="Select category"
+                            />
+                            <SelectInput
+                                label="Listing Type"
+                                name="listing_type"
+                                register={register}
+                                options={[
+                                    { value: "sale", label: "For Sale" },
+                                    { value: "rent", label: "For Rent" }
+                                ]}
+                                placeholder="Select listing type"
                             />
                         </FormSection>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <TextInput
-                                label="Condition"
-                                name="condition"
-                                register={register}
-                                placeholder="Working Condition"
-                            />
-
-                        </div>
-
 
                         <div className="my-10">
-                            <h1 className="text-xl font-medium mb-4">House Details</h1>
+                            <h1 className="text-xl font-medium mb-4">Property Details</h1>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <TextInput
-                                    label="Bed"
-                                    name="bed"
+                                    label="Bedrooms"
+                                    name="bedrooms"
                                     register={register}
-                                    placeholder="Bed"
+                                    placeholder="Number of bedrooms"
+                                    type="number"
                                 />
 
                                 <TextInput
-                                    label="Kitchen"
-                                    name="kitchen"
+                                    label="Bathrooms"
+                                    name="bathrooms"
                                     register={register}
-                                    placeholder="Kitchen"
+                                    placeholder="Number of bathrooms"
+                                    type="number"
                                 />
 
                                 <TextInput
-                                    label="Bath"
-                                    name="bath"
+                                    label="Garages"
+                                    name="garages"
                                     register={register}
-                                    placeholder="Bath"
+                                    placeholder="Number of garages"
+                                    type="number"
                                 />
 
                                 <TextInput
-                                    label="Drawing"
-                                    name="drawing"
+                                    label="Land Area"
+                                    name="land_area"
                                     register={register}
-                                    placeholder="Drawing"
+                                    placeholder="Land area"
+                                    type="number"
                                 />
 
-                                <TextInput
-                                    label="Dining"
-                                    name="dining"
+                                <SelectInput
+                                    label="Land Unit"
+                                    name="land_unit"
                                     register={register}
-                                    placeholder="Dining"
+                                    options={[
+                                        { value: "sqm", label: "Square Meters" },
+                                        { value: "sqft", label: "Square Feet" },
+                                        { value: "acres", label: "Acres" }
+                                    ]}
+                                    placeholder="Select unit"
                                 />
 
-                                <TextInput
-                                    label="Sqft"
-                                    name="sqft"
-                                    register={register}
-                                    placeholder="Sqft"
-                                />
+                                <div className="flex items-center space-x-2">
+                                    <input
+                                        type="checkbox"
+                                        id="furnished"
+                                        {...register("furnished")}
+                                        className="w-4 h-4 text-Primary bg-gray-100 border-gray-300 rounded focus:ring-Primary"
+                                    />
+                                    <label htmlFor="furnished" className="text-sm font-medium text-gray-700">
+                                        Furnished
+                                    </label>
+                                </div>
                             </div>
                         </div>
 
                         <div className="my-10">
-                            <h1 className="text-xl font-medium mb-4">Rent</h1>
+                            <h1 className="text-xl font-medium mb-4">Pricing</h1>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <TextInput
                                     label="Price"
                                     name="price"
                                     register={register}
-                                    placeholder="Price"
+                                    placeholder="Enter price"
+                                    type="number"
                                 />
-
-
                             </div>
                         </div>
 
 
                         <div className="my-10">
                             <h1 className="text-xl font-medium mb-4">Location</h1>
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <TextInput
-                                    label="City"
-                                    name="city"
+                                    label="Street Address"
+                                    name="street"
                                     register={register}
-                                    placeholder="City"
+                                    placeholder="Street address"
+                                />
+
+                                <TextInput
+                                    label="Suburb"
+                                    name="suburb"
+                                    register={register}
+                                    placeholder="Suburb"
                                 />
 
                                 <TextInput
@@ -218,15 +266,19 @@ const PropertyEditAds = () => {
                                     placeholder="State"
                                 />
 
-
                                 <TextInput
-                                    label="Zip Code"
-                                    name="zipCode"
+                                    label="Postcode"
+                                    name="postcode"
                                     register={register}
-                                    placeholder="Zip Code"
+                                    placeholder="Postcode"
                                 />
 
-
+                                <TextInput
+                                    label="Country"
+                                    name="country"
+                                    register={register}
+                                    placeholder="Country"
+                                />
                             </div>
                         </div>
 
@@ -236,30 +288,36 @@ const PropertyEditAds = () => {
                                 label="Detailed Description"
                                 name="description"
                                 register={register}
-                                placeholder="Detailed description of your vehicle..."
+                                placeholder="Detailed description of your property..."
                                 rows={8}
                             />
                         </FormSection>
 
-                        {/* Seller Information */}
-                        <FormSection title="Seller Information">
+                        {/* Agent Information */}
+                        <FormSection title="Agent Information">
                             <TextInput
-                                label="Name"
-                                name="dealerName"
+                                label="Agent Name"
+                                name="agent_name"
                                 register={register}
-                                placeholder="Name"
+                                placeholder="Agent name"
                             />
                             <TextInput
-                                label="Phone Number"
-                                name="dealerPhone"
+                                label="Agent Phone"
+                                name="agent_phone"
                                 register={register}
-                                placeholder="Phone Number"
+                                placeholder="Agent phone number"
                             />
                             <TextInput
-                                label="Email Address"
-                                name="dealerEmail"
+                                label="Agent Email"
+                                name="agent_email"
                                 register={register}
-                                placeholder="Email Address"
+                                placeholder="Agent email address"
+                            />
+                            <TextInput
+                                label="Agency Name"
+                                name="agency_name"
+                                register={register}
+                                placeholder="Agency name"
                             />
                         </FormSection>
 
@@ -279,7 +337,7 @@ const PropertyEditAds = () => {
                                 type="submit"
                                 className="border border-Primary py-[10px] px-[16px] rounded-lg text-sm text-Primary font-medium hover:bg-Primary hover:text-white transition-colors"
                             >
-                                Create
+                                Update Property
                             </button>
                         </div>
                     </form>

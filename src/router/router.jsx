@@ -221,7 +221,7 @@ const router = createBrowserRouter([
         element: <PropertyCreateAds />,
       },
       {
-        path: "property/edit-ads",
+        path: "property/edit-ads/:id",
         element: <PropertyEditAds />,
       },
       {
