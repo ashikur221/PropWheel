@@ -72,7 +72,7 @@ const SellerManagePropertyAds = ({ data }) => {
               className="bg-[#F4F2F2] rounded-lg mb-6 overflow-hidden relative"
             >
               <img
-                className="w-full max-h-[400px] hover:scale-105 transform transition-all duration-300 ease-in-out"
+                className="w-full h-[300px] hover:scale-105 transform transition-all duration-300 ease-in-out"
                 src={item?.image_urls[0]}
                 alt="property"
               />
@@ -108,7 +108,7 @@ const SellerManagePropertyAds = ({ data }) => {
                   </div>
                 </div>
                 <p className="py-4 text-[#5A5C5F] font-light text-center sm:text-left">
-                  {item?.bodyType}
+                  {item?.bedrooms} beds | {item?.bathrooms} baths | {item?.land_area} {item?.land_unit}
                 </p>
                 <p className="text-Primary font-medium text-lg text-center sm:text-left">
                   {item?.price}
