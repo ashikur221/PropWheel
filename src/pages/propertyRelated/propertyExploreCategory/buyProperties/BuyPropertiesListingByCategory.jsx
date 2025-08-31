@@ -77,7 +77,7 @@ const BuyPropertiesListingByCategory = () => {
             });
 
 
-            const res = await axiosPublic.get(`/property/listing/category/${id}?listing_type=buy`, { params });
+            const res = await axiosPublic.get(`/property/listing/all?categoryId=${id}&listing_type=sale`, { params });
             return res?.data?.data;
         }
     })

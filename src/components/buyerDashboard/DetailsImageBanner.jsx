@@ -12,6 +12,9 @@ const DetailsImageBanner = ({ data, isLoading }) => {
 
     const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
+    // Placeholder image URL - you can replace this with your preferred placeholder
+    const placeholderImage = "https://placehold.co/600x400";
+
     useEffect(() => {
         if (data?.imageUrls?.length) {
             setSelectedImage(data?.imageUrls[selectedImageIndex]);
@@ -55,7 +58,7 @@ const DetailsImageBanner = ({ data, isLoading }) => {
                         <Skeleton className="w-full h-full rounded-xl" />
                         :
                         <img
-                            src={data?.imageUrls[0]}
+                            src={data?.imageUrls?.[0] || placeholderImage}
                             alt="Semi-truck"
                             className="w-full h-full object-cover rounded-lg shadow-lg"
                         />
@@ -67,21 +70,34 @@ const DetailsImageBanner = ({ data, isLoading }) => {
 
             {/* Sub Images Section */}
             <div className="relative w-full md:w-1/4 p-2 flex flex-col gap-4">
-                {data?.imageUrls?.slice(0, 3)?.map((image, index) => (
-                    <div key={index} className="flex-1">
-                        {
-                            isLoading ?
-                                <Skeleton className="w-full h-[30vh] rounded-lg" />
-                                :
-                                <img
-                                    src={image}
-                                    alt={image.alt}
-                                    className="w-full h-full object-cover rounded-lg shadow-lg"
-                                />
-                        }
+                {data?.imageUrls?.length > 0 ? (
+                    data?.imageUrls?.slice(0, 3)?.map((image, index) => (
+                        <div key={index} className="flex-1">
+                            {
+                                isLoading ?
+                                    <Skeleton className="w-full h-[30vh] rounded-lg" />
+                                    :
+                                    <img
+                                        src={image}
+                                        alt={image.alt}
+                                        className="w-full h-full object-cover rounded-lg shadow-lg"
+                                    />
+                            }
 
-                    </div>
-                ))}
+                        </div>
+                    ))
+                ) : (
+                    // Show placeholder images when no images are available
+                    Array.from({ length: 3 }).map((_, index) => (
+                        <div key={index} className="flex-1">
+                            <img
+                                src={placeholderImage}
+                                alt={`Placeholder ${index + 1}`}
+                                className="w-full h-full object-cover rounded-lg shadow-lg opacity-50"
+                            />
+                        </div>
+                    ))
+                )}
 
                 {
                     data?.imageUrls?.length > 0 &&

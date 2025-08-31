@@ -214,7 +214,7 @@ const PropertyBuyCards = ({
               className={`bg-[#FFF] p-4 mt-5 mb-3 rounded-lg cursor-pointer transition-all duration-300 ease-in-out ${isSidebarOpen ? "block" : "hidden"
                 } sm:block`}
             >
-              {renderSection("Listing Type", ["buy", "rent"])}
+              {/* {renderSection("Listing Type", ["buy", "rent"])} */}
               {renderSection(
                 "Property Type",
                 typeData?.map((item) => item?.title)

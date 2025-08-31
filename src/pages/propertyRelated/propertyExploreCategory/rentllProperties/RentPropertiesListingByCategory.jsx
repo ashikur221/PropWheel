@@ -78,7 +78,7 @@ const RentPropertiesListingByCategory = () => {
             });
 
 
-            const res = await axiosPublic.get(`/property/listing/category/${id}?listing_type=rent`, { params });
+            const res = await axiosPublic.get(`/property/listing/all?categoryId=${id}&listing_type=rent`, { params });
             return res?.data?.data;
         }
     })
