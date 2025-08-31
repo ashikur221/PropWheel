@@ -14,11 +14,13 @@ import { confirmToast } from "@/utils/confirmToast";
 import Swal from "sweetalert2";
 
 const SavedAdsCard = ({ data, removeAddsFunction }) => {
+  const placeholderImage = "https://placehold.co/600x400";
+
   return (
     <div className="bg-white border rounded-lg mb-6 overflow-hidden relative">
       <img
-        className="w-full hover:scale-105 transform transition-all duration-300 ease-in-out"
-        src={data?.imageUrls[0]}
+        className="w-full hover:scale-105 h-[250px] transform transition-all duration-300 ease-in-out"
+        src={data?.imageUrls?.[0] || placeholderImage}
         alt="image"
       />
 
@@ -108,9 +110,9 @@ const BuyerSavedAds = () => {
           <h2 className="text-[20px] font-medium text-Dark my-2">
             Your Saved Vehicle
           </h2>
-          <Link to={"/buyer-dashboard/save-ads"}>
+          <Link to={"/buyer-dashboard/save-ads/my-vehicle"}>
             <button className="bg-[#015289] w-fit text-sm text-white px-4 py-3 cursor-pointer rounded-lg">
-              View all Saved ads
+              View all Saved Vehicles
             </button>
           </Link>
         </div>
@@ -129,7 +131,7 @@ const BuyerSavedAds = () => {
                 <SavedAdsCard
                   removeAddsFunction={removeAddsFunction}
                   key={index}
-                  data={cardData?.vehicle}
+                  data={cardData?.item}
                 />
               ))}
             </>

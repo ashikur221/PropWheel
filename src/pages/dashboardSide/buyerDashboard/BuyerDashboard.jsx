@@ -3,14 +3,18 @@ import BuyerRecomendation from "@/components/buyerDashboard/BuyerRecomendation";
 import BuyerSavedAds from "@/components/buyerDashboard/BuyerSavedAds";
 import BuyerSavedPropertyAds from "@/components/buyerDashboard/BuyerSavedPropertyAds ";
 import RecentMessage from "@/components/buyerDashboard/RecentMessage";
+import { useAuth } from "@/hooks/useAuth";
 
 const BuyerDashboard = () => {
+
+  const { user } = useAuth();
+
   return (
     <div>
       <div className="">
         <div>
           <h3 className="text-[18px] md:text-[24px] font-medium text-Dark">
-            Welcome Back, John Smith
+            Welcome Back, {user?.fullName}
           </h3>
           <p className="my-2 font-light">
             Find your next perfect deal. Browse new listings or check your saved

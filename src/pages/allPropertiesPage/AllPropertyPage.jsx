@@ -79,7 +79,7 @@ const AllPropertyPage = () => {
         }
     })
 
-    console.log(propertyData);
+    
 
     const handlePageChange = (newPage) => {
         setCurrentPage(newPage);

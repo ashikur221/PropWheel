@@ -8,6 +8,8 @@ import { Link } from "react-router-dom";
 
 const RecommendationCard = ({ data, refetch }) => {
   const axiosSecure = useAxiosSecure();
+  const placeholderImage = "https://placehold.co/600x400";
+
   const saveAddsFunction = async (id, state) => {
     const payload = { vehicleId: id };
     const toastId = toast.loading(state ? "Removing..." : "Saving...");
@@ -30,7 +32,7 @@ const RecommendationCard = ({ data, refetch }) => {
   return (
     <div className="border rounded-xl flex flex-col md:flex-row gap-5 p-5">
       <img
-        src={data?.imageUrls[0]}
+        src={data?.imageUrls?.[0] || placeholderImage}
         className="w-full md:h-auto md:w-24 h-24 object-cover rounded-lg"
         alt=""
       />
@@ -47,10 +49,10 @@ const RecommendationCard = ({ data, refetch }) => {
             </button>
           </Link>
 
-          <p onClick={() => saveAddsFunction(data?._id, data?.isSaved)} className={`flex cursor-pointer items-center ${data?.isSaved ? "text-Primary py-2 text-sm px-4 rounded-lg" : ""}`}>
+          {/* <p onClick={() => saveAddsFunction(data?._id, data?.isSaved)} className={`flex cursor-pointer items-center ${data?.isSaved ? "text-Primary py-2 text-sm px-4 rounded-lg" : ""}`}>
             <Bookmark />
             {data?.isSaved ? "Remove" : "Save"}
-          </p>
+          </p> */}
         </div>
       </div>
     </div>
@@ -60,18 +62,18 @@ const RecommendationCard = ({ data, refetch }) => {
 const BuyerRecomendation = () => {
   const { data: recommendation, refetch: recommendationRefetch } = useRecommendationAds();
 
-  console.log("Recomendation", recommendation);
+  // console.log("Recomendation", recommendation);
   return (
     <div className="bg-white  p-5 rounded-[12px]">
       <div className="flex flex-col lg:flex-row justify-between items-center">
         <h2 className="text-[20px] font-medium text-Dark my-2">
           Recommended for You
         </h2>
-        <Link to={'/buyer-dashboard/save-ads'}>
+        {/* <Link to={'/buyer-dashboard/save-ads'}>
           <button className="bg-[#015289] text-sm text-white px-4 py-3 cursor-pointer rounded-lg">
             View all Saved ads
           </button>
-        </Link>
+        </Link> */}
       </div>
 
       <div className="grid grid-cols-1 xlg:grid-cols-2 gap-5 mt-8">

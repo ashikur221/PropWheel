@@ -1,10 +1,10 @@
 import React, { useContext } from "react";
-import { Link } from "react-router-dom";
+import { Link, ScrollRestoration } from "react-router-dom";
 import { Eye, Mail, Edit } from "lucide-react";
 import { imageProvider } from "@/imageProvider/ImageProvider";
 import { AuthContext } from "@/context";
 
-const SellerManagePropertyAds = () => {
+const SellerManagePropertyAds = ({ data }) => {
   const { reusableCards } = useContext(AuthContext);
   const propertyData = {
     properties: [
@@ -53,26 +53,27 @@ const SellerManagePropertyAds = () => {
 
   return (
     <div className="flex flex-col xl:flex-row gap-5 py-6">
+      <ScrollRestoration />
       <div className="w-full bg-[#FFFFFF] p-5 rounded-lg">
         <div className="flex justify-between">
           <h2 className="text-[20px] font-medium text-Dark my-2">
             Manage Property Ads
           </h2>
-          <Link to={"/seller-dashboard/my-properties"}>
+          <Link to={"/seller-dashboard/my-ads/my-property"}>
             <button className="bg-[#015289] w-fit text-sm text-white px-4 py-3 cursor-pointer rounded-lg">
               View all Properties
             </button>
           </Link>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
-          {propertyData?.properties?.map((item, index) => (
+          {data?.properties?.slice(0, 4)?.map((item, index) => (
             <div
               key={index}
               className="bg-[#F4F2F2] rounded-lg mb-6 overflow-hidden relative"
             >
               <img
-                className="w-full max-h-[400px] hover:scale-105 transform transition-all duration-300 ease-in-out"
-                src={item?.imageUrls}
+                className="w-full h-[300px] hover:scale-105 transform transition-all duration-300 ease-in-out"
+                src={item?.image_urls[0]}
                 alt="property"
               />
               {item?.isActive ? (
@@ -85,7 +86,7 @@ const SellerManagePropertyAds = () => {
                 </p>
               )}
 
-              <Link to={`/seller-dashboard/edit-property-details/${item?._id}`}>
+              <Link to={`/seller-dashboard/property/edit-ads/${item?._id}`}>
                 <p className="bg-white absolute top-2 right-2 rounded-xl p-2">
                   <Edit />
                 </p>
@@ -93,27 +94,27 @@ const SellerManagePropertyAds = () => {
               <div className="px-4 sm:px-6 md:px-8 pt-8 pb-3">
                 <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-4 sm:gap-8">
                   <h2 className="text-[#191919] text-lg font-medium text-center sm:text-left">
-                    {item?.title}
+                    {item?.headline}
                   </h2>
                   <div className="flex items-center gap-4 font-light">
                     <div className="flex items-center gap-0.5">
                       <Eye size={20} />
                       <p>{item?.view}</p>
                     </div>
-                    <div className="flex items-center gap-1.5">
+                    {/* <div className="flex items-center gap-1.5">
                       <Mail size={20} />
                       <p>{item?.inquiries || reusableCards?.mail}</p>
-                    </div>
+                    </div> */}
                   </div>
                 </div>
                 <p className="py-4 text-[#5A5C5F] font-light text-center sm:text-left">
-                  {item?.bodyType}
+                  {item?.bedrooms} beds | {item?.bathrooms} baths | {item?.land_area} {item?.land_unit}
                 </p>
                 <p className="text-Primary font-medium text-lg text-center sm:text-left">
                   {item?.price}
                 </p>
                 <div className="flex flex-col sm:flex-row items-center gap-5 my-4">
-                  <Link to={`/property-view-details/${item?._id}`}>
+                  <Link to={`/ads-property-details/${item?._id}`}>
                     <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg border border-Primary [#191919] font-medium cursor-pointer">
                       View Details
                     </button>

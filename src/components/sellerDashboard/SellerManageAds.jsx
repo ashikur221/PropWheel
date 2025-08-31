@@ -29,6 +29,8 @@ const messages = [
 
 const SellerManageAds = ({ data }) => {
   const { reusableCards } = useContext(AuthContext);
+
+  console.log(reusableCards);
   // console.log('seller ads', data);
   return (
     <div className="flex flex-col xl:flex-row gap-5">
@@ -37,7 +39,7 @@ const SellerManageAds = ({ data }) => {
           <h2 className="text-[20px] font-medium text-Dark my-2">
             Manage Vehicle Ads
           </h2>
-          <Link to={"/seller-dashboard/my-ads"}>
+          <Link to={"/seller-dashboard/my-ads/my-vehicle"}>
             <button className="bg-[#015289] w-fit text-sm text-white px-4 py-3 cursor-pointer rounded-lg">
               View all Ads
             </button>
@@ -79,10 +81,10 @@ const SellerManageAds = ({ data }) => {
                       <Eye size={20} />
                       <p>{item?.view}</p>
                     </div>
-                    <div className="flex items-center gap-1.5">
+                    {/* <div className="flex items-center gap-1.5">
                       <Mail size={20} />
                       <p>{reusableCards?.mail}</p>
-                    </div>
+                    </div> */}
                   </div>
                 </div>
                 <p className="py-4 text-[#5A5C5F] font-light text-center sm:text-left">

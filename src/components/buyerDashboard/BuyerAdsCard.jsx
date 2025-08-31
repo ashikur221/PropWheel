@@ -10,11 +10,13 @@ import useAxiosSecure from "@/hooks/useAxiosSecure";
 import Pagination from "../common/Pagination";
 
 const SingleCard = ({ data, removeAddsFunction }) => {
+  const placeholderImage = "https://placehold.co/600x400";
+
   return (
     <div className="bg-[#F4F2F2] rounded-lg mb-6 relative overflow-hidden">
       <img
-        className="w-full hover:scale-105 transform transition-all duration-300 ease-in-out "
-        src={data?.imageUrls[0]}
+        className="w-full hover:scale-105 h-[250px] transform transition-all duration-300 ease-in-out "
+        src={data?.imageUrls?.[0] || placeholderImage}
         alt="image"
       />
 
@@ -58,7 +60,7 @@ const SingleCard = ({ data, removeAddsFunction }) => {
 
 const BuyerAdsCard = ({ SavedAds, removeAddsFunction }) => {
   const { reusableCards } = useAuth();
-  console.log("BuyerAds Card", SavedAds);
+  // console.log("BuyerAds Card", SavedAds);
   return (
     <motion.div
       variants={SlideUp(0.2)}
@@ -73,14 +75,14 @@ const BuyerAdsCard = ({ SavedAds, removeAddsFunction }) => {
         {SavedAds?.data?.map((item, index) => (
           <SingleCard
             key={index}
-            data={item?.vehicle}
+            data={item?.item}
             removeAddsFunction={removeAddsFunction}
           />
         ))}
       </div>
       <Pagination
         pagination={SavedAds?.pagination}
-        // onPageChange={onPageChange}
+      // onPageChange={onPageChange}
       />
     </motion.div>
   );
