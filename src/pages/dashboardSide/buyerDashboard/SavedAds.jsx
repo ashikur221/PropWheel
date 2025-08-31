@@ -7,10 +7,11 @@ import { useSaveAds } from "@/hooks/useBuyerHooks";
 import useAxiosSecure from "@/hooks/useAxiosSecure";
 import toast from "react-hot-toast";
 import Swal from "sweetalert2";
+import SkeletonCard from "@/components/contactComponents/SkeletonCard";
 
 const SavedAds = () => {
   const [isAds, setIsAds] = useState(false);
-  const { data: savedAds, refetch } = useSaveAds();
+  const { data: savedAds, isLoading, refetch } = useSaveAds();
   const axiosSecure = useAxiosSecure();
   // console.log('saved ads', savedAds);
   const removeAddsFunction = async (id) => {
@@ -73,10 +74,19 @@ const SavedAds = () => {
           </div>
         </div>
       ) : (
-        <BuyerAdsCard
-          SavedAds={savedAds}
-          removeAddsFunction={removeAddsFunction}
-        />
+        isLoading ? (
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 mt-4">
+            <SkeletonCard />
+            <SkeletonCard />
+            <SkeletonCard />
+          </div>
+        ) : (
+          < BuyerAdsCard
+            SavedAds={savedAds}
+            removeAddsFunction={removeAddsFunction}
+          />
+        )
+
       )}
     </div>
   );

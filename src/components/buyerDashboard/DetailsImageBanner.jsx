@@ -49,7 +49,7 @@ const DetailsImageBanner = ({ data, isLoading }) => {
     };
 
     return (
-        <div className="flex flex-col md:flex-row gap-4">
+        <div className="flex flex-col md:flex-row gap-4 ">
             {/* Main Image Section */}
 
             <div className="w-full md:w-3/4 p-2">
@@ -168,7 +168,6 @@ const DetailsImageBanner = ({ data, isLoading }) => {
                     </div>
                 </div>
             )}
-
 
         </div>
     );

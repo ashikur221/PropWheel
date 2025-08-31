@@ -45,11 +45,11 @@ const BuyerLayout = () => {
       icon: (active) => <CustomListingIcon active={active} />,
       submenu: [
         {
-          text: "My Vehicles",
+          text: "All Vehicles",
           path: "/buyer-dashboard/browse-listing/my-vehicle",
         },
         {
-          text: "My Properties",
+          text: "All Properties",
           path: "/buyer-dashboard/browse-listing/my-property",
         },
       ],

@@ -35,7 +35,8 @@ const SavedPropertyAdsCard = ({ data, removeAddsFunction }) => {
           {data?.bedrooms} Beds | {data?.bathrooms} Baths | {data?.land_area}{" "}
           {data?.land_unit}
         </p>
-        <div className="flex flex-col xl:flex-row items-center justify-between gap-5 my-4">
+        <div className="flex items-center justify-between gap-5 my-4">
+          
           <div className="flex gap-5">
             <Link to={`/ads-property-details/${data?._id}`}>
               <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg border border-Primary [#191919] font-medium cursor-pointer">
@@ -43,6 +44,7 @@ const SavedPropertyAdsCard = ({ data, removeAddsFunction }) => {
               </button>
             </Link>
           </div>
+
           <div
             onClick={() => removeAddsFunction(data?._id)}
             className="flex items-center gap-1 cursor-pointer"
@@ -50,6 +52,8 @@ const SavedPropertyAdsCard = ({ data, removeAddsFunction }) => {
             <CustomBookMarkIcon />
             Remove
           </div>
+
+
         </div>
       </div>
     </div>
