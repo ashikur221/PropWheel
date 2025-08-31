@@ -90,7 +90,7 @@ const ImageUpload = ({
                 ref={fileInputRef}
                 onChange={handleFileChange}
                 multiple
-                key={previewImages.length}
+                key={`file-input-${existingImages.length}-${previewImages.length}`}
             />
         </div>
     </div>

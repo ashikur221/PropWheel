@@ -70,11 +70,7 @@ const PopularCategoryCard = ({ data }) => {
         )}
       </div>
       <div className="flex justify-center mt-8">
-        <Link to={`/buy-details/${_id}`}>
-          <button className="py-[10px] px-[16px] cursor-pointer bg-gray-300 rounded-lg text-Dark hover:scale-95 transform transition-all duration-300 ease-in-out">
-            View Listing
-          </button>
-        </Link>
+       
       </div>
     </motion.div>
   );

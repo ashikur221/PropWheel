@@ -24,6 +24,14 @@ const PropertyAddDetails = () => {
   const axiosSecure = useAxiosSecure();
   const axiosPublic = useAxiosPublic();
 
+  const { data: manageView } = useQuery({
+    queryKey: ["manageView", id],
+    queryFn: async () => {
+      const res = await axiosSecure.put(`/property/listing/view/${id}`);
+      return res?.data?.data;
+    },
+  });
+
   const { data: propertyData, isLoading } = useQuery({
     queryKey: ['propertyData', id],
     queryFn: async () => {

@@ -27,7 +27,7 @@ const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters, refetchA
   const axiosSecure = useAxiosSecure();
   const navigate = useNavigate();
 
-  // console.log(data);
+  console.log(data);
 
   const [openSections, setOpenSections] = useState({
     Category: false,
@@ -182,7 +182,7 @@ const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters, refetchA
       navigate('/signin')
     }
 
-    const payload = { vehicleId: id };
+    const payload = { itemId: id };
     const toastId = toast.loading(state ? "Removing..." : "Saving...");
     try {
       console.log('State', state)

@@ -14,24 +14,14 @@ import FormSection from "@/components/forms/FormSection";
 import ImageUpload from "@/components/forms/ImageUpload";
 import { useQuery } from "@tanstack/react-query";
 import Swal from "sweetalert2";
-// Constants for your select options
-const WEIGHT_OPTIONS = [
-    { value: 'light', label: 'Light' },
-    { value: 'medium', label: 'Medium' },
-    { value: 'heavy', label: 'Heavy' }
-];
-
-const HEIGHT_OPTIONS = [
-    { value: 'short', label: 'Short' },
-    { value: 'average', label: 'Average' },
-    { value: 'tall', label: 'Tall' }
-];
+import { useSubCategorydata } from "@/hooks/vehiclesHooks/SellerDashboardVehiclesHooks";
 
 const UpdateAds = () => {
     const { id } = useParams();
     const navigate = useNavigate();
     const fileInputRef = useRef(null);
     const { data: allCategory } = useCategorydata();
+    const { data: allSubCategory } = useSubCategorydata();
     const { data: allMake } = useMakeData();
     const { data: allBrand } = useBrandData();
 
@@ -41,77 +31,19 @@ const UpdateAds = () => {
     const [previewImages, setPreviewImages] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [videoFile, setVideoFile] = useState(null);
+    const [imageFiles, setImageFiles] = useState([]);
+    const [removeExistingVideo, setRemoveExistingVideo] = useState(false);
+    const [imagesToDelete, setImagesToDelete] = useState([]);
 
     const {
         register,
         handleSubmit,
         setValue,
-        getValues,
-        reset,
-        formState: { errors }
+        reset
     } = useForm();
 
     const axiosSecure = useAxiosSecure();
-
-    // Fetch existing ad data
-    useEffect(() => {
-        const fetchAdData = async () => {
-            try {
-                setIsLoading(true);
-                const res = await axiosSecure.get(`/vehicle/${id}`);
-                console.log(res?.data);
-                // if (data?.success) {
-                //     const adData = data.data;
-
-                //     // Set existing images
-                //     setExistingImages(adData.images || []);
-
-                //     // Prepare form data
-                //     const formData = {
-                //         title: adData.title,
-                //         categoryId: adData.categoryId,
-                //         variant: adData.variant,
-                //         kilometers: adData.kilometers,
-                //         transmission: adData.transmission,
-                //         bodyType: adData.bodyType,
-                //         fuelType: adData.fuelType,
-                //         engineSize: adData.engineSize,
-                //         color: adData.color,
-                //         driveType: adData.driveType,
-                //         vin: adData.vin,
-                //         registrationNumber: adData.registrationNumber,
-                //         regoExpiry: adData.regoExpiry,
-                //         stockType: adData.stockType,
-                //         year: adData.year,
-                //         make: adData.make,
-                //         brand: adData.brand,
-                //         model: adData.model,
-                //         weight: adData.weight,
-                //         height: adData.height,
-                //         price: adData.price,
-                //         locationSuburb: adData.locationSuburb,
-                //         locationState: adData.locationState,
-                //         locationPostcode: adData.locationPostcode,
-                //         description: adData.description,
-                //         dealerName: adData.dealerName,
-                //         dealerPhone: adData.dealerPhone,
-                //         dealerEmail: adData.dealerEmail,
-                //     };
-
-                //     reset(formData);
-                // }
-            } catch (error) {
-                console.error("Failed to fetch ad data:", error);
-                toast.error(error.response?.data?.message || "Failed to load ad data");
-                navigate("/dashboard/my-ads");
-            } finally {
-                setIsLoading(false);
-            }
-        };
-
-
-    }, [id, axiosSecure, reset, navigate]);
-
 
     const { data: singleData, refetch: singleAdRefetch } = useQuery({
         queryKey: ["singleData", id],
@@ -119,110 +51,293 @@ const UpdateAds = () => {
             try {
                 setIsLoading(true);
                 const res = await axiosSecure.get(`/vehicle/${id}`);
-                console.log(res?.data);
-                if (res) {
-                    const adData = res?.data?.data;
-
-                    // Set existing images
-                    setExistingImages(adData.images || []);
-
-                    // Prepare form data
-                    const formData = {
-                        title: adData.title,
-                        categoryId: adData.categoryId,
-                        variant: adData.variant,
-                        kilometers: adData.kilometers,
-                        transmission: adData.transmission,
-                        bodyType: adData.bodyType,
-                        fuelType: adData.fuelType,
-                        engineSize: adData.engineSize,
-                        color: adData.color,
-                        driveType: adData.driveType,
-                        vin: adData.vin,
-                        registrationNumber: adData.registrationNumber,
-                        regoExpiry: adData.regoExpiry,
-                        stockType: adData.stockType,
-                        year: adData.year,
-                        make: adData.make,
-                        brand: adData.brand,
-                        model: adData.model,
-                        weight: adData.weight,
-                        height: adData.height,
-                        price: adData.price,
-                        locationSuburb: adData.locationSuburb,
-                        locationState: adData.locationState,
-                        locationPostcode: adData.locationPostcode,
-                        description: adData.description,
-                        dealerName: adData.dealerName,
-                        dealerPhone: adData.dealerPhone,
-                        dealerEmail: adData.dealerEmail,
-                    };
-
-                    reset(formData);
+                console.log("Fetched ad data:", res?.data);
+                if (res?.data?.success) {
+                    return res?.data?.data;
                 }
-                return res?.data?.data;
+                return null;
             } catch (error) {
                 console.error("Failed to fetch ad data:", error);
                 toast.error(error.response?.data?.message || "Failed to load ad data");
-                // navigate("/dashboard/my-ads");
+                return null;
             } finally {
                 setIsLoading(false);
             }
         }
-    })
+    });
 
+
+
+    // Effect to handle form data after loading
+    useEffect(() => {
+        if (singleData && !isLoading) {
+            console.log("Single data loaded:", singleData);
+
+            // Reset image states when loading new data
+            setImageFiles([]);
+            setPreviewImages([]);
+            setImagesToDelete([]);
+
+            // Set existing images - handle both array of strings and array of objects
+            if (singleData.imageUrls && Array.isArray(singleData.imageUrls)) {
+                const formattedImages = singleData.imageUrls.map(img => {
+                    if (typeof img === 'string') {
+                        return { url: img, public_id: img };
+                    }
+                    return img;
+                });
+                setExistingImages(formattedImages);
+            }
+
+            // Set existing video if available
+            if (singleData.video) {
+                setVideoFile(singleData.video);
+                setValue("video", singleData.video);
+            }
+
+            // Prepare form data with proper data type handling
+            const formData = {
+                title: singleData.title || '',
+                categoryId: singleData.categoryId || '',
+                subCategory: singleData.subCategory || '',
+                variant: singleData.variant || '',
+                kilometers: singleData.kilometers || '',
+                transmission: singleData.transmission || '',
+                bodyType: singleData.bodyType || '',
+                fuelType: singleData.fuelType || '',
+                engineSize: singleData.engineSize || '',
+                color: singleData.color || '',
+                driveType: singleData.driveType || '',
+                vin: singleData.vin || '',
+                registrationNumber: singleData.registrationNumber || '',
+                regoExpiry: singleData.regoExpiry ? new Date(singleData.regoExpiry).toISOString().split('T')[0] : '',
+                stockType: singleData.stockType || '',
+                year: singleData.year || '',
+                make: singleData.make || '',
+                brand: singleData.brand || '',
+                model: singleData.model || '',
+                weight: singleData.weight || '',
+                height: singleData.height || '',
+                price: singleData.price || '',
+                locationSuburb: singleData.locationSuburb || '',
+                locationState: singleData.locationState || '',
+                locationPostcode: singleData.locationPostcode || '',
+                description: singleData.description || '',
+                dealerName: singleData.dealerName || '',
+                dealerPhone: singleData.dealerPhone || '',
+                dealerEmail: singleData.dealerEmail || '',
+            };
+
+                         console.log("Setting form data:", formData);
+             reset(formData);
+             
+             // Set select values explicitly to ensure they display correctly
+             if (singleData.categoryId) setValue("categoryId", singleData.categoryId);
+             if (singleData.subCategory) setValue("subCategory", singleData.subCategory);
+             if (singleData.transmission) setValue("transmission", singleData.transmission);
+             if (singleData.stockType) setValue("stockType", singleData.stockType);
+             if (singleData.make) setValue("make", singleData.make);
+             if (singleData.brand) setValue("brand", singleData.brand);
+             if (singleData.weight) setValue("weight", singleData.weight);
+             if (singleData.height) setValue("height", singleData.height);
+        }
+    }, [singleData, isLoading, reset, setValue]);
+
+    // Validation function according to schema
+    const validateFormData = (data) => {
+        const errors = [];
+
+        // Required fields validation
+        if (!data.title?.trim()) {
+            errors.push("Title is required");
+        }
+
+        if (!data.categoryId) {
+            errors.push("Category is required");
+        }
+
+        if (!data.make?.trim()) {
+            errors.push("Make is required");
+        }
+
+        if (!data.brand?.trim()) {
+            errors.push("Brand is required");
+        }
+
+        if (!data.model?.trim()) {
+            errors.push("Model is required");
+        }
+
+        if (!data.year) {
+            errors.push("Year is required");
+        } else {
+            const year = parseInt(data.year);
+            if (isNaN(year) || year < 1900 || year > new Date().getFullYear() + 1) {
+                errors.push(`Year must be between 1900 and ${new Date().getFullYear() + 1}`);
+            }
+        }
+
+        if (!data.price) {
+            errors.push("Price is required");
+        } else {
+            const price = parseFloat(data.price);
+            if (isNaN(price) || price < 0) {
+                errors.push("Price must be a positive number");
+            }
+        }
+
+        if (!data.description?.trim()) {
+            errors.push("Description is required");
+        }
+
+        if (!data.locationState?.trim()) {
+            errors.push("Location State is required");
+        }
+
+        if (!data.locationSuburb?.trim()) {
+            errors.push("Location Suburb is required");
+        }
+
+        if (!data.locationPostcode?.trim()) {
+            errors.push("Location Postcode is required");
+        }
+
+        if (!data.dealerName?.trim()) {
+            errors.push("Dealer Name is required");
+        }
+
+        if (!data.dealerEmail?.trim()) {
+            errors.push("Dealer Email is required");
+        } else {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(data.dealerEmail)) {
+                errors.push("Please enter a valid email address");
+            }
+        }
+
+        if (!data.dealerPhone?.trim()) {
+            errors.push("Dealer Phone is required");
+        }
+
+        if (!data.weight) {
+            errors.push("Weight is required");
+        } else if (!['light', 'medium', 'heavy'].includes(data.weight.toLowerCase())) {
+            errors.push("Weight must be Light, Medium, or Heavy");
+        }
+
+        if (!data.height) {
+            errors.push("Height is required");
+        } else if (!['short', 'average', 'tall'].includes(data.height.toLowerCase())) {
+            errors.push("Height must be Short, Average, or Tall");
+        }
+
+        // Image validation - for update, we need at least one image (existing + new)
+        const totalImages = (existingImages.length + imageFiles.length);
+        console.log("Image validation - existingImages:", existingImages.length, "imageFiles:", imageFiles.length, "total:", totalImages);
+        
+        if (totalImages === 0) {
+            errors.push("At least one image is required");
+        }
+
+        if (totalImages > 20) {
+            errors.push("Maximum of 20 images allowed");
+        }
+
+        return errors;
+    };
+
+    const handleVideoChange = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            // Check file size (50MB limit)
+            if (file.size > 50 * 1024 * 1024) {
+                toast.error("Video file size must be less than 50MB");
+                e.target.value = '';
+                return;
+            }
+            setVideoFile(file);
+            setValue("video", file);
+        }
+    };
 
     const handleFileChange = (e) => {
         const files = Array.from(e.target.files);
         if (files.length > 0) {
-            // Validate file size and type
-            const validFiles = files.filter(file => {
-                if (file.size > 10 * 1024 * 1024) {
-                    toast.error(`${file.name} is too large (max 10MB)`);
-                    return false;
-                }
-                if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-                    toast.error(`${file.name} is not a supported image type`);
-                    return false;
-                }
-                return true;
+            console.log("Files selected:", files.length);
+            
+            // Check file sizes (10MB limit per image)
+            const oversizedFiles = files.filter(file => file.size > 10 * 1024 * 1024);
+            if (oversizedFiles.length > 0) {
+                toast.error("Image files must be less than 10MB each");
+                e.target.value = '';
+                return;
+            }
+
+            // Check maximum number of images (20 as per schema)
+            const totalImages = existingImages.length + imageFiles.length + files.length;
+            if (totalImages > 20) {
+                toast.error("Maximum of 20 images allowed");
+                e.target.value = '';
+                return;
+            }
+
+            const imagePreviews = files.map(file => URL.createObjectURL(file));
+            console.log("Created previews:", imagePreviews.length);
+            
+            setPreviewImages(prev => {
+                const newPreviews = [...prev, ...imagePreviews];
+                console.log("Updated preview images:", newPreviews.length);
+                return newPreviews;
             });
-
-            if (validFiles.length === 0) return;
-
-            const imagePreviews = validFiles.map(file => URL.createObjectURL(file));
-            setPreviewImages(prev => [...prev, ...imagePreviews]);
-
-            // Get current files and append new ones
-            const currentFiles = getValues("newImages") || [];
-            setValue("newImages", [...currentFiles, ...validFiles]);
+            
+            setImageFiles(prev => {
+                const newFiles = [...prev, ...files];
+                console.log("Updated image files:", newFiles.length);
+                return newFiles;
+            });
+            
+            // Clear the file input to prevent duplicate selections
+            e.target.value = '';
         }
     };
 
     const handleRemoveExistingImage = (index) => {
         // Mark existing image for deletion
         const imageToDelete = existingImages[index];
-        const currentDeletions = getValues("imagesToDelete") || [];
-        setValue("imagesToDelete", [...currentDeletions, imageToDelete.public_id]);
-
+        
+        console.log("Removing existing image:", imageToDelete);
+        
+        // Add to imagesToDelete state
+        setImagesToDelete(prev => [...prev, imageToDelete.public_id]);
+        
         // Remove from existing images display
         setExistingImages(prev => prev.filter((_, i) => i !== index));
     };
 
     const handleRemoveNewImage = (index) => {
+        console.log("Removing new image at index:", index);
+        
         // Remove from previews
         URL.revokeObjectURL(previewImages[index]);
-        setPreviewImages(prev => prev.filter((_, i) => i !== index));
+        setPreviewImages(prev => {
+            const newPreviews = prev.filter((_, i) => i !== index);
+            console.log("Updated preview images after removal:", newPreviews.length);
+            return newPreviews;
+        });
 
-        // Remove from form files
-        const currentFiles = getValues("newImages") || [];
-        const updatedFiles = currentFiles.filter((_, i) => i !== index);
-        setValue("newImages", updatedFiles);
+        // Remove from image files
+        setImageFiles(prev => {
+            const updatedFiles = prev.filter((_, i) => i !== index);
+            console.log("Updated image files after removal:", updatedFiles.length);
+            return updatedFiles;
+        });
     };
 
     const handleImageClick = () => {
         fileInputRef.current.click();
     };
+
+
 
     const onSubmit = async (data) => {
         if (isSubmitting) return;
@@ -230,44 +345,129 @@ const UpdateAds = () => {
         try {
             setIsSubmitting(true);
 
+            console.log("Form data:", data);
+            console.log("Image files state:", imageFiles);
+            console.log("Image files length:", imageFiles.length);
+            console.log("Existing images:", existingImages);
+            console.log("Preview images:", previewImages);
+            console.log("Images to delete:", imagesToDelete);
+            console.log("Video file:", videoFile);
+
+            // Validate form data
+            const validationErrors = validateFormData(data);
+            if (validationErrors.length > 0) {
+                toast.error(validationErrors[0]);
+                return;
+            }
+
             const formData = new FormData();
 
-            // Append all non-image data
+            // Add all non-file fields with proper data types
             Object.keys(data).forEach(key => {
-                if (key !== 'newImages' && key !== 'imagesToDelete') {
-                    formData.append(key, data[key]);
+                if (key !== 'images' && key !== 'video' && key !== 'imagesToDelete' && data[key] !== undefined && data[key] !== '') {
+                    let value = data[key];
+
+                    // Convert data types according to schema
+                    if (key === 'year') {
+                        value = parseInt(value);
+                    } else if (key === 'price') {
+                        value = parseFloat(value);
+                    } else if (key === 'kilometers') {
+                        value = value ? parseInt(value) : null;
+                    } else if (['weight', 'height', 'make', 'brand', 'model', 'subCategory'].includes(key)) {
+                        value = value.toLowerCase();
+                    }
+
+                    formData.append(key, value);
                 }
             });
 
             // Append images to delete
-            if (data.imagesToDelete?.length > 0) {
-                formData.append('imagesToDelete', JSON.stringify(data.imagesToDelete));
+            if (imagesToDelete.length > 0) {
+                console.log("Images to delete:", imagesToDelete);
+                formData.append('imagesToDelete', JSON.stringify(imagesToDelete));
+            } else {
+                console.log("No images to delete");
             }
 
-            // Append new images
-            if (data.newImages?.length > 0) {
-                data.newImages.forEach(file => formData.append('images', file));
+            // Add new image files
+            if (imageFiles.length > 0) {
+                console.log("Adding", imageFiles.length, "new image files");
+                imageFiles.forEach((file, index) => {
+                    console.log(`Adding image file ${index + 1}:`, file.name, file.size, file.type);
+                    formData.append('images', file);
+                });
+            } else {
+                console.log("No new image files to add");
             }
+
+            // Add video file
+            if (videoFile) {
+                console.log("Adding video file:", videoFile.name, videoFile.size, videoFile.type);
+                formData.append("video", videoFile);
+            }
+
+            // Handle video removal
+            if (removeExistingVideo) {
+                formData.append("removeVideo", "true");
+            }
+
+            // Log FormData contents for debugging
+            console.log("=== FormData Contents ===");
+            for (let [key, value] of formData.entries()) {
+                if (value instanceof File) {
+                    console.log(`${key}: File(${value.name}, ${value.size} bytes, ${value.type})`);
+                } else {
+                    console.log(`${key}:`, value);
+                }
+            }
+            console.log("=== End FormData Contents ===");
 
             const res = await axiosSecure.put(`/vehicle/${id}`, formData, {
-                headers: { 'Content-Type': 'multipart/form-data' }
+                headers: { 'Content-Type': 'multipart/form-data' },
+                timeout: 60000
             });
 
             if (res.data.success) {
                 toast.success("Ad updated successfully");
-                navigate("/seller-dashboard/my-ads");
+                
+                // Reset file input
+                if (fileInputRef.current) {
+                    fileInputRef.current.value = '';
+                }
+                
+                // Reset image states
+                setImageFiles([]);
+                setPreviewImages([]);
+                setImagesToDelete([]);
+                
+                navigate("/seller-dashboard/my-ads/my-vehicle");
             }
         } catch (error) {
-            console.error("Update failed:", error);
-            toast.error(error.response?.data?.message || "Failed to update ad");
+            console.error("=== ERROR DETAILS ===");
+            console.error("Error object:", error);
+            console.error("Error message:", error.message);
+            console.error("Error response:", error.response);
+            console.error("Error status:", error.response?.status);
+            console.error("Error data:", error.response?.data);
+            console.error("Error headers:", error.response?.headers);
+            console.error("=== END ERROR DETAILS ===");
+
+            if (error.response?.status === 413) {
+                toast.error("File(s) too large. Please reduce file size.");
+            } else if (error.response?.status === 400) {
+                toast.error(error.response?.data?.message || "Invalid data provided");
+            } else if (error.response?.status === 500) {
+                toast.error("Server error. Please try again later or contact support.");
+            } else if (error.code === 'ECONNABORTED') {
+                toast.error("Request timeout. Please try again.");
+            } else {
+                toast.error(error?.response?.data?.message || "Failed to update ad");
+            }
         } finally {
             setIsSubmitting(false);
         }
     };
-
-
-    console.log('Adds Data', singleData)
-
 
     const handlePublish = () => {
         Swal.fire({
@@ -281,7 +481,7 @@ const UpdateAds = () => {
         }).then(async (result) => {
             if (result.isConfirmed) {
                 try {
-                    const res = await axiosSecure.put(`/seller/ad-status/${id}`);
+                    const res = await axiosSecure.put(`/seller/vehicles/ad-status/${id}`);
                     if (res) {
                         singleAdRefetch();
                         Swal.fire({
@@ -293,10 +493,25 @@ const UpdateAds = () => {
                 } catch (error) {
                     toast.error(error?.response?.data?.message);
                 }
-
-
             }
         });
+    };
+
+    if (isLoading) {
+        return (
+            <div className="container mx-auto px-4 py-6">
+                <div className="bg-white rounded-lg shadow-sm p-6">
+                    <div className="animate-pulse">
+                        <div className="h-8 bg-gray-200 rounded w-1/4 mb-4"></div>
+                        <div className="space-y-4">
+                            <div className="h-4 bg-gray-200 rounded w-3/4"></div>
+                            <div className="h-4 bg-gray-200 rounded w-1/2"></div>
+                            <div className="h-4 bg-gray-200 rounded w-5/6"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
     }
 
     return (
@@ -304,20 +519,16 @@ const UpdateAds = () => {
             <Helmet>
                 <title>FusionTech | Update Ad</title>
             </Helmet>
+            <h1 className="text-2xl font-bold text-gray-800 my-4">Update Your Vehicle Ads</h1>
 
             <div className="bg-white rounded-lg shadow-sm p-6">
                 <div className="flex justify-between items-center mb-6">
-                    <div className="flex gap-4 items-center">
-                        <h1 className="text-2xl font-bold text-gray-800">Update Your Ad</h1>
-                        <button onClick={handlePublish} className={`${singleData?.isActive ? "bg-red-500 " : "bg-Primary"} text-white py-2 px-4 rounded`}>{singleData?.isActive ? "Unpublish Now" : "Publish Now"}</button>
+                    <div className="flex gap-4 items-center justify-between w-full">
+                        <h1 className="text-2xl font-bold text-gray-800">Update {singleData?.title}</h1>
+                        <button onClick={handlePublish} className={`${singleData?.isActive ? "bg-red-500 " : "bg-Primary"} text-white cursor-pointer py-2 px-4 rounded`}>{singleData?.isActive ? "Unpublish Now" : "Publish Now"}</button>
                     </div>
-                    <button
-                        onClick={() => navigate(-1)}
-                        className="text-gray-500 hover:text-gray-700"
-                    >
-                        ← Back
-                    </button>
                 </div>
+
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
                     {/* Basic Information */}
                     <FormSection title="Basic Information">
@@ -325,23 +536,31 @@ const UpdateAds = () => {
                             label="Listing Title"
                             name="title"
                             register={register}
-                            required
                             placeholder="Enter listing title"
-                            error={errors.title}
                         />
-                        <SelectInput
-                            label="Category"
-                            name="categoryId"
-                            register={register}
-                            required
-                            options={allCategory?.categories?.map(cat => ({
-                                value: cat._id,
-                                label: cat.name
-                            }))}
-                            placeholder="Select category"
-                            error={errors.categoryId}
-                            defaultValue={getValues("categoryId")}
-                        />
+                    </FormSection>
+
+                    <FormSection title="Category Related Information">
+                                                 <SelectInput
+                             label="Category"
+                             name="categoryId"
+                             register={register}
+                             options={allCategory?.categories?.map(cat => ({
+                                 value: cat._id,
+                                 label: cat.name
+                             }))}
+                             placeholder="Select category"
+                         />
+                         <SelectInput
+                             label="Sub Category"
+                             name="subCategory"
+                             register={register}
+                             options={allSubCategory?.map(cat => ({
+                                 value: cat.name.toLowerCase(),
+                                 label: cat.name
+                             }))}
+                             placeholder="Sub Category"
+                         />
                     </FormSection>
 
                     <FormSection>
@@ -349,36 +568,35 @@ const UpdateAds = () => {
                             label="Variant"
                             name="variant"
                             register={register}
-                            required
                             placeholder="Enter variant"
-                            error={errors.variant}
                         />
                         <TextInput
                             label="Kilometers"
                             name="kilometers"
+                            type="number"
+                            min="0"
                             register={register}
-                            required
                             placeholder="Enter kilometers"
-                            error={errors.kilometers}
                         />
                     </FormSection>
 
                     <FormSection>
-                        <TextInput
-                            label="Transmission"
-                            name="transmission"
-                            register={register}
-                            required
-                            placeholder="Enter transmission type"
-                            error={errors.transmission}
-                        />
+                                                 <SelectInput
+                             label="Transmission"
+                             name="transmission"
+                             register={register}
+                             options={[
+                                 { value: "", label: "Select Transmission" },
+                                 { value: "Automatic", label: "Automatic" },
+                                 { value: "Manual", label: "Manual" }
+                             ]}
+                             placeholder="Select transmission type"
+                         />
                         <TextInput
                             label="Body Type"
                             name="bodyType"
                             register={register}
-                            required
                             placeholder="Enter body type"
-                            error={errors.bodyType}
                         />
                     </FormSection>
 
@@ -387,17 +605,13 @@ const UpdateAds = () => {
                             label="Fuel Type"
                             name="fuelType"
                             register={register}
-                            required
                             placeholder="Enter fuel type"
-                            error={errors.fuelType}
                         />
                         <TextInput
                             label="Engine Size"
                             name="engineSize"
                             register={register}
-                            required
                             placeholder="Enter engine size"
-                            error={errors.engineSize}
                         />
                     </FormSection>
 
@@ -406,17 +620,13 @@ const UpdateAds = () => {
                             label="Color"
                             name="color"
                             register={register}
-                            required
                             placeholder="Enter color"
-                            error={errors.color}
                         />
                         <TextInput
                             label="Drive Type"
                             name="driveType"
                             register={register}
-                            required
                             placeholder="Enter drive type"
-                            error={errors.driveType}
                         />
                     </FormSection>
 
@@ -425,17 +635,13 @@ const UpdateAds = () => {
                             label="VIN"
                             name="vin"
                             register={register}
-                            required
                             placeholder="Enter VIN"
-                            error={errors.vin}
                         />
                         <TextInput
                             label="Registration Number"
                             name="registrationNumber"
                             register={register}
-                            required
                             placeholder="Enter registration number"
-                            error={errors.registrationNumber}
                         />
                     </FormSection>
 
@@ -443,19 +649,22 @@ const UpdateAds = () => {
                         <TextInput
                             label="Registration Expiry"
                             name="regoExpiry"
+                            type="date"
                             register={register}
-                            required
                             placeholder="Enter registration expiry"
-                            error={errors.regoExpiry}
                         />
-                        <TextInput
-                            label="Stock Type"
-                            name="stockType"
-                            register={register}
-                            required
-                            placeholder="Enter stock type"
-                            error={errors.stockType}
-                        />
+                                                 <SelectInput
+                             label="Stock Type"
+                             name="stockType"
+                             register={register}
+                             options={[
+                                 { value: "", label: "Select Stock Type" },
+                                 { value: "New", label: "New" },
+                                 { value: "Used", label: "Used" },
+                                 { value: "Demo", label: "Demo" }
+                             ]}
+                             placeholder="Select stock type"
+                         />
                     </FormSection>
 
                     {/* Vehicle Details */}
@@ -463,75 +672,64 @@ const UpdateAds = () => {
                         <TextInput
                             label="Year"
                             name="year"
+                            type="number"
+                            min="1900"
+                            max={new Date().getFullYear() + 1}
                             register={register}
-                            required
                             placeholder="Enter year"
-                            error={errors.year}
                         />
-                        <SelectInput
-                            label="Make"
-                            name="make"
-                            register={register}
-                            required
-                            options={allMake?.map(make => ({
-                                value: make.name.toLowerCase(),
-                                label: make.name
-                            }))}
-                            placeholder="Select make"
-                            error={errors.make}
-                            defaultValue={getValues("make")}
-                            caseInsensitive={true}
-                        />
+                                                 <SelectInput
+                             label="Make"
+                             name="make"
+                             register={register}
+                             options={allMake?.map(make => ({
+                                 value: make.name.toLowerCase(),
+                                 label: make.name
+                             }))}
+                             placeholder="Select make"
+                         />
                     </FormSection>
 
                     <FormSection>
-                        <SelectInput
-                            label="Brand"
-                            name="brand"
-                            register={register}
-                            required
-                            options={allBrand?.map(brand => ({
-                                value: brand.title.toLowerCase(),
-                                label: brand.title
-                            }))}
-                            placeholder="Select brand"
-                            error={errors.brand}
-                            defaultValue={getValues("brand")}
-                            caseInsensitive={true}
-                        />
+                                                 <SelectInput
+                             label="Brand"
+                             name="brand"
+                             register={register}
+                             options={allBrand?.map(brand => ({
+                                 value: brand.title.toLowerCase(),
+                                 label: brand.title
+                             }))}
+                             placeholder="Select brand"
+                         />
                         <TextInput
                             label="Model"
                             name="model"
                             register={register}
-                            required
                             placeholder="Enter model"
-                            error={errors.model}
                         />
                     </FormSection>
 
                     <FormSection>
-                        <SelectInput
-                            label="Weight"
-                            name="weight"
-                            register={register}
-                            required
-                            options={WEIGHT_OPTIONS}
-                            placeholder="Select weight"
-                            error={errors.weight}
-                            defaultValue={getValues("weight")}
-                            caseInsensitive={true}
-                        />
-                        <SelectInput
-                            label="Height"
-                            name="height"
-                            register={register}
-                            required
-                            options={HEIGHT_OPTIONS}
-                            placeholder="Select height"
-                            error={errors.height}
-                            defaultValue={getValues("height")}
-                            caseInsensitive={true}
-                        />
+                                                 <SelectInput
+                             label="Weight"
+                             name="weight"
+                             register={register}
+                             options={["Light", "Medium", "Heavy"].map(item => ({
+                                 value: item.toLowerCase(),
+                                 label: item
+                             }))}
+                             placeholder="Select weight"
+                         />
+                         <SelectInput
+                             label="Height"
+                             name="height"
+                             register={register}
+                             options={["Short", "Average", "Tall"].map(item => ({
+                                 value: item.toLowerCase(),
+                                 label: item
+                             }))}
+                             placeholder="Select height"
+                         />
                     </FormSection>
 
                     {/* Pricing */}
@@ -539,12 +737,12 @@ const UpdateAds = () => {
                         <TextInput
                             label="Price"
                             name="price"
-                            register={register}
-                            required
-                            placeholder="Enter price"
                             type="number"
+                            min="0"
+                            step="0.01"
+                            register={register}
+                            placeholder="Enter price"
                             className="w-full md:w-1/2"
-                            error={errors.price}
                         />
                     </FormSection>
 
@@ -554,25 +752,19 @@ const UpdateAds = () => {
                             label="Suburb"
                             name="locationSuburb"
                             register={register}
-                            required
                             placeholder="Enter suburb"
-                            error={errors.locationSuburb}
                         />
                         <TextInput
                             label="State"
                             name="locationState"
                             register={register}
-                            required
                             placeholder="Enter state"
-                            error={errors.locationState}
                         />
                         <TextInput
                             label="Postcode"
                             name="locationPostcode"
                             register={register}
-                            required
                             placeholder="Enter postcode"
-                            error={errors.locationPostcode}
                         />
                     </FormSection>
 
@@ -582,10 +774,8 @@ const UpdateAds = () => {
                             label="Detailed Description"
                             name="description"
                             register={register}
-                            required
                             placeholder="Provide a detailed description of your vehicle..."
                             rows={6}
-                            error={errors.description}
                         />
                     </FormSection>
 
@@ -595,26 +785,20 @@ const UpdateAds = () => {
                             label="Name"
                             name="dealerName"
                             register={register}
-                            required
                             placeholder="Enter your name"
-                            error={errors.dealerName}
                         />
                         <TextInput
                             label="Phone Number"
                             name="dealerPhone"
                             register={register}
-                            required
                             placeholder="Enter phone number"
-                            error={errors.dealerPhone}
                         />
                         <TextInput
                             label="Email Address"
                             name="dealerEmail"
                             register={register}
-                            required
                             placeholder="Enter email address"
                             type="email"
-                            error={errors.dealerEmail}
                         />
                     </FormSection>
 
@@ -629,6 +813,80 @@ const UpdateAds = () => {
                             handleImageClick={handleImageClick}
                             fileInputRef={fileInputRef}
                         />
+                    </FormSection>
+
+                    <FormSection title="Video Upload">
+                        <div className="w-full">
+                            <label className="block font-medium mb-3">Video</label>
+
+                            {/* Existing Video Display */}
+                            {singleData?.video && !videoFile && !removeExistingVideo && (
+                                <div className="mb-4">
+                                    <p className="text-sm text-gray-600 mb-2">Current Video:</p>
+                                    <div className="relative">
+                                        <video
+                                            controls
+                                            className="w-full max-w-md rounded-lg"
+                                            src={singleData.video}
+                                        >
+                                            Your browser does not support the video tag.
+                                        </video>
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setRemoveExistingVideo(true);
+                                                setValue("video", null);
+                                            }}
+                                            className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm"
+                                            title="Remove video"
+                                        >
+                                            ×
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* New Video Upload */}
+                            <input
+                                type="file"
+                                accept="video/mp4,video/mov,video/avi"
+                                onChange={handleVideoChange}
+                                className="w-full p-2 border border-gray-300 rounded-lg"
+                            />
+                            {videoFile && (
+                                <div className="mt-2">
+                                    <p className="text-sm text-gray-600">
+                                        Selected: {videoFile.name}
+                                    </p>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setVideoFile(null);
+                                            setValue("video", null);
+                                        }}
+                                        className="text-red-500 text-sm mt-1"
+                                    >
+                                        Remove new video
+                                    </button>
+                                </div>
+                            )}
+
+                            {/* Show reset button if existing video was removed */}
+                            {removeExistingVideo && (
+                                <div className="mt-2">
+                                    <p className="text-sm text-gray-600">Existing video will be removed</p>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setRemoveExistingVideo(false);
+                                        }}
+                                        className="text-blue-500 text-sm mt-1"
+                                    >
+                                        Keep existing video
+                                    </button>
+                                </div>
+                            )}
+                        </div>
                     </FormSection>
 
                     <div className="flex justify-end gap-4 pt-6 border-t border-gray-200">
@@ -648,7 +906,6 @@ const UpdateAds = () => {
                         </button>
                     </div>
                 </form>
-
             </div>
         </div>
     );

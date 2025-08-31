@@ -35,7 +35,7 @@ const SellerMyAds = () => {
 
       <div className="w-full ">
         {allAds?.vehicles?.length > 0 ? (
-          <SellerAddCards data={allAds} onPageChange={handlePageChange} />
+          <SellerAddCards data={allAds} onPageChange={handlePageChange} refetchAllVehicles={refetchAllVehicles} />
         ) : (
           <div className="h-[80vh] flex flex-col justify-center items-center text-center">
             <h2 className="text-[24px] font-medium mb-4">

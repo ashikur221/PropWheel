@@ -11,6 +11,7 @@ import TextAreaInput from "@/components/forms/TextAreaInput";
 import FormSection from "@/components/forms/FormSection";
 import ImageUpload from "@/components/forms/ImageUpload";
 import { useSellerProperty } from "@/hooks/propertyHooks/SellerDashboardPropertyHooks";
+import Swal from "sweetalert2";
 
 
 const PropertyEditAds = () => {
@@ -21,7 +22,7 @@ const PropertyEditAds = () => {
     const { register, handleSubmit, setValue, reset, getValues } = useForm();
     const axiosSecure = useAxiosSecure();
     const { id } = useParams();
-    const { data: propertyData } = useSellerProperty(id);
+    const { data: propertyData, refetch: refetchPropertyData } = useSellerProperty(id);
 
     console.log(propertyData);
 
@@ -55,7 +56,7 @@ const PropertyEditAds = () => {
 
         try {
             const formData = new FormData();
-            
+
             // Add all form fields except images
             Object.keys(data).forEach(key => {
                 if (key !== 'images') {
@@ -66,7 +67,7 @@ const PropertyEditAds = () => {
                     }
                 }
             });
-            
+
             // Add new images if any
             if (data.images?.length > 0) {
                 data.images.forEach(file => formData.append('images', file));
@@ -77,7 +78,7 @@ const PropertyEditAds = () => {
             const res = await axiosSecure.put(`/property/listing/update/${id}`, formData, {
                 headers: { 'Content-Type': 'multipart/form-data' }
             });
-            
+
             if (res.data.success) {
                 toast.success('Property updated successfully!');
             }
@@ -112,13 +113,45 @@ const PropertyEditAds = () => {
                 furnished: propertyData.furnished || false,
                 images: []
             });
-            
+
             // Set existing images as preview
             if (propertyData.image_urls && propertyData.image_urls.length > 0) {
                 setPreviewImages(propertyData.image_urls);
             }
         }
     }, [propertyData, reset])
+
+
+    const handlePublish = () => {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, do it!"
+        }).then(async (result) => {
+            if (result.isConfirmed) {
+                try {
+                    const res = await axiosSecure.put(`/seller/properties/ad-status/${id}`);
+                    if (res) {
+                        refetchPropertyData();
+                        Swal.fire({
+                            title: "Success!",
+                            text: res?.data?.message,
+                            icon: "success"
+                        });
+                    }
+                } catch (error) {
+                    toast.error(error?.response?.data?.message);
+                    refetchPropertyData();
+                }
+
+
+            }
+        });
+    }
 
     return (
         <div>
@@ -132,7 +165,9 @@ const PropertyEditAds = () => {
             <div className="bg-[#FFF] p-5 rounded-lg">
                 <div className="w-full my-4">
                     <div className="flex justify-between">
-                        <h2 className="text-xl font-medium mb-4">Edit Basic Information</h2>
+                        <h2 className="text-xl font-medium mb-4">Edit Basic Information of {propertyData?.headline}</h2>
+                        <button onClick={handlePublish} className={`${propertyData?.isActive ? "bg-red-500 " : "bg-Primary"} text-white py-2 px-4 rounded`}>{propertyData?.isActive ? "Unpublish Now" : "Publish Now"}</button>
+
                     </div>
 
                     <form onSubmit={handleSubmit(onSubmit)} className="text-[#191919] p-6 rounded-lg">
