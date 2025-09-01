@@ -69,7 +69,7 @@ const PropertyFeatureListing = () => {
                   <div className="border rounded-xl mb-12">
                     <div className="overflow-hidden relative rounded-t-xl">
                       <img
-                        className="w-full hover:scale-105 h-52 transform transition duration-500 ease-in-out"
+                        className="w-full hover:scale-105 h-52 object-cover transform transition duration-500 ease-in-out"
                         src={item?.image_urls?.[0]}
                         alt={item?.headline}
                       />
