@@ -140,7 +140,7 @@ const Banner = () => {
                 {...register("categoryId")}
                 className="flex-1 min-w-[230px] px-4 py-2 rounded-[8px] border border-gray-300 text-black text-sm md:text-base"
               >
-                <option value="">{category}</option>
+                
                 {allCategory?.categories?.map((cat) => (
                   <option key={cat?._id} value={cat?._id}>
                     {cat?.name}
