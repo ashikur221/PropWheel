@@ -5,12 +5,48 @@ import Title from "../common/Title";
 import { motion } from "framer-motion";
 import { slideInBottom } from "@/animation/animate";
 import { useHomeHero } from "@/hooks/propertyHooks/CMSHooks";
+import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 const PropertyHomeBanner = () => {
-  const [activeTab, setActiveTab] = useState("All");
-  const tabs = ["All", "For Sale", "For Rent"];
+  const [activeTab, setActiveTab] = useState("");
+  const [searchInput, setSearchInput] = useState("");
+  const navigate = useNavigate();
+  const tabs = [
+
+    {
+      label: "All",
+      value: ""
+    },
+    {
+      label: "For Sale",
+      value: "sale"
+    },
+    {
+      label: "For Rent",
+      value: "rent"
+    }
+  ];
 
   const { data, isLoading } = useHomeHero();
+
+  // Handle search functionality
+  const handleSearch = () => {
+    if (searchInput === "") {
+      toast.error('Please enter a keyword');
+      return;
+    }
+    console.log("Search Input:", searchInput);
+    console.log("Active Tab:", activeTab);
+    navigate('/property-layout/property-search-result', { state: { keyword: searchInput, listing_type: activeTab } });
+  };
+
+  // Handle Enter key press
+  const handleKeyPress = (e) => {
+    if (e.key === "Enter") {
+      handleSearch();
+    }
+  };
 
   // console.log(data);
 
@@ -71,13 +107,13 @@ const PropertyHomeBanner = () => {
             {tabs.map((tab, i) => (
               <button
                 key={i}
-                onClick={() => setActiveTab(tab)}
-                className={`px-4 pb-2 font-medium text-black transition-all duration-300 ease-in-out border-b-2 ${activeTab === tab
+                onClick={() => setActiveTab(tab.value)}
+                className={`px-4 pb-2 font-medium text-black transition-all duration-300 ease-in-out border-b-2 ${activeTab === tab.value
                   ? "border-black"
                   : "border-transparent hover:border-gray-300"
                   }`}
               >
-                {tab}
+                {tab.label}
               </button>
             ))}
           </div>
@@ -102,10 +138,16 @@ const PropertyHomeBanner = () => {
             </span>
             <input
               type="text"
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              onKeyPress={handleKeyPress}
               placeholder="Enter an address, suburb, postcode or state"
-              className="w-full outline-none text-[15px] bg-gray-100 p-3 rounded-lg"
+              className="w-full outline-none text-[15px] bg-gray-100 text-black p-3 rounded-lg"
             />
-            <button className="ml-2 bg-Primary  text-white p-3 rounded-lg transition">
+            <button
+              onClick={handleSearch}
+              className="ml-2 bg-Primary text-white p-3 rounded-lg transition hover:bg-Primary/90"
+            >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"

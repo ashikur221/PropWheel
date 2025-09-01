@@ -58,6 +58,7 @@ import PropertyExploreCategoryRent from "@/pages/propertyRelated/propertyExplore
 import AllPropertyPage from "@/pages/allPropertiesPage/AllPropertyPage";
 import BuyPropertiesListingByCategory from "@/pages/propertyRelated/propertyExploreCategory/buyProperties/BuyPropertiesListingByCategory";
 import RentPropertiesListingByCategory from "@/pages/propertyRelated/propertyExploreCategory/rentllProperties/RentPropertiesListingByCategory";
+import PropertySearchResult from "@/pages/searchResultPage/PropertySearchResult";
 
 
 const router = createBrowserRouter([
@@ -334,6 +335,10 @@ const router = createBrowserRouter([
         path: "contact",
         element: <PropertyContact />,
       },
+      {
+        path: "property-search-result",
+        element: <PropertySearchResult />,
+      }
 
     ],
   },

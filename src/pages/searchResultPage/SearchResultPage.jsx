@@ -18,7 +18,7 @@ const SearchResultPage = () => {
 
     const data = location?.state;
 
-    console.log(data)
+    // console.log(data)
 
     const { data: searchResult, refetch } = useQuery({
         queryKey: ['searchResult', data, currentPage],
