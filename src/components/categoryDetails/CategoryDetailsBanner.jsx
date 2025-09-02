@@ -9,7 +9,7 @@ import useBrandData from "@/hooks/useBrandData";
 import { useForm } from "react-hook-form";
 import { useAuth } from "@/hooks/useAuth";
 import toast from "react-hot-toast";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 
 const CategoryDetailsBanner = ({ mainData }) => {
   const { image, name } = mainData;
@@ -19,6 +19,7 @@ const CategoryDetailsBanner = ({ mainData }) => {
   const { register, handleSubmit } = useForm();
   const { token } = useAuth();
   const navigate = useNavigate();
+  const { _id } = useParams();
 
 
   const onSubmit = async (data) => {
@@ -95,10 +96,17 @@ const CategoryDetailsBanner = ({ mainData }) => {
               animate={{ opacity: 1 }}
               className="w-full mt-6 sm:mt-8"
             >
-              <form
+
+              <Link to={`/buy-details/${_id}`}>
+                <button className="py-[10px] px-[16px] cursor-pointer bg-Primary rounded-lg text-white text-xl lg:text-3xl font-semibold hover:scale-95 transform transition-all duration-300 ease-in-out">
+                  Explore {name} Listing
+                </button>
+              </Link>
+
+              {/* <form
                 onSubmit={handleSubmit(onSubmit)}
                 className="bg-white rounded-12 shadow-sm p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 items-center gap-3 sm:gap-4">
-               
+
                 <select
                   {...register("make")}
                   className="flex-1  px-4 py-2 rounded-[8px] border border-gray-300 text-black text-sm md:text-base"
@@ -112,13 +120,13 @@ const CategoryDetailsBanner = ({ mainData }) => {
                 </select>
                 <input
                   type="text"
-                    {...register("price")}
+                  {...register("price")}
                   placeholder="Price"
                   className="flex-1 w-full sx:w-[175px] px-3 py-2 rounded-[8px] border border-gray-300 text-black"
                 />
                 <input
                   type="text"
-                   {...register("location")}
+                  {...register("location")}
                   placeholder="Location"
                   className="flex-1 w-full sx:w-[175px] px-3 py-2 rounded-[8px] border border-gray-300 text-black"
                 />
@@ -128,7 +136,7 @@ const CategoryDetailsBanner = ({ mainData }) => {
                   <FaSearch size={14} />
                   Search
                 </Button>
-              </form>
+              </form> */}
             </motion.div>
           </div>
         </div>

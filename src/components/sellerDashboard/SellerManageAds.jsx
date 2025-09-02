@@ -52,7 +52,7 @@ const SellerManageAds = ({ data }) => {
               className="bg-[#F4F2F2] rounded-lg mb-6 overflow-hidden relative"
             >
               <img
-                className="w-full hover:scale-105 transform transition-all duration-300 ease-in-out "
+                className="w-full hover:scale-105 h-[300px] object-cover transform transition-all duration-300 ease-in-out "
                 src={item?.imageUrls[0]}
                 alt="image"
               />

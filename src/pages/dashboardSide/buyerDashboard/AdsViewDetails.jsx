@@ -16,12 +16,13 @@ import { FaPhoneAlt } from "react-icons/fa";
 import CommonBtn2 from "@/components/common/CommonBtn2";
 import SellerContactPopup from "./SellerContactPopup";
 import useAxiosPublic from "@/hooks/useAxiosPublic";
+import { useAuth } from "@/hooks/useAuth";
 
 const AdsViewDetails = () => {
   const axiosSecure = useAxiosSecure();
   const axiosPublic = useAxiosPublic();
   const navigate = useNavigate();
-
+  const { user } = useAuth();
   const { id } = useParams();
 
   const {
@@ -35,6 +36,8 @@ const AdsViewDetails = () => {
       return res?.data?.data;
     },
   });
+
+  console.log(adsData)
 
   const { data: manageView } = useQuery({
     queryKey: ["manageView", id],
@@ -97,13 +100,26 @@ const AdsViewDetails = () => {
                 </a> */}
                 <SellerContactPopup vehicleData={adsData} />
 
-                <CommonBtn2 title={"Phone"} value={adsData?.dealerPhone} />
-                <button
-                  onClick={handleClick}
-                  className="border px-5 rounded-xl whitespace-nowrap py-2.5 text-white bg-Primary"
-                >
-                  {createChatRoom.isPending ? "sending..." : "Send Message"}
-                </button>
+                {
+                  adsData?.dealerPhone && (
+                    <CommonBtn2 title={"Phone"} value={adsData?.dealerPhone} />
+                  )
+                }
+
+                
+
+                {
+                  user && (
+                    <button
+                      onClick={handleClick}
+                      className="border px-5 rounded-xl whitespace-nowrap py-2.5 text-white bg-Primary"
+                    >
+                      {createChatRoom.isPending ? "sending..." : "Send Message"}
+                    </button>
+                  )
+                }
+
+
 
               </div>
             </div>

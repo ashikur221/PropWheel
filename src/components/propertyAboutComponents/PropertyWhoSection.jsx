@@ -87,11 +87,9 @@ const PropertyWhoSection = () => {
                         viewport={{ once: true }}
                         className="text-right space-y-6"
                     >
-                        <h2 className="text-2xl md:text-3xl font-bold text-black">
-                            {whoWeAreData?.section?.title}
+                        <h2 className="text-2xl md:text-3xl font-bold text-black" dangerouslySetInnerHTML={{ __html: whoWeAreData?.section?.title }}>
                         </h2>
-                        <p className="text-grayText font-opensans text-sm md:text-base">
-                            {whoWeAreData?.section?.subtitle}
+                        <p className="text-grayText font-opensans text-sm md:text-base" dangerouslySetInnerHTML={{ __html: whoWeAreData?.section?.subtitle }}>
                         </p>
                         <Link to={"/property-layout/contact"}>
                             <Button className="bg-orange-400 text-white rounded !py-4">
@@ -120,7 +118,7 @@ const PropertyWhoSection = () => {
                                         suffix="+"
                                     />
                                 )}
-                                <p className="text-sm md:text-base font-opensans">{key}</p>
+                                <p className="text-sm md:text-base font-opensans" dangerouslySetInnerHTML={{ __html: key }}></p>
                             </motion.div>
                         ))}
                     </div>

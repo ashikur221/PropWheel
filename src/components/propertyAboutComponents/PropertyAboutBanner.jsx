@@ -26,7 +26,7 @@ const PropertyAboutBanner = ({ data }) => {
           viewport={{ once: true, amount: 0.2 }}
         >
           <Title level="title64" className="text-white my-2">
-            {data?.title}
+            <p className='text-white' dangerouslySetInnerHTML={{ __html: data?.title }}></p>
           </Title>
         </motion.div>
       </div>

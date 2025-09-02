@@ -6,6 +6,8 @@ import Pagination from "../common/Pagination";
 import { imageProvider } from "@/imageProvider/ImageProvider";
 import { useBuyerSavedProperties } from "@/hooks/propertyHooks/BuyerDashboardPropertyHooks";
 import SkeletonCard from "../contactComponents/SkeletonCard";
+import useAxiosSecure from "@/hooks/useAxiosSecure";
+import Swal from "sweetalert2";
 
 const SinglePropertyCard = ({ data, removeAddsFunction }) => {
   const placeholderImage = "https://placehold.co/600x400";
@@ -59,15 +61,45 @@ const SinglePropertyCard = ({ data, removeAddsFunction }) => {
 const BuyerSavedProperty = () => {
   // Static property data
 
+  const axiosSecure = useAxiosSecure();
 
   const { data: savedProperties, isLoading, refetch } = useBuyerSavedProperties();
 
   console.log(savedProperties);
 
 
-  const removeAddsFunction = (id) => {
-    console.log("Remove property with id:", id);
-    // In a real implementation, this would call an API to remove the saved property
+  const removeAddsFunction = async (id) => {
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, remove it!",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        try {
+          const res = await axiosSecure.delete(`/property/save/${id}`);
+          if (res) {
+            // toast.success(res?.data?.message, { id: toastId });
+            Swal.fire({
+              title: "Removed!",
+              text: res?.data?.message,
+              icon: "success",
+            });
+            refetch();
+          }
+        } catch (error) {
+          // console.log(error)
+          Swal.fire({
+            title: "Removed!",
+            text: error?.response?.data?.message,
+            icon: "success",
+          });
+        }
+      }
+    });
   };
 
   return (

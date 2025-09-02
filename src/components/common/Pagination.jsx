@@ -6,13 +6,14 @@ const Pagination = ({ pagination={}, onPageChange }) => {
 
     const handlePrevPage = () => {
         if (hasPrevPage) {
-            onPageChange(currentPage - 1);
+            onPageChange(parseInt(currentPage) - 1);
         }
     };
 
     const handleNextPage = () => {
+        console.log(currentPage);
         if (hasNextPage) {
-            onPageChange(currentPage + 1);
+            onPageChange(parseInt(currentPage) + 1);
         }
     };
 

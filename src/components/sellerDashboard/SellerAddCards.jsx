@@ -3,10 +3,54 @@ import { ArrowLeft, ArrowRight, Edit, Eye, Mail } from "lucide-react";
 import React, { useContext } from "react";
 import { Link } from "react-router-dom";
 import Pagination from "../common/Pagination";
-
-const SellerAddCards = ({ data, onPageChange }) => {
+import { FaDeleteLeft } from "react-icons/fa6";
+import { FaTrash } from "react-icons/fa";
+import useAxiosSecure from "@/hooks/useAxiosSecure";
+import Swal from "sweetalert2";
+const SellerAddCards = ({ data, onPageChange, refetchAllVehicles }) => {
   const { reusableCards } = useContext(AuthContext);
-  // console.log('Seller ads', data);
+
+  const axiosSecure = useAxiosSecure();
+
+  const deleteAdsFunction = async (id) => {
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, delete it!"
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        try {
+          const res = await axiosSecure.delete(`/seller/vehicles/${id}`);
+          if (res) {
+            Swal.fire({
+              title: "Deleted!",
+              text: res?.data?.message,
+              icon: "success"
+            });
+            refetchAllVehicles();
+
+          }
+        } catch (error) {
+          Swal.fire({
+            title: "Deleted!",
+            text: error?.response?.data?.message,
+            icon: "success"
+          });
+          refetchAllVehicles();
+        }
+
+      }
+    });
+
+
+
+  }
+
+
   return (
     <div className="p-6">
       <div className="flex justify-between">
@@ -24,7 +68,7 @@ const SellerAddCards = ({ data, onPageChange }) => {
             className="bg-[#F4F2F2] rounded-lg mb-6 overflow-hidden relative"
           >
             <img
-              className="w-full hover:scale-105 transform transition-all duration-300 ease-in-out"
+              className="w-full hover:scale-105 h-[300px] object-cover transform transition-all duration-300 ease-in-out"
               src={item?.imageUrls[0]}
               alt="image"
             />
@@ -62,12 +106,18 @@ const SellerAddCards = ({ data, onPageChange }) => {
               <p className="py-4 text-[#5A5C5F] font-light text-center sm:text-left">
                 {item?.bodyType}
               </p>
-              <div className="flex flex-col sm:flex-row items-center gap-5 my-4">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-5 my-4">
                 <Link to={`/ads-view-details/${item._id}`}>
                   <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] border border-Primary rounded-lg [#191919] font-medium cursor-pointer">
                     View Details
                   </button>
                 </Link>
+
+                <button
+                  onClick={() => deleteAdsFunction(item?._id)}
+                  className="py-3 px-[16px] bg-[#FFF] text-[14px] border border-Primary rounded-lg [#191919] font-medium cursor-pointer">
+                  <FaTrash />
+                </button>
               </div>
             </div>
           </div>
