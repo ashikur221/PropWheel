@@ -19,9 +19,11 @@ import Pagination from "../common/Pagination";
 import { Link, useNavigate } from "react-router-dom";
 import SellerContactPopup from "@/pages/dashboardSide/buyerDashboard/SellerContactPopup";
 import { getItem } from "@/lib/LocalStorage";
+import { useAuth } from "@/hooks/useAuth";
 
 const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters, refetchAllVehicles }) => {
   console.log(data)
+  const { user } = useAuth();
   const { data: brandData } = useBrandData({});
   const { data: makeData } = useMakeData({});
   const axiosSecure = useAxiosSecure();
@@ -282,10 +284,13 @@ const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters, refetchA
                       {card?.title}
                     </h2>
                     <div className="flex items-center gap-4 font-light">
-                      <div onClick={() => saveAddsFunction(card?._id, card?.isSaved)} className={`flex items-center gap-0.5 cursor-pointer  ${card?.isSaved ? "bg-Primary text-white" : "border-[#5A5C5F]"} hover:border-Primary rounded-lg p-2 transform transition-all duration-300 ease-in-out`}>
-                        <Bookmark size={20} />
-                        <p className="">{card?.isSaved ? "Remove" : "Save"}</p>
-                      </div>
+                      {
+                        user && <div onClick={() => saveAddsFunction(card?._id, card?.isSaved)} className={`flex items-center gap-0.5 cursor-pointer  ${card?.isSaved ? "bg-Primary text-white" : "border-[#5A5C5F]"} hover:border-Primary rounded-lg p-2 transform transition-all duration-300 ease-in-out`}>
+                          <Bookmark size={20} />
+                          <p className="">{card?.isSaved ? "Remove" : "Save"}</p>
+                        </div>
+                      }
+
                       <div className="flex items-center gap-1.5">
                         <Camera size={20} />
                         <p>{card?.imageUrls?.length}</p>

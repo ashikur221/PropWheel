@@ -168,12 +168,12 @@ const PropertyBuyCards = ({
       navigate("/signin");
     }
 
-    const payload = { propertyId: id };
+    const payload = { itemId: id };
     const toastId = toast.loading(state ? "Removing..." : "Saving...");
     try {
       const res = state
-        ? await axiosSecure.delete(`/save-property/${id}`)
-        : await axiosSecure.post("/save-property", payload);
+        ? await axiosSecure.delete(`/property/save/${id}`)
+        : await axiosSecure.post(`/property/save`, payload);
 
       if (res) {
         toast.success(res?.data?.message, { id: toastId });

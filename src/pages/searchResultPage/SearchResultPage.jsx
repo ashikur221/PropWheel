@@ -83,7 +83,18 @@ const SearchResultPage = () => {
                                 alt="image"
                             /> */}
                                     <div className="px-4 sm:px-6 md:px-8 pt-8 pb-3">
+                                        <div className="overflow-hidden mb-3">
+                                            {
+                                                card?.imageUrls?.length > 0 &&
+                                                <img
+                                                    className="w-full  hover:scale-105 transform transition-all duration-300 ease-in-out"
+                                                    src={card?.imageUrls[0]}
+                                                    alt="image"
+                                                />
+                                            }
+                                        </div>
                                         <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start gap-4 sm:gap-8">
+
                                             <h2 className="text-[#191919] text-lg font-medium text-center sm:text-left">
                                                 {card?.title}
                                             </h2>

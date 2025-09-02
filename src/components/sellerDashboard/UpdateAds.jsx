@@ -66,6 +66,7 @@ const UpdateAds = () => {
         }
     });
 
+    console.log("Single data", singleData);
 
 
     // Effect to handle form data after loading
@@ -126,20 +127,21 @@ const UpdateAds = () => {
                 dealerName: singleData.dealerName || '',
                 dealerPhone: singleData.dealerPhone || '',
                 dealerEmail: singleData.dealerEmail || '',
+                videoUrl: singleData.videoUrl || '',
             };
 
-                         console.log("Setting form data:", formData);
-             reset(formData);
-             
-             // Set select values explicitly to ensure they display correctly
-             if (singleData.categoryId) setValue("categoryId", singleData.categoryId);
-             if (singleData.subCategory) setValue("subCategory", singleData.subCategory);
-             if (singleData.transmission) setValue("transmission", singleData.transmission);
-             if (singleData.stockType) setValue("stockType", singleData.stockType);
-             if (singleData.make) setValue("make", singleData.make);
-             if (singleData.brand) setValue("brand", singleData.brand);
-             if (singleData.weight) setValue("weight", singleData.weight);
-             if (singleData.height) setValue("height", singleData.height);
+            console.log("Setting form data:", formData);
+            reset(formData);
+
+            // Set select values explicitly to ensure they display correctly
+            if (singleData.categoryId) setValue("categoryId", singleData.categoryId);
+            if (singleData.subCategory) setValue("subCategory", singleData.subCategory);
+            if (singleData.transmission) setValue("transmission", singleData.transmission);
+            if (singleData.stockType) setValue("stockType", singleData.stockType);
+            if (singleData.make) setValue("make", singleData.make);
+            if (singleData.brand) setValue("brand", singleData.brand);
+            if (singleData.weight) setValue("weight", singleData.weight);
+            if (singleData.height) setValue("height", singleData.height);
         }
     }, [singleData, isLoading, reset, setValue]);
 
@@ -234,7 +236,7 @@ const UpdateAds = () => {
         // Image validation - for update, we need at least one image (existing + new)
         const totalImages = (existingImages.length + imageFiles.length);
         console.log("Image validation - existingImages:", existingImages.length, "imageFiles:", imageFiles.length, "total:", totalImages);
-        
+
         if (totalImages === 0) {
             errors.push("At least one image is required");
         }
@@ -264,7 +266,7 @@ const UpdateAds = () => {
         const files = Array.from(e.target.files);
         if (files.length > 0) {
             console.log("Files selected:", files.length);
-            
+
             // Check file sizes (10MB limit per image)
             const oversizedFiles = files.filter(file => file.size > 10 * 1024 * 1024);
             if (oversizedFiles.length > 0) {
@@ -283,19 +285,19 @@ const UpdateAds = () => {
 
             const imagePreviews = files.map(file => URL.createObjectURL(file));
             console.log("Created previews:", imagePreviews.length);
-            
+
             setPreviewImages(prev => {
                 const newPreviews = [...prev, ...imagePreviews];
                 console.log("Updated preview images:", newPreviews.length);
                 return newPreviews;
             });
-            
+
             setImageFiles(prev => {
                 const newFiles = [...prev, ...files];
                 console.log("Updated image files:", newFiles.length);
                 return newFiles;
             });
-            
+
             // Clear the file input to prevent duplicate selections
             e.target.value = '';
         }
@@ -304,19 +306,19 @@ const UpdateAds = () => {
     const handleRemoveExistingImage = (index) => {
         // Mark existing image for deletion
         const imageToDelete = existingImages[index];
-        
+
         console.log("Removing existing image:", imageToDelete);
-        
+
         // Add to imagesToDelete state
         setImagesToDelete(prev => [...prev, imageToDelete.public_id]);
-        
+
         // Remove from existing images display
         setExistingImages(prev => prev.filter((_, i) => i !== index));
     };
 
     const handleRemoveNewImage = (index) => {
         console.log("Removing new image at index:", index);
-        
+
         // Remove from previews
         URL.revokeObjectURL(previewImages[index]);
         setPreviewImages(prev => {
@@ -430,17 +432,17 @@ const UpdateAds = () => {
 
             if (res.data.success) {
                 toast.success("Ad updated successfully");
-                
+
                 // Reset file input
                 if (fileInputRef.current) {
                     fileInputRef.current.value = '';
                 }
-                
+
                 // Reset image states
                 setImageFiles([]);
                 setPreviewImages([]);
                 setImagesToDelete([]);
-                
+
                 navigate("/seller-dashboard/my-ads/my-vehicle");
             }
         } catch (error) {
@@ -541,26 +543,26 @@ const UpdateAds = () => {
                     </FormSection>
 
                     <FormSection title="Category Related Information">
-                                                 <SelectInput
-                             label="Category"
-                             name="categoryId"
-                             register={register}
-                             options={allCategory?.categories?.map(cat => ({
-                                 value: cat._id,
-                                 label: cat.name
-                             }))}
-                             placeholder="Select category"
-                         />
-                         <SelectInput
-                             label="Sub Category"
-                             name="subCategory"
-                             register={register}
-                             options={allSubCategory?.map(cat => ({
-                                 value: cat.name.toLowerCase(),
-                                 label: cat.name
-                             }))}
-                             placeholder="Sub Category"
-                         />
+                        <SelectInput
+                            label="Category"
+                            name="categoryId"
+                            register={register}
+                            options={allCategory?.categories?.map(cat => ({
+                                value: cat._id,
+                                label: cat.name
+                            }))}
+                            placeholder="Select category"
+                        />
+                        <SelectInput
+                            label="Sub Category"
+                            name="subCategory"
+                            register={register}
+                            options={allSubCategory?.map(cat => ({
+                                value: cat.name.toLowerCase(),
+                                label: cat.name
+                            }))}
+                            placeholder="Sub Category"
+                        />
                     </FormSection>
 
                     <FormSection>
@@ -581,17 +583,17 @@ const UpdateAds = () => {
                     </FormSection>
 
                     <FormSection>
-                                                 <SelectInput
-                             label="Transmission"
-                             name="transmission"
-                             register={register}
-                             options={[
-                                 { value: "", label: "Select Transmission" },
-                                 { value: "Automatic", label: "Automatic" },
-                                 { value: "Manual", label: "Manual" }
-                             ]}
-                             placeholder="Select transmission type"
-                         />
+                        <SelectInput
+                            label="Transmission"
+                            name="transmission"
+                            register={register}
+                            options={[
+                                { value: "", label: "Select Transmission" },
+                                { value: "Automatic", label: "Automatic" },
+                                { value: "Manual", label: "Manual" }
+                            ]}
+                            placeholder="Select transmission type"
+                        />
                         <TextInput
                             label="Body Type"
                             name="bodyType"
@@ -653,18 +655,18 @@ const UpdateAds = () => {
                             register={register}
                             placeholder="Enter registration expiry"
                         />
-                                                 <SelectInput
-                             label="Stock Type"
-                             name="stockType"
-                             register={register}
-                             options={[
-                                 { value: "", label: "Select Stock Type" },
-                                 { value: "New", label: "New" },
-                                 { value: "Used", label: "Used" },
-                                 { value: "Demo", label: "Demo" }
-                             ]}
-                             placeholder="Select stock type"
-                         />
+                        <SelectInput
+                            label="Stock Type"
+                            name="stockType"
+                            register={register}
+                            options={[
+                                { value: "", label: "Select Stock Type" },
+                                { value: "New", label: "New" },
+                                { value: "Used", label: "Used" },
+                                { value: "Demo", label: "Demo" }
+                            ]}
+                            placeholder="Select stock type"
+                        />
                     </FormSection>
 
                     {/* Vehicle Details */}
@@ -678,29 +680,29 @@ const UpdateAds = () => {
                             register={register}
                             placeholder="Enter year"
                         />
-                                                 <SelectInput
-                             label="Make"
-                             name="make"
-                             register={register}
-                             options={allMake?.map(make => ({
-                                 value: make.name.toLowerCase(),
-                                 label: make.name
-                             }))}
-                             placeholder="Select make"
-                         />
+                        <SelectInput
+                            label="Make"
+                            name="make"
+                            register={register}
+                            options={allMake?.map(make => ({
+                                value: make.name.toLowerCase(),
+                                label: make.name
+                            }))}
+                            placeholder="Select make"
+                        />
                     </FormSection>
 
                     <FormSection>
-                                                 <SelectInput
-                             label="Brand"
-                             name="brand"
-                             register={register}
-                             options={allBrand?.map(brand => ({
-                                 value: brand.title.toLowerCase(),
-                                 label: brand.title
-                             }))}
-                             placeholder="Select brand"
-                         />
+                        <SelectInput
+                            label="Brand"
+                            name="brand"
+                            register={register}
+                            options={allBrand?.map(brand => ({
+                                value: brand.title.toLowerCase(),
+                                label: brand.title
+                            }))}
+                            placeholder="Select brand"
+                        />
                         <TextInput
                             label="Model"
                             name="model"
@@ -710,26 +712,26 @@ const UpdateAds = () => {
                     </FormSection>
 
                     <FormSection>
-                                                 <SelectInput
-                             label="Weight"
-                             name="weight"
-                             register={register}
-                             options={["Light", "Medium", "Heavy"].map(item => ({
-                                 value: item.toLowerCase(),
-                                 label: item
-                             }))}
-                             placeholder="Select weight"
-                         />
-                         <SelectInput
-                             label="Height"
-                             name="height"
-                             register={register}
-                             options={["Short", "Average", "Tall"].map(item => ({
-                                 value: item.toLowerCase(),
-                                 label: item
-                             }))}
-                             placeholder="Select height"
-                         />
+                        <SelectInput
+                            label="Weight"
+                            name="weight"
+                            register={register}
+                            options={["Light", "Medium", "Heavy"].map(item => ({
+                                value: item.toLowerCase(),
+                                label: item
+                            }))}
+                            placeholder="Select weight"
+                        />
+                        <SelectInput
+                            label="Height"
+                            name="height"
+                            register={register}
+                            options={["Short", "Average", "Tall"].map(item => ({
+                                value: item.toLowerCase(),
+                                label: item
+                            }))}
+                            placeholder="Select height"
+                        />
                     </FormSection>
 
                     {/* Pricing */}
