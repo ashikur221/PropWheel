@@ -15,6 +15,7 @@ import ImageUpload from "@/components/forms/ImageUpload";
 import { useQuery } from "@tanstack/react-query";
 import Swal from "sweetalert2";
 import { useSubCategorydata } from "@/hooks/vehiclesHooks/SellerDashboardVehiclesHooks";
+import ReactPlayer from "react-player";
 
 const UpdateAds = () => {
     const { id } = useParams();
@@ -25,7 +26,7 @@ const UpdateAds = () => {
     const { data: allMake } = useMakeData();
     const { data: allBrand } = useBrandData();
 
-    console.log("ALl brands", allBrand);
+    // console.log("ALl brands", allBrand);
 
     const [existingImages, setExistingImages] = useState([]);
     const [previewImages, setPreviewImages] = useState([]);
@@ -35,6 +36,7 @@ const UpdateAds = () => {
     const [imageFiles, setImageFiles] = useState([]);
     const [removeExistingVideo, setRemoveExistingVideo] = useState(false);
     const [imagesToDelete, setImagesToDelete] = useState([]);
+    const [videoPreviewUrl, setVideoPreviewUrl] = useState(null);
 
     const {
         register,
@@ -91,9 +93,8 @@ const UpdateAds = () => {
             }
 
             // Set existing video if available
-            if (singleData.video) {
-                setVideoFile(singleData.video);
-                setValue("video", singleData.video);
+            if (singleData.videoUrl) {
+                setValue("videoUrl", singleData.videoUrl);
             }
 
             // Prepare form data with proper data type handling
@@ -144,6 +145,15 @@ const UpdateAds = () => {
             if (singleData.height) setValue("height", singleData.height);
         }
     }, [singleData, isLoading, reset, setValue]);
+
+    // Cleanup video preview URL on unmount
+    useEffect(() => {
+        return () => {
+            if (videoPreviewUrl) {
+                URL.revokeObjectURL(videoPreviewUrl);
+            }
+        };
+    }, [videoPreviewUrl]);
 
     // Validation function according to schema
     const validateFormData = (data) => {
@@ -257,6 +267,10 @@ const UpdateAds = () => {
                 e.target.value = '';
                 return;
             }
+
+            // Create preview URL
+            const previewUrl = URL.createObjectURL(file);
+            setVideoPreviewUrl(previewUrl);
             setVideoFile(file);
             setValue("video", file);
         }
@@ -425,7 +439,7 @@ const UpdateAds = () => {
             }
             console.log("=== End FormData Contents ===");
 
-            const res = await axiosSecure.put(`/vehicle/${id}`, formData, {
+            const res = await axiosSecure.put(`/vehicle/update/${id}`, formData, {
                 headers: { 'Content-Type': 'multipart/form-data' },
                 timeout: 60000
             });
@@ -820,16 +834,21 @@ const UpdateAds = () => {
                     <FormSection title="Video Upload">
                         <div className="w-full">
                             <label className="block font-medium mb-3">Video</label>
+                            <p className="text-sm text-gray-600 mb-4">
+                                Upload a video showcasing your vehicle. Supported formats: MP4, MOV, AVI, WEBM.
+                                Maximum file size: 50MB.
+                            </p>
 
                             {/* Existing Video Display */}
-                            {singleData?.video && !videoFile && !removeExistingVideo && (
+                            {singleData?.videoUrl && !videoFile && !removeExistingVideo && (
                                 <div className="mb-4">
                                     <p className="text-sm text-gray-600 mb-2">Current Video:</p>
-                                    <div className="relative">
+                                    <div className="relative max-w-md">
+
                                         <video
                                             controls
                                             className="w-full max-w-md rounded-lg"
-                                            src={singleData.video}
+                                            src={singleData.videoUrl}
                                         >
                                             Your browser does not support the video tag.
                                         </video>
@@ -837,9 +856,9 @@ const UpdateAds = () => {
                                             type="button"
                                             onClick={() => {
                                                 setRemoveExistingVideo(true);
-                                                setValue("video", null);
+                                                setValue("videoUrl", "");
                                             }}
-                                            className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm"
+                                            className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-600 transition-colors"
                                             title="Remove video"
                                         >
                                             ×
@@ -849,45 +868,81 @@ const UpdateAds = () => {
                             )}
 
                             {/* New Video Upload */}
-                            <input
-                                type="file"
-                                accept="video/mp4,video/mov,video/avi"
-                                onChange={handleVideoChange}
-                                className="w-full p-2 border border-gray-300 rounded-lg"
-                            />
-                            {videoFile && (
-                                <div className="mt-2">
-                                    <p className="text-sm text-gray-600">
-                                        Selected: {videoFile.name}
-                                    </p>
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            setVideoFile(null);
-                                            setValue("video", null);
-                                        }}
-                                        className="text-red-500 text-sm mt-1"
-                                    >
-                                        Remove new video
-                                    </button>
-                                </div>
-                            )}
+                            <div className="space-y-3">
+                                {!singleData?.videoUrl && !videoFile && (
+                                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                                        <p className="text-sm text-blue-800">
+                                            📹 No video uploaded yet. Add a video to showcase your vehicle better!
+                                        </p>
+                                    </div>
+                                )}
 
-                            {/* Show reset button if existing video was removed */}
-                            {removeExistingVideo && (
-                                <div className="mt-2">
-                                    <p className="text-sm text-gray-600">Existing video will be removed</p>
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            setRemoveExistingVideo(false);
-                                        }}
-                                        className="text-blue-500 text-sm mt-1"
-                                    >
-                                        Keep existing video
-                                    </button>
-                                </div>
-                            )}
+                                <input
+                                    type="file"
+                                    accept="video/mp4,video/mov,video/avi,video/webm"
+                                    onChange={handleVideoChange}
+                                    className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-Primary focus:border-transparent"
+                                />
+
+                                {videoFile && (
+                                    <div className="p-3 bg-gray-50 rounded-lg border">
+                                        <p className="text-sm text-gray-600 mb-2">
+                                            Selected: <span className="font-medium">{videoFile.name}</span>
+                                        </p>
+                                        <p className="text-xs text-gray-500 mb-2">
+                                            Size: {(videoFile.size / (1024 * 1024)).toFixed(2)} MB
+                                        </p>
+
+                                        {/* Preview of new video */}
+                                        <div className="mt-3">
+                                            <p className="text-sm text-gray-600 mb-2">Preview:</p>
+                                            <div className="relative max-w-md">
+                                               
+                                                <video
+                                                    controls
+                                                    className="w-full max-w-md rounded-lg"
+                                                    src={videoPreviewUrl}
+                                                >
+                                                    Your browser does not support the video tag.
+                                                </video>
+                                            </div>
+                                        </div>
+
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setVideoFile(null);
+                                                setValue("video", null);
+                                                if (videoPreviewUrl) {
+                                                    URL.revokeObjectURL(videoPreviewUrl);
+                                                    setVideoPreviewUrl(null);
+                                                }
+                                            }}
+                                            className="text-red-500 text-sm hover:text-red-700 transition-colors mt-3"
+                                        >
+                                            Remove new video
+                                        </button>
+                                    </div>
+                                )}
+
+                                {/* Show reset button if existing video was removed */}
+                                {removeExistingVideo && (
+                                    <div className="p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                                        <p className="text-sm text-yellow-800 mb-2">
+                                            ⚠️ Existing video will be removed
+                                        </p>
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setRemoveExistingVideo(false);
+                                            }}
+                                            className="text-blue-600 text-sm hover:text-blue-800 transition-colors"
+                                        >
+                                            Keep existing video
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
                         </div>
                     </FormSection>
 

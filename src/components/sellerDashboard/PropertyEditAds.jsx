@@ -25,7 +25,8 @@ const PropertyEditAds = () => {
     const [imageFiles, setImageFiles] = useState([]);
     const [removeExistingVideo, setRemoveExistingVideo] = useState(false);
     const [imagesToDelete, setImagesToDelete] = useState([]);
-    
+    const [videoPreviewUrl, setVideoPreviewUrl] = useState(null);
+
     const { register, handleSubmit, setValue, reset } = useForm();
     const axiosSecure = useAxiosSecure();
     const { id } = useParams();
@@ -103,7 +104,7 @@ const PropertyEditAds = () => {
         // Image validation - for update, we need at least one image (existing + new)
         const totalImages = (existingImages.length + imageFiles.length);
         console.log("Image validation - existingImages:", existingImages.length, "imageFiles:", imageFiles.length, "total:", totalImages);
-        
+
         if (totalImages === 0) {
             errors.push("At least one image is required");
         }
@@ -119,7 +120,7 @@ const PropertyEditAds = () => {
         const files = Array.from(e.target.files);
         if (files.length > 0) {
             console.log("Files selected:", files.length);
-            
+
             // Check file sizes (10MB limit per image)
             const oversizedFiles = files.filter(file => file.size > 10 * 1024 * 1024);
             if (oversizedFiles.length > 0) {
@@ -137,19 +138,19 @@ const PropertyEditAds = () => {
 
             const imagePreviews = files.map(file => URL.createObjectURL(file));
             console.log("Created previews:", imagePreviews.length);
-            
+
             setPreviewImages(prev => {
                 const newPreviews = [...prev, ...imagePreviews];
                 console.log("Updated preview images:", newPreviews.length);
                 return newPreviews;
             });
-            
+
             setImageFiles(prev => {
                 const newFiles = [...prev, ...files];
                 console.log("Updated image files:", newFiles.length);
                 return newFiles;
             });
-            
+
             // Clear the file input to prevent duplicate selections
             e.target.value = '';
         }
@@ -158,19 +159,19 @@ const PropertyEditAds = () => {
     const handleRemoveExistingImage = (index) => {
         // Mark existing image for deletion
         const imageToDelete = existingImages[index];
-        
+
         console.log("Removing existing image:", imageToDelete);
-        
+
         // Add to imagesToDelete state
         setImagesToDelete(prev => [...prev, imageToDelete.public_id]);
-        
+
         // Remove from existing images display
         setExistingImages(prev => prev.filter((_, i) => i !== index));
     };
 
     const handleRemoveNewImage = (index) => {
         console.log("Removing new image at index:", index);
-        
+
         // Remove from previews
         URL.revokeObjectURL(previewImages[index]);
         setPreviewImages(prev => {
@@ -201,17 +202,22 @@ const PropertyEditAds = () => {
                 return;
             }
 
-            if (videoFile) {
-                URL.revokeObjectURL(videoFile);
-            }
+            // Create preview URL
+            const previewUrl = URL.createObjectURL(file);
+            setVideoPreviewUrl(previewUrl);
             setVideoFile(file);
+            setValue("video", file);
         }
     };
 
     const handleRemoveVideo = () => {
-        if (videoFile) {
-            URL.revokeObjectURL(videoFile);
+        if (videoFile && videoFile instanceof File) {
             setVideoFile(null);
+            setValue("video", null);
+            if (videoPreviewUrl) {
+                URL.revokeObjectURL(videoPreviewUrl);
+                setVideoPreviewUrl(null);
+            }
         }
     };
 
@@ -277,8 +283,8 @@ const PropertyEditAds = () => {
                 console.log("No new image files to add");
             }
 
-            // Add video file
-            if (videoFile) {
+            // Add video file - only if it's a new File object
+            if (videoFile && videoFile instanceof File) {
                 console.log("Adding video file:", videoFile.name, videoFile.size, videoFile.type);
                 formData.append("video", videoFile);
             }
@@ -306,17 +312,17 @@ const PropertyEditAds = () => {
 
             if (res.data.success) {
                 toast.success("Property updated successfully");
-                
+
                 // Reset file input
                 if (fileInputRef.current) {
                     fileInputRef.current.value = '';
                 }
-                
+
                 // Reset image states
                 setImageFiles([]);
                 setPreviewImages([]);
                 setImagesToDelete([]);
-                
+
                 navigate("/seller-dashboard/my-ads/my-property");
             }
         } catch (error) {
@@ -369,10 +375,8 @@ const PropertyEditAds = () => {
                 console.log("Formatted existing images:", formattedImages);
             }
 
-            // Set existing video if available
-            if (propertyData.video_url) {
-                setVideoFile(propertyData.video_url);
-            }
+            // Set existing video if available - don't set videoFile for existing videos
+            // videoFile should only be used for new uploads
 
             // Prepare form data with proper data type handling
             const formData = {
@@ -396,17 +400,27 @@ const PropertyEditAds = () => {
                 agent_phone: propertyData.agent_phone || '',
                 agency_name: propertyData.agency_name || '',
                 furnished: propertyData.furnished || false,
+                video_url: propertyData.video_url || '',
             };
 
             console.log("Setting form data:", formData);
             reset(formData);
-            
+
             // Set select values explicitly to ensure they display correctly
             if (propertyData.property_category_id) setValue("property_category_id", propertyData.property_category_id);
             if (propertyData.listing_type) setValue("listing_type", propertyData.listing_type);
             if (propertyData.land_unit) setValue("land_unit", propertyData.land_unit);
         }
     }, [propertyData, isDataLoading, reset, setValue]);
+
+    // Cleanup video preview URL on unmount
+    useEffect(() => {
+        return () => {
+            if (videoPreviewUrl) {
+                URL.revokeObjectURL(videoPreviewUrl);
+            }
+        };
+    }, [videoPreviewUrl]);
 
     const handlePublish = () => {
         Swal.fire({
@@ -664,19 +678,29 @@ const PropertyEditAds = () => {
                     </FormSection>
 
                     {/* Video Upload */}
-                    <FormSection title="Video Upload" className="!flex-col">
+
+
+                    <FormSection title="Video Upload">
                         <div className="w-full">
                             <label className="block font-medium mb-3">Video</label>
+                            <p className="text-sm text-gray-600 mb-4">
+                                Upload a video showcasing your property. Supported formats: MP4, MOV, AVI, WEBM.
+                                Maximum file size: 50MB.
+                            </p>
 
                             {/* Existing Video Display */}
-                            {propertyData?.video_url && !videoFile && !removeExistingVideo && (
+                            {propertyData?.video_url && !removeExistingVideo && (
                                 <div className="mb-4">
                                     <p className="text-sm text-gray-600 mb-2">Current Video:</p>
-                                    <div className="relative">
+                                    <div className="relative max-w-md">
                                         <video
                                             controls
-                                            className="w-full max-w-md rounded-lg"
+                                            className="w-full max-w-md rounded-lg shadow-md"
                                             src={propertyData.video_url}
+                                            onError={(e) => {
+                                                console.error("Video playback error:", e);
+                                                toast.error("Failed to load video. Please check the video URL.");
+                                            }}
                                         >
                                             Your browser does not support the video tag.
                                         </video>
@@ -684,8 +708,9 @@ const PropertyEditAds = () => {
                                             type="button"
                                             onClick={() => {
                                                 setRemoveExistingVideo(true);
+                                                setValue("video_url", "");
                                             }}
-                                            className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm"
+                                            className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-600 transition-colors"
                                             title="Remove video"
                                         >
                                             ×
@@ -695,60 +720,85 @@ const PropertyEditAds = () => {
                             )}
 
                             {/* New Video Upload */}
-                            <div className="space-y-4">
-                                <div className="flex items-center space-x-4">
-                                    <button
-                                        type="button"
-                                        onClick={handleVideoClick}
-                                        className="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
-                                    >
-                                        Upload Video
-                                    </button>
-                                    {videoFile && (
-                                        <button
-                                            type="button"
-                                            onClick={handleRemoveVideo}
-                                            className="px-4 py-2 border border-red-300 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 transition-colors"
-                                        >
-                                            Remove Video
-                                        </button>
-                                    )}
-                                </div>
-                                
-                                {videoFile && (
-                                    <div className="relative">
-                                        <video
-                                            src={videoFile}
-                                            controls
-                                            className="w-full max-w-md h-auto rounded-lg"
-                                        />
+                            <div className="space-y-3">
+                                {!propertyData?.video_url && !videoFile && !removeExistingVideo && (
+                                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                                        <p className="text-sm text-blue-800">
+                                            📹 No video uploaded yet. Add a video to showcase your property better!
+                                        </p>
                                     </div>
                                 )}
-                                
-                                <input
-                                    ref={videoInputRef}
-                                    type="file"
-                                    accept="video/mp4,video/mov,video/avi"
-                                    onChange={handleVideoChange}
-                                    className="hidden"
-                                />
-                            </div>
 
-                            {/* Show reset button if existing video was removed */}
-                            {removeExistingVideo && (
-                                <div className="mt-2">
-                                    <p className="text-sm text-gray-600">Existing video will be removed</p>
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            setRemoveExistingVideo(false);
-                                        }}
-                                        className="text-blue-500 text-sm mt-1"
-                                    >
-                                        Keep existing video
-                                    </button>
-                                </div>
-                            )}
+                                <input
+                                    type="file"
+                                    accept="video/mp4,video/mov,video/avi,video/webm"
+                                    onChange={handleVideoChange}
+                                    className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-Primary focus:border-transparent"
+                                />
+
+                                {videoFile && videoFile instanceof File && (
+                                    <div className="p-3 bg-gray-50 rounded-lg border">
+                                        <p className="text-sm text-gray-600 mb-2">
+                                            Selected: <span className="font-medium">{videoFile.name}</span>
+                                        </p>
+                                        <p className="text-xs text-gray-500 mb-2">
+                                            Size: {(videoFile.size / (1024 * 1024)).toFixed(2)} MB
+                                        </p>
+
+                                        {/* Preview of new video */}
+                                        <div className="mt-3">
+                                            <p className="text-sm text-gray-600 mb-2">Preview:</p>
+                                            <div className="relative max-w-md">
+
+                                                <video
+                                                    controls
+                                                    className="w-full max-w-md rounded-lg shadow-md"
+                                                    src={videoPreviewUrl}
+                                                    onError={(e) => {
+                                                        console.error("Preview video error:", e);
+                                                        toast.error("Failed to load preview video.");
+                                                    }}
+                                                >
+                                                    Your browser does not support the video tag.
+                                                </video>
+                                            </div>
+                                        </div>
+
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setVideoFile(null);
+                                                setValue("video", null);
+                                                if (videoPreviewUrl) {
+                                                    URL.revokeObjectURL(videoPreviewUrl);
+                                                    setVideoPreviewUrl(null);
+                                                }
+                                            }}
+                                            className="text-red-500 text-sm hover:text-red-700 transition-colors mt-3"
+                                        >
+                                            Remove new video
+                                        </button>
+                                    </div>
+                                )}
+
+                                {/* Show reset button if existing video was removed */}
+                                {removeExistingVideo && (
+                                    <div className="p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                                        <p className="text-sm text-yellow-800 mb-2">
+                                            ⚠️ Existing video will be removed
+                                        </p>
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setRemoveExistingVideo(false);
+                                            }}
+                                            className="text-blue-600 text-sm hover:text-blue-800 transition-colors"
+                                        >
+                                            Keep existing video
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
                         </div>
                     </FormSection>
 
