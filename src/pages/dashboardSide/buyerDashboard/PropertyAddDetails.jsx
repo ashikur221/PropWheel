@@ -12,7 +12,7 @@ import CommonBtn2 from "@/components/common/CommonBtn2";
 import SellerContactPopup from "./SellerContactPopup";
 
 import PropertyTextDetails from "./PropertyTextDetails";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import useAxiosPublic from "@/hooks/useAxiosPublic";
 import useAxiosSecure from "@/hooks/useAxiosSecure";
 import PropertySellerContactPopUp from "@/pages/propertyRelated/propertyContact/PropertySellerContactPopUp";
@@ -82,8 +82,28 @@ const PropertyAddDetails = () => {
     videoUrl: propertyData.video_url,
   } : null;
 
+
+  const createChatRoom = useMutation({
+    mutationFn: async (chatData) => {
+      const res = await axiosSecure.post(`/chats`, chatData);
+      return res.data;
+    },
+    onSuccess: (data) => {
+      console.log(data?.data?._id)
+      console.log("Chat room created:");
+      navigate(`/messages/${data?.data?._id}`);
+    },
+    onError: (error) => {
+      console.error("Error creating chat:", error);
+    },
+  });
+
   const handleClick = () => {
-    console.log("Message button clicked");
+    const payload = {
+      listingId: id,
+      listingType: "property"
+    };
+    createChatRoom.mutate(payload);
   };
 
   if (isLoading) {
@@ -142,7 +162,7 @@ const PropertyAddDetails = () => {
                 />
                 <button
                   onClick={handleClick}
-                  className="border px-5 rounded-xl whitespace-nowrap py-2.5 text-white bg-Primary"
+                  className="border px-5 cursor-pointer rounded-xl whitespace-nowrap py-2.5 text-white bg-Primary"
                 >
                   Send Message
                 </button>
