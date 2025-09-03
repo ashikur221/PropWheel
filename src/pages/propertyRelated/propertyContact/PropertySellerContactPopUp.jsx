@@ -19,7 +19,7 @@ const PropertySellerContactPopUp = ({ propertyData }) => {
     
 
     const onSubmit = async (data) => {
-        const payload = { ...data, emailTo: propertyData?.agent_email, vehicleId: propertyData?._id };
+        const payload = { ...data, emailTo: propertyData?.agent_email, propertyId: propertyData?._id };
         console.log(payload);
         const toastId = toast.loading("Sending...");
         try {
