@@ -154,8 +154,8 @@ const ChatList = () => {
                     <div className="flex justify-between items-baseline">
                       <h3 className="font-medium truncate dark:text-white">
                         {userRole == "admin" || userRole == "seller"
-                          ? `${chat?.buyer?.name}(${chat?.vehicle?.title})`
-                          : `${chat?.seller?.name}(${chat?.vehicle?.title})`}
+                          ? `${chat?.buyer?.name}`
+                          : `${chat?.seller?.name}`}
                       </h3>
                       <span className="text-xs text-gray-500 dark:text-gray-400">
                         {new Date(chat.updatedAt).toLocaleTimeString([], {

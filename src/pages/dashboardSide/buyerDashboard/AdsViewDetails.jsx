@@ -63,7 +63,10 @@ const AdsViewDetails = () => {
   });
 
   const handleClick = () => {
-    const payload = { vehicleId: id };
+    const payload = {
+      listingId: id,
+      listingType: "vehicle"
+    };
     createChatRoom.mutate(payload);
   };
   return (
@@ -106,7 +109,7 @@ const AdsViewDetails = () => {
                   )
                 }
 
-                
+
 
                 {
                   user && (

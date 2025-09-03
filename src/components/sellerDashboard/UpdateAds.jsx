@@ -357,6 +357,8 @@ const UpdateAds = () => {
 
     const onSubmit = async (data) => {
         if (isSubmitting) return;
+        const toastId = toast.loading("Updating ad...");
+
 
         try {
             setIsSubmitting(true);
@@ -444,8 +446,8 @@ const UpdateAds = () => {
                 timeout: 60000
             });
 
-            if (res.data.success) {
-                toast.success("Ad updated successfully");
+            if (res) {
+                toast.success("Ad updated successfully", { id: toastId });
 
                 // Reset file input
                 if (fileInputRef.current) {
@@ -470,15 +472,15 @@ const UpdateAds = () => {
             console.error("=== END ERROR DETAILS ===");
 
             if (error.response?.status === 413) {
-                toast.error("File(s) too large. Please reduce file size.");
+                toast.error("File(s) too large. Please reduce file size.", { id: toastId });
             } else if (error.response?.status === 400) {
-                toast.error(error.response?.data?.message || "Invalid data provided");
+                toast.error(error.response?.data?.message || "Invalid data provided", { id: toastId });
             } else if (error.response?.status === 500) {
-                toast.error("Server error. Please try again later or contact support.");
+                toast.error("Server error. Please try again later or contact support.", { id: toastId });
             } else if (error.code === 'ECONNABORTED') {
-                toast.error("Request timeout. Please try again.");
+                toast.error("Request timeout. Please try again.", { id: toastId });
             } else {
-                toast.error(error?.response?.data?.message || "Failed to update ad");
+                toast.error(error?.response?.data?.message || "Failed to update ad", { id: toastId });
             }
         } finally {
             setIsSubmitting(false);
@@ -897,7 +899,7 @@ const UpdateAds = () => {
                                         <div className="mt-3">
                                             <p className="text-sm text-gray-600 mb-2">Preview:</p>
                                             <div className="relative max-w-md">
-                                               
+
                                                 <video
                                                     controls
                                                     className="w-full max-w-md rounded-lg"

@@ -2,7 +2,8 @@ import { CustomLocationIcon } from "@/lib/CustomIconPackages";
 import React from "react";
 import { Link } from "react-router-dom";
 
-const PropertyDetails = ({data}) => {
+const PropertyDetails = ({ data }) => {
+  console.log('property details data:', data);
   return (
     <div className="my-10">
       <div className="flex flex-col lg:flex-row">
@@ -43,6 +44,20 @@ const PropertyDetails = ({data}) => {
         <p className="font-opensans">
           {data?.description}
         </p>
+        {
+          data?.videoUrl && 
+          <div className="my-10">
+            <p className="font-bold text-3xl text-center my-3">Vehicle's Video</p>
+            <video
+              controls
+              className="w-8/10 mx-auto   rounded-lg"
+              src={data?.videoUrl}
+            >
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        }
+
       </div>
 
       {/* <div className="w-fit mx-auto my-6 pt-4 flex gap-4">

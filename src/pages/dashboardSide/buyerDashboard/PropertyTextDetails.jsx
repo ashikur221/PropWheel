@@ -103,20 +103,19 @@ const PropertyTextDetails = ({ data }) => {
       </div>
 
       {/* Video Section (if available) */}
-      {data?.videoUrl && (
-        <div className="mb-8">
-          <h3 className="font-bold text-lg mb-3">Property Video</h3>
-          <div className="aspect-video">
-            <video 
-              controls 
-              className="w-full h-full rounded-lg"
-              src={data.videoUrl}
-            >
-              Your browser does not support the video tag.
-            </video>
-          </div>
+      {
+        data?.videoUrl &&
+        <div className="my-10">
+          <p className="font-bold text-3xl text-center my-3">Vehicle's Video</p>
+          <video
+            controls
+            className="w-8/10 mx-auto   rounded-lg"
+            src={data?.videoUrl}
+          >
+            Your browser does not support the video tag.
+          </video>
         </div>
-      )}
+      }
     </div>
   );
 };

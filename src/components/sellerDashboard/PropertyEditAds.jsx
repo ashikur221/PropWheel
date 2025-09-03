@@ -12,12 +12,13 @@ import FormSection from "@/components/forms/FormSection";
 import ImageUpload from "@/components/forms/ImageUpload";
 import { useSellerProperty } from "@/hooks/propertyHooks/SellerDashboardPropertyHooks";
 import Swal from "sweetalert2";
+import { usePropertyCategory } from "@/hooks/propertyHooks/PropertyHooks";
 
 const PropertyEditAds = () => {
     const navigate = useNavigate();
     const fileInputRef = useRef(null);
     const videoInputRef = useRef(null);
-    const { data: allCategory } = useCategorydata();
+    const { data: allCategory } = usePropertyCategory();
     const [existingImages, setExistingImages] = useState([]);
     const [previewImages, setPreviewImages] = useState([]);
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -227,6 +228,7 @@ const PropertyEditAds = () => {
 
     const onSubmit = async (data) => {
         if (isSubmitting) return;
+        const toastId = toast.loading("Updating ad...");
 
         try {
             setIsSubmitting(true);
@@ -310,8 +312,8 @@ const PropertyEditAds = () => {
                 timeout: 60000
             });
 
-            if (res.data.success) {
-                toast.success("Property updated successfully");
+            if (res) {
+                toast.success("Property updated successfully", { id: toastId });
 
                 // Reset file input
                 if (fileInputRef.current) {
@@ -336,15 +338,15 @@ const PropertyEditAds = () => {
             console.error("=== END ERROR DETAILS ===");
 
             if (error.response?.status === 413) {
-                toast.error("File(s) too large. Please reduce file size.");
+                toast.error("File(s) too large. Please reduce file size.", { id: toastId });
             } else if (error.response?.status === 400) {
-                toast.error(error.response?.data?.message || "Invalid data provided");
+                toast.error(error.response?.data?.message || "Invalid data provided", { id: toastId });
             } else if (error.response?.status === 500) {
-                toast.error("Server error. Please try again later or contact support.");
+                toast.error("Server error. Please try again later or contact support.", { id: toastId });
             } else if (error.code === 'ECONNABORTED') {
-                toast.error("Request timeout. Please try again.");
+                toast.error("Request timeout. Please try again.", { id: toastId });
             } else {
-                toast.error(error?.response?.data?.message || "Failed to update property");
+                toast.error(error?.response?.data?.message || "Failed to update property", { id: toastId });
             }
         } finally {
             setIsSubmitting(false);
@@ -496,7 +498,7 @@ const PropertyEditAds = () => {
                             label="Property Category"
                             name="property_category_id"
                             register={register}
-                            options={allCategory?.categories?.map(cat => ({
+                            options={allCategory?.map(cat => ({
                                 value: cat._id,
                                 label: cat.name
                             }))}
@@ -507,7 +509,7 @@ const PropertyEditAds = () => {
                             name="listing_type"
                             register={register}
                             options={[
-                                { value: "", label: "Select Listing Type" },
+                               
                                 { value: "sale", label: "For Sale" },
                                 { value: "rent", label: "For Rent" }
                             ]}

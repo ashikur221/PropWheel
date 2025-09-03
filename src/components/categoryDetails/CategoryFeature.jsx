@@ -20,7 +20,7 @@ const CategoryFeature = () => {
     }
   })
 
-
+  const dummyImage = "https://placehold.co/600x400";
 
 
   return (
@@ -38,8 +38,8 @@ const CategoryFeature = () => {
             className="bg-[#F4F2F2] rounded-lg mb-6 overflow-hidden"
           >
             <img
-              className="w-full  hover:scale-105 transform transition-all duration-300 ease-in-out"
-              src={card?.imageUrls[0]}
+              className="w-full  hover:scale-105 h-[350px] object-cover transform transition-all duration-300 ease-in-out"
+              src={card?.imageUrls[0] || dummyImage}
               alt="image"
             />
             <div className="px-4 sm:px-6 md:px-8 pt-8 pb-3">
