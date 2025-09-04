@@ -8,6 +8,7 @@ import { useQuery } from '@tanstack/react-query';
 import useAxiosSecure from '@/hooks/useAxiosSecure';
 import { CommonPageWrapper } from '@/components/common/CommonPageWrapper';
 import PropertyBuyCards from '@/components/PropertyComponents/propertyCategoryDetails/PropertyBuyCards';
+import SearchPropertyBuyCards from '@/components/PropertyComponents/propertyCategoryDetails/SearchPropertyBuyCards';
 
 
 const PropertySearchResultBanner = ({ title = "Search Result", backgroundImage = ImageProvider2.sellBanner }) => {
@@ -49,7 +50,7 @@ const PropertySearchResult = () => {
 
     const [filters, setFilters] = useState({
         listing_type: '',
-        furnished: '',
+        // furnished: '',
         status: '',
         price: '',
 
@@ -84,7 +85,7 @@ const PropertySearchResult = () => {
         <div>
             <PropertySearchResultBanner />
             <CommonPageWrapper>
-                <PropertyBuyCards
+                <SearchPropertyBuyCards
                     data={searchResult}
                     onPageChange={handlePageChange}
                     onFilterChange={handleFilterChange}

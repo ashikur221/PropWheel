@@ -48,8 +48,10 @@ import city from "@/assets/images/city.png";
 import city1 from "@/assets/images/city1.png";
 import city2 from "@/assets/images/city2.png";
 import city3 from "@/assets/images/city3.png";
+import Mainlogo from "@/assets/logo/logo.png";
 
 export const imageProvider = {
+  Mainlogo,
   city,
   city1,
   city2,
