@@ -13,6 +13,7 @@ import AvatarPopover from "./AvatarPopover";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import useCategorydata from "@/hooks/useCategorydata";
+import { imageProvider } from "@/imageProvider/ImageProvider";
 
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -107,7 +108,7 @@ const Navbar = () => {
               }`}
               onClick={handleNavLinkClick}
             >
-              Logo Here
+             <img src={imageProvider.Mainlogo} className="w-14" alt="" />
             </Link>
           </div>
 

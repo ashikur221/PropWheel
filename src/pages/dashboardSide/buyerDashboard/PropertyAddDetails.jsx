@@ -16,10 +16,12 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import useAxiosPublic from "@/hooks/useAxiosPublic";
 import useAxiosSecure from "@/hooks/useAxiosSecure";
 import PropertySellerContactPopUp from "@/pages/propertyRelated/propertyContact/PropertySellerContactPopUp";
+import { useAuth } from "@/hooks/useAuth";
 
 const PropertyAddDetails = () => {
   const navigate = useNavigate();
   const { id } = useParams();
+  const { user } = useAuth();
 
   const axiosSecure = useAxiosSecure();
   const axiosPublic = useAxiosPublic();
@@ -160,12 +162,12 @@ const PropertyAddDetails = () => {
                   title={"Phone"}
                   value={propertyData?.agent_phone}
                 />
-                <button
+                {user && (<button
                   onClick={handleClick}
                   className="border px-5 cursor-pointer rounded-xl whitespace-nowrap py-2.5 text-white bg-Primary"
                 >
                   Send Message
-                </button>
+                </button>)}
               </div>
             </div>
           </div>
