@@ -10,18 +10,22 @@ import SelectInput from "@/components/forms/SelectInput";
 import TextAreaInput from "@/components/forms/TextAreaInput";
 import FormSection from "@/components/forms/FormSection";
 import ImageUpload from "@/components/forms/ImageUpload";
+import { usePropertyCategory, usePropertyTypes } from "@/hooks/propertyHooks/PropertyHooks";
 
 const PropertyCreateAds = () => {
     const navigate = useNavigate();
     const fileInputRef = useRef(null);
     const videoInputRef = useRef(null);
-    const { data: allCategory } = useCategorydata();
+    // const { data: allCategory } = useCategorydata();
+    const { data: allCategory } = usePropertyCategory();
+    const { data: allPropertyType } = usePropertyTypes();
+
     const [previewImages, setPreviewImages] = useState([]);
     const [previewVideo, setPreviewVideo] = useState(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [imageFiles, setImageFiles] = useState([]);
     const [videoFile, setVideoFile] = useState(null);
-    
+
     const { register, handleSubmit, reset } = useForm();
 
     const axiosSecure = useAxiosSecure();
@@ -126,7 +130,7 @@ const PropertyCreateAds = () => {
             const imagePreviews = files.map(file => URL.createObjectURL(file));
             setPreviewImages(prev => [...prev, ...imagePreviews]);
             setImageFiles(prev => [...prev, ...files]);
-            
+
             // Clear the file input to prevent duplicate selections
             e.target.value = '';
         }
@@ -192,7 +196,7 @@ const PropertyCreateAds = () => {
 
             // Create FormData for file uploads
             const formData = new FormData();
-            
+
             // Add all non-file fields with proper data types
             Object.keys(data).forEach(key => {
                 if (key !== 'images' && key !== 'video' && data[key] !== undefined && data[key] !== '') {
@@ -211,8 +215,8 @@ const PropertyCreateAds = () => {
 
             // Add default values
             formData.append('status', 'current');
-            formData.append('country', 'Australia');
-            
+            // formData.append('country', data.country || 'Australia');
+
             // Append images
             if (imageFiles.length > 0) {
                 imageFiles.forEach((file, index) => {
@@ -220,7 +224,7 @@ const PropertyCreateAds = () => {
                     formData.append('images', file);
                 });
             }
-            
+
             // Append video
             if (videoFile) {
                 console.log("Adding video file:", videoFile.name, videoFile.size, videoFile.type);
@@ -242,21 +246,21 @@ const PropertyCreateAds = () => {
                 headers: { 'Content-Type': 'multipart/form-data' },
                 timeout: 60000
             });
-            
+
             if (res.data.success) {
                 toast.success('Property created successfully!');
-                
+
                 // Reset form
                 reset();
                 setPreviewImages([]);
                 setPreviewVideo(null);
                 setImageFiles([]);
                 setVideoFile(null);
-                
+
                 // Reset file inputs
                 if (fileInputRef.current) fileInputRef.current.value = '';
                 if (videoInputRef.current) videoInputRef.current.value = '';
-                
+
                 // Navigate to property list
                 navigate("/seller-dashboard/my-ads/my-property");
             }
@@ -307,18 +311,30 @@ const PropertyCreateAds = () => {
                             label="Property Category"
                             name="property_category_id"
                             register={register}
-                            options={allCategory?.categories?.map(cat => ({
+                            options={allCategory?.map(cat => ({
                                 value: cat._id,
                                 label: cat.name
                             }))}
                             placeholder="Select category"
                         />
+
+                        <SelectInput
+                            label="Property Type"
+                            name="property_type_id"
+                            register={register}
+                            options={allPropertyType?.map(cat => ({
+                                value: cat._id,
+                                label: cat.title
+                            }))}
+                            placeholder="Select Property Type"
+                        />
+
                         <SelectInput
                             label="Listing Type"
                             name="listing_type"
                             register={register}
                             options={[
-                                { value: "", label: "Select Listing Type" },
+                                // { value: "", label: "Select Listing Type" },
                                 { value: "sale", label: "For Sale" },
                                 { value: "rent", label: "For Rent" }
                             ]}
@@ -366,7 +382,7 @@ const PropertyCreateAds = () => {
                             name="land_unit"
                             register={register}
                             options={[
-                                { value: "", label: "Select Unit" },
+                                // { value: "", label: "Select Unit" },
                                 { value: "sqm", label: "Square Meters" },
                                 { value: "acres", label: "Acres" },
                                 { value: "hectares", label: "Hectares" }
@@ -426,13 +442,13 @@ const PropertyCreateAds = () => {
                             register={register}
                             placeholder="Postcode"
                         />
-                        <TextInput
+                        {/* <TextInput
                             label="Country"
                             name="country"
                             register={register}
                             placeholder="Country"
-                            defaultValue="Australia"
-                        />
+                            
+                        /> */}
                     </FormSection>
 
                     {/* Description */}
@@ -490,7 +506,7 @@ const PropertyCreateAds = () => {
                     <FormSection title="Video Upload" className="!flex-col">
                         <div className="w-full">
                             <label className="block font-medium mb-3">Video</label>
-                            
+
                             <div className="space-y-4">
                                 <div className="flex items-center space-x-4">
                                     <button
@@ -510,7 +526,7 @@ const PropertyCreateAds = () => {
                                         </button>
                                     )}
                                 </div>
-                                
+
                                 {previewVideo && (
                                     <div className="relative">
                                         <video
@@ -520,7 +536,7 @@ const PropertyCreateAds = () => {
                                         />
                                     </div>
                                 )}
-                                
+
                                 <input
                                     ref={videoInputRef}
                                     type="file"

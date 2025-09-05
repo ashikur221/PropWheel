@@ -18,6 +18,7 @@ const CreateAds = () => {
     const fileInputRef = useRef(null);
     const { data: allCategory } = useCategorydata();
     const { data: allSubCategory } = useSubCategorydata();
+    
     console.log('allSubCategory', allSubCategory);
     const { data: allMake } = useMakeData();
     const { data: allBrand } = useBrandData();
@@ -615,7 +616,7 @@ const CreateAds = () => {
                             >
                                 Create
                             </button>
-                            <button
+                            {/* <button
                                 type="button"
                                 onClick={() => {
                                     // This button is for testing without files,
@@ -628,7 +629,7 @@ const CreateAds = () => {
                                 className="border border-gray-400 py-[10px] px-[16px] rounded-lg text-sm text-gray-600 font-medium hover:bg-gray-100 transition-colors"
                             >
                                 Test (No Files)
-                            </button>
+                            </button> */}
                         </div>
                     </form>
                 </div>

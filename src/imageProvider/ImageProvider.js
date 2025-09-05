@@ -49,8 +49,11 @@ import city1 from "@/assets/images/city1.png";
 import city2 from "@/assets/images/city2.png";
 import city3 from "@/assets/images/city3.png";
 import Mainlogo from "@/assets/logo/logo.png";
+import Propertylogo from "@/assets/logo/propertyLogo.png";
+
 
 export const imageProvider = {
+  Propertylogo,
   Mainlogo,
   city,
   city1,

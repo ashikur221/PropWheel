@@ -26,7 +26,7 @@ const propertyData = [
 const ExplorePropertyTypes = () => {
 
   const { data } = usePropertyTypes();
-  console.log(data);
+  // console.log(data);
 
   return (
     <div className="section-padding-x section-padding-y">
