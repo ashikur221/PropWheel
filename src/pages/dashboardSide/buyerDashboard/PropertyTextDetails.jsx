@@ -106,7 +106,7 @@ const PropertyTextDetails = ({ data }) => {
       {
         data?.videoUrl &&
         <div className="my-10">
-          <p className="font-bold text-3xl text-center my-3">Vehicle's Video</p>
+          <p className="font-bold text-3xl text-center my-3">Property Video</p>
           <video
             controls
             className="w-8/10 mx-auto   rounded-lg"

@@ -12,8 +12,9 @@ const SellerContactPopup = ({ vehicleData }) => {
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const { register, handleSubmit, reset } = useForm();
     const axiosPublic = useAxiosPublic();
+    console.log(vehicleData);
 
-    const onSubmit = async(data) => {
+    const onSubmit = async (data) => {
         const payload = { ...data, emailTo: vehicleData?.dealerEmail, vehicleId: vehicleData?._id };
         console.log(payload);
         const toastId = toast.loading("Sending...");
@@ -28,7 +29,7 @@ const SellerContactPopup = ({ vehicleData }) => {
             console.log(error);
             toast.error(error.response.data.message, { id: toastId });
         }
-       
+
     };
 
 

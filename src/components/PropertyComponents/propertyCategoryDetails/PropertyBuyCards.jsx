@@ -310,7 +310,7 @@ const PropertyBuyCards = ({
                   </div>
 
                   <div className="flex flex-col sm:flex-row items-center gap-5 my-4">
-                    <SellerContactPopup propertyData={card} />
+                    {/* <SellerContactPopup propertyData={card} /> */}
                     <Link to={`/ads-property-details/${card?._id}`}>
                       <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg [#191919] font-medium cursor-pointer border border-gray-300 hover:border-Primary">
                         View Details

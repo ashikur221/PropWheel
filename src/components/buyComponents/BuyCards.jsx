@@ -307,7 +307,8 @@ const BuyCards = ({ data, onPageChange, onFilterChange, currentFilters, refetchA
                     {/* <button className="py-[10px] px-[16px] bg-Primary rounded-lg text-[#FFF] text-[14px] font-medium cursor-pointer">
                       Contact Seller
                     </button> */}
-                    <SellerContactPopup vehicleData={card} />
+                    {/* <SellerContactPopup vehicleData={card} /> */}
+                    
                     <Link to={`/ads-view-details/${card?._id}`}>
 
                       <button className="py-[10px] px-[16px] bg-[#FFF] text-[14px] rounded-lg [#191919] font-medium cursor-pointer">
