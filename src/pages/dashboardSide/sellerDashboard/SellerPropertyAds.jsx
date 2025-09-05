@@ -3,16 +3,16 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { imageProvider } from "@/imageProvider/ImageProvider";
 import Pagination from "@/components/common/Pagination";
-import { useSellerProperties } from "@/hooks/propertyHooks/SellerDashboardPropertyHooks";
+import { useSellerProperties, useSellerSpecificProperties } from "@/hooks/propertyHooks/SellerDashboardPropertyHooks";
 import { FaTrash } from "react-icons/fa";
 import Swal from "sweetalert2";
 import useAxiosSecure from "@/hooks/useAxiosSecure";
 
 const SellerPropertyAds = () => {
   const axiosSecure = useAxiosSecure();
-  
 
-  const { data: propertyAllData, refetch: refetchPropertyAllData } = useSellerProperties();
+
+  const { data: propertyAllData, refetch: refetchPropertyAllData } = useSellerSpecificProperties();
 
   const deleteAdsFunction = async (id) => {
     Swal.fire({

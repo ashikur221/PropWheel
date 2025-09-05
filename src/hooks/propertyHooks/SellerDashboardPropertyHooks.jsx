@@ -16,6 +16,22 @@ export const useSellerProperties = () => {
     });
 }
 
+
+export const useSellerSpecificProperties = () => {
+    const axiosSecure = useAxiosSecure();
+    return useQuery({
+        queryKey: ["sellerProperties"],
+        queryFn: async () => {
+            const { data } = await axiosSecure.get("/seller/properties");
+            if (data) {
+                return data?.data;
+            } else {
+                throw new Error(data?.message || "Failed to fetch seller properties");
+            }
+        }
+    });
+}
+
 export const useSellerProperty = (id) => {
     const axiosSecure = useAxiosSecure();
     return useQuery({
