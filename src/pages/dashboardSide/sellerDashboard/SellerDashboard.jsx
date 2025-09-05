@@ -1,7 +1,7 @@
 import SellerDashboardCard from "@/components/sellerDashboard/SellerDashboardCard";
 import SellerManageAds from "@/components/sellerDashboard/SellerManageAds";
 import SellerManagePropertyAds from "@/components/sellerDashboard/SellerManagePropertyAds";
-import { useSellerProperties } from "@/hooks/propertyHooks/SellerDashboardPropertyHooks";
+import { useSellerProperties, useSellerSpecificProperties } from "@/hooks/propertyHooks/SellerDashboardPropertyHooks";
 import { useAuth } from "@/hooks/useAuth";
 import { useSellerCount, useSellerVehicles } from "@/hooks/useSellerHooks";
 import React from "react";
@@ -11,7 +11,7 @@ const SellerDashboard = () => {
   const { data: sellerCount } = useSellerCount();
   const { data: sellerVehicles } = useSellerVehicles();
 
-  const { data: sellerProperties } = useSellerProperties();
+  const { data: sellerProperties } = useSellerSpecificProperties();
   console.log(sellerProperties);
 
   const { user } = useAuth();

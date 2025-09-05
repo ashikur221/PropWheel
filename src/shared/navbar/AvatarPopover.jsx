@@ -85,11 +85,11 @@ export default function AvatarPopover() {
           )}
 
 
-          <Link to={`/buyer-dashboard/${role}-settings`}>
+          {/* <Link to={`/buyer-dashboard/${role}-settings`}>
             <Button variant="ghost" className="w-full justify-start text-sm">
               <Settings className="mr-2 h-4 w-4" /> Settings
             </Button>
-          </Link>
+          </Link> */}
           <Button
             onClick={handleLogout}
             variant="ghost"
