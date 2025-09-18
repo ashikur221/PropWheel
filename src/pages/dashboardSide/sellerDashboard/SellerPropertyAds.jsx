@@ -1,5 +1,5 @@
-import { ArrowLeft, ArrowRight, Edit, Eye, Mail } from "lucide-react";
-import React from "react";
+import { ArrowLeft, ArrowRight, Download, Edit, Eye, Mail, QrCode } from "lucide-react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { imageProvider } from "@/imageProvider/ImageProvider";
 import Pagination from "@/components/common/Pagination";
@@ -7,9 +7,33 @@ import { useSellerProperties, useSellerSpecificProperties } from "@/hooks/proper
 import { FaTrash } from "react-icons/fa";
 import Swal from "sweetalert2";
 import useAxiosSecure from "@/hooks/useAxiosSecure";
+import { QRCodeCanvas } from "qrcode.react";
+
+
+
+
+
 
 const SellerPropertyAds = () => {
   const axiosSecure = useAxiosSecure();
+
+
+  const [selectedAd, setSelectedAd] = useState(null);
+
+  // 🔹 Download QR code
+  const downloadQrCode = (id) => {
+    const canvas = document.getElementById(`qr-property-${id}`);
+    const pngUrl = canvas
+      .toDataURL("image/png")
+      .replace("image/png", "image/octet-stream");
+
+    const downloadLink = document.createElement("a");
+    downloadLink.href = pngUrl;
+    downloadLink.download = `ad-${id}-qrcode.png`;
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    document.body.removeChild(downloadLink);
+  };
 
 
   const { data: propertyAllData, refetch: refetchPropertyAllData } = useSellerSpecificProperties();
@@ -56,6 +80,8 @@ const SellerPropertyAds = () => {
     console.log("Page changed to:", page);
     // You would typically fetch new data here
   };
+
+
 
   return (
     <div className="p-6">
@@ -124,6 +150,14 @@ const SellerPropertyAds = () => {
                   </button>
                 </Link>
 
+                {/* QR Preview Button */}
+                <button
+                  onClick={() => setSelectedAd(item)}
+                  className="py-3 px-[16px] bg-[#FFF] text-[14px] border border-green-600 rounded-lg font-medium cursor-pointer flex items-center gap-2"
+                >
+                  <QrCode size={16} /> QR
+                </button>
+
                 <button
                   onClick={() => deleteAdsFunction(item?._id)}
                   className="py-3 px-[16px] bg-[#FFF] text-[14px] border border-Primary rounded-lg [#191919] font-medium cursor-pointer">
@@ -138,6 +172,36 @@ const SellerPropertyAds = () => {
         pagination={propertyAllData?.pagination}
         onPageChange={onPageChange}
       />
+
+      {selectedAd && (
+        <div className="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-50">
+          <div className="bg-white p-6 rounded-lg shadow-lg w-[350px]">
+            <h2 className="text-lg font-semibold mb-4 text-center">
+              QR Code for {selectedAd?.headline}
+            </h2>
+            <div className="flex flex-col items-center gap-4">
+              <QRCodeCanvas
+                id={`qr-property-${selectedAd._id}`}
+                value={`${window.location.origin}/ads-property-details/${selectedAd._id}`}
+                size={200}
+                includeMargin={true}
+              />
+              <button
+                onClick={() => downloadQrCode(selectedAd._id)}
+                className="px-4 py-2 bg-Primary text-white rounded-lg flex items-center gap-2"
+              >
+                <Download size={16} /> Download QR
+              </button>
+              <button
+                onClick={() => setSelectedAd(null)}
+                className="px-4 py-2 bg-gray-300 text-black rounded-lg mt-2"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
